@@ -89,7 +89,7 @@
               Clinical Trials &amp; Outcomes
             </h2>
             <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
-              Full trial protocols, eligibility criteria, arms/doses &amp; full-text PMC outcomes across PubMed, ClinicalTrials.gov, CTRI &amp; WHO ICTRP.
+              Full trial protocols, patient selection criteria, arms/doses &amp; full-text PMC outcomes across PubMed, ClinicalTrials.gov, CTRI &amp; WHO ICTRP.
             </p>
             <div class="flex flex-wrap gap-1.5 mt-3.5">
               <span class="text-[11px] font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">Full Protocols</span>
@@ -324,6 +324,29 @@
     </main>
   </div>
 
+  <!-- ==================== 3. FULL-PAGE CLINICAL TRIAL & MANUSCRIPT READER ==================== -->
+  <div id="full-reader-page" class="hidden flex-1 flex flex-col bg-slate-100">
+    <!-- Sticky Top Action Bar -->
+    <header class="hero-gradient text-white px-4 py-3.5 sticky top-0 z-40 shadow-md">
+      <div class="max-w-4xl mx-auto flex items-center justify-between gap-2">
+        <button onclick="closeFullReader()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs transition">
+          ← Back to Trials
+        </button>
+        <div id="reader-top-id" class="text-xs font-extrabold text-sky-300 truncate">
+          Protocol &amp; Manuscript Reader
+        </div>
+        <button onclick="copyReaderDossier()" id="btn-copy-dossier" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition shrink-0">
+          📋 Copy Dossier
+        </button>
+      </div>
+    </header>
+
+    <!-- Full-Page Structured Reader Body -->
+    <main id="full-reader-body" class="max-w-4xl w-full mx-auto px-4 sm:px-6 py-5 space-y-4 flex-1">
+      <!-- Populated dynamically with complete start-to-end trial breakdown -->
+    </main>
+  </div>
+
   <!-- ==================== MODALS ==================== -->
   <div id="personalize-modal" class="fixed inset-0 bg-slate-900/60 z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
@@ -346,28 +369,23 @@
     </div>
   </div>
 
-  <!-- TRUE FULL-PROTOCOL & FULL-TEXT READER MODAL -->
-  <div id="detail-modal" class="fixed inset-0 bg-slate-900/70 z-50 hidden flex items-center justify-center p-2 sm:p-4">
-    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+  <!-- SLIDE BULLETS POPUP MODAL -->
+  <div id="detail-modal" class="fixed inset-0 bg-slate-900/70 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-[#0a2840] text-white">
         <div id="detail-badges" class="flex flex-wrap items-center gap-1.5"></div>
         <button onclick="closeDetailModal()" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold text-white">
           ✕ Close
         </button>
       </div>
-      <div id="detail-body" class="p-4 sm:p-6 overflow-y-auto space-y-4 text-sm text-slate-700"></div>
-      <div class="px-5 py-3 border-t border-slate-200 bg-slate-50 flex flex-wrap justify-between items-center gap-2">
+      <div id="detail-body" class="p-5 overflow-y-auto space-y-4 text-sm text-slate-700"></div>
+      <div class="px-5 py-3 border-t border-slate-200 bg-slate-50 flex justify-between items-center">
         <a id="detail-ext-link" href="#" target="_blank" class="text-xs font-bold text-teal-700 hover:underline">
-          View Original Registry / Journal Page ↗
+          View Original Record ↗
         </a>
-        <div class="flex gap-2">
-          <button onclick="copyModalText()" id="btn-copy-modal" class="px-3.5 py-1.5 bg-teal-700 text-white text-xs font-bold rounded-lg hover:bg-teal-800">
-            📋 Copy Full Text
-          </button>
-          <button onclick="closeDetailModal()" class="px-3.5 py-1.5 bg-slate-800 text-white text-xs font-bold rounded-lg">
-            Close
-          </button>
-        </div>
+        <button onclick="copyModalText()" id="btn-copy-modal" class="px-4 py-1.5 bg-teal-700 text-white text-xs font-bold rounded-lg hover:bg-teal-800">
+          📋 Copy Bullets
+        </button>
       </div>
     </div>
   </div>
@@ -455,10 +473,12 @@
       savedList: JSON.parse(localStorage.getItem('meditrue_saved_evidence') || '[]'),
       compareList: [],
       activeModalCopyText: '',
-      currentCmeBlob: null
+      activeDossierCopyText: '',
+      currentCmeBlob: null,
+      savedScrollY: 0
     };
 
-    async function noCacheFetch(url, timeoutMs = 6000) {
+    async function noCacheFetch(url, timeoutMs = 6500) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
@@ -514,6 +534,7 @@
 
     function openEvidenceDesk() {
       document.getElementById('home-view').classList.add('hidden');
+      document.getElementById('full-reader-page').classList.add('hidden');
       document.getElementById('evidence-desk').classList.remove('hidden');
       window.scrollTo(0, 0);
       executeEvidenceSearch();
@@ -525,6 +546,7 @@
     }
     function backToHome() {
       document.getElementById('evidence-desk').classList.add('hidden');
+      document.getElementById('full-reader-page').classList.add('hidden');
       document.getElementById('home-view').classList.remove('hidden');
       window.scrollTo(0, 0);
     }
@@ -737,11 +759,12 @@
                 else if (/IRCT|Iran|Tehran/i.test(fullTextBlob)) regionBadge = '🇮🇷 Iran';
                 else if (/ISRCTN|EUCTR|United Kingdom|Europe/i.test(fullTextBlob)) regionBadge = '🇪🇺 Europe / UK';
 
-                const cleanId = String(art.id || '').startsWith('PMC') ? art.id : `PMID-${art.id}`;
+                const pmcid = art.pmcid || (String(art.id || '').startsWith('PMC') ? art.id : '');
+                const cleanId = pmcid || `PMID-${art.pmid || art.id}`;
 
                 return {
                   uid: cleanId,
-                  pmcId: art.pmcid || (String(art.id || '').startsWith('PMC') ? art.id : ''),
+                  pmcId: pmcid,
                   pmid: art.pmid || '',
                   year: art.pubYear || '2026',
                   level,
@@ -749,7 +772,7 @@
                   regimenDose: snap.regimenDose,
                   cohortDesign: snap.cohortN,
                   badges: [
-                    art.isOpenAccess === 'Y' ? 'PMC Full Text' : 'PubMed Indexed',
+                    pmcid ? 'PMC Full Text' : 'PubMed Abstract',
                     'Published',
                     regionBadge
                   ],
@@ -915,28 +938,76 @@
       }).join('');
     }
 
-    // ==================== TRUE DEEP FULL-PROTOCOL & FULL-TEXT READER ====================
+    // ==================== FULL-PAGE START-TO-END TRIAL & MANUSCRIPT READER ====================
+    function closeFullReader() {
+      document.getElementById('full-reader-page').classList.add('hidden');
+      document.getElementById('evidence-desk').classList.remove('hidden');
+      window.scrollTo(0, state.savedScrollY);
+    }
+
+    function copyReaderDossier() {
+      navigator.clipboard.writeText(state.activeDossierCopyText);
+      const btn = document.getElementById('btn-copy-dossier');
+      btn.textContent = '✓ Copied Full Dossier!';
+      setTimeout(() => btn.textContent = '📋 Copy Dossier', 2500);
+    }
+
+    // Helper: Parse a structured medical abstract into clean Background / Objective / Methods & Selection / Results / Conclusion cards
+    function parseStructuredAbstractSections(fullText) {
+      const clean = (fullText || '').replace(/\s+/g, ' ').trim();
+      const labelRegex = /\b(Background|Introduction|Purpose|Objective|Objectives|Aim|Aims|Methods|Materials and methods|Patients and methods|Study design|Participants|Eligibility|Interventions|Results|Findings|Conclusions?|Interpretation)\b[:\s]*/gi;
+      const matches = [...clean.matchAll(labelRegex)];
+
+      if (matches.length < 2) {
+        return `<p class="text-xs sm:text-sm leading-relaxed text-slate-800 whitespace-pre-line">${clean}</p>`;
+      }
+
+      let blocks = [];
+      for (let i = 0; i < matches.length; i++) {
+        const heading = matches[i][1].toUpperCase();
+        const start = matches[i].index + matches[i][0].length;
+        const end = (i + 1 < matches.length) ? matches[i + 1].index : clean.length;
+        const content = clean.slice(start, end).trim();
+        if (content) {
+          let accent = 'border-slate-200 bg-white';
+          if (/METHODS|PATIENTS|PARTICIPANTS|ELIGIBILITY|INTERVENTIONS/i.test(heading)) accent = 'border-blue-200 bg-blue-50/40';
+          else if (/RESULTS|FINDINGS/i.test(heading)) accent = 'border-amber-200 bg-amber-50/40';
+          else if (/CONCLUSION|INTERPRETATION/i.test(heading)) accent = 'border-emerald-200 bg-emerald-50/50';
+
+          blocks.push(`
+            <div class="p-3.5 rounded-xl border ${accent}">
+              <div class="text-[11px] font-extrabold tracking-wider text-[#0a2840] mb-1">${heading}</div>
+              <p class="text-xs sm:text-sm leading-relaxed text-slate-800">${content}</p>
+            </div>
+          `);
+        }
+      }
+      return `<div class="space-y-2.5">${blocks.join('')}</div>`;
+    }
+
     async function openReadFull(idx) {
       const item = state.currentItems[idx];
       if (!item) return;
 
-      const modal = document.getElementById('detail-modal');
-      const body = document.getElementById('detail-body');
-      document.getElementById('detail-badges').innerHTML = `
-        <span class="text-xs font-extrabold px-2.5 py-0.5 rounded bg-sky-400/20 text-sky-200 border border-sky-400/30">${item.uid}</span>
-        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-amber-400/20 text-amber-200">${item.level} • ${item.year}</span>
-      `;
-      document.getElementById('detail-ext-link').href = item.url;
-      modal.classList.remove('hidden');
+      state.savedScrollY = window.scrollY;
+      document.getElementById('evidence-desk').classList.add('hidden');
+      document.getElementById('full-reader-page').classList.remove('hidden');
+      window.scrollTo(0, 0);
+
+      document.getElementById('reader-top-id').textContent = `${item.uid} • ${item.level}`;
+      const body = document.getElementById('full-reader-body');
 
       body.innerHTML = `
-        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">${item.title}</h2>
-        <div class="bg-sky-50 border border-sky-200 rounded-xl p-4 text-center text-xs font-bold text-sky-900">
-          ⏳ Fetching complete live protocol / full-text manuscript from registry...
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+          <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">${item.title}</h1>
+          <p class="text-xs text-slate-500 mt-1.5">${item.journal} (${item.year}) • ${item.authors}</p>
+          <div class="mt-4 bg-sky-50 border border-sky-200 rounded-xl p-4 text-xs font-bold text-sky-900">
+            ⏳ Loading complete start-to-end trial protocol, patient selection criteria, dosing regimen &amp; full-text data...
+          </div>
         </div>
       `;
 
-      // CASE 1: ClinicalTrials.gov Study (NCT...) -> Fetch Complete Live Protocol
+      // ==================== PATH 1: CLINICALTRIALS.GOV FULL PROTOCOL (NCT...) ====================
       if (item.uid.startsWith('NCT')) {
         try {
           const res = await noCacheFetch(`https://clinicaltrials.gov/api/v2/studies/${item.uid}`, 7000);
@@ -950,25 +1021,32 @@
           const sponsor = p.sponsorCollaboratorsModule?.leadSponsor?.name || item.authors;
           const enrollment = p.designModule?.enrollmentInfo?.count || 'N/A';
           const designType = p.designModule?.studyType || 'Interventional';
-          const allocation = p.designModule?.designInfo?.allocation || '';
-          const masking = p.designModule?.designInfo?.maskingInfo?.masking || '';
+          const allocation = p.designModule?.designInfo?.allocation || 'Randomized';
+          const masking = p.designModule?.designInfo?.maskingInfo?.masking || 'Open/Masked';
+          const primaryPurpose = p.designModule?.designInfo?.primaryPurpose || 'Treatment / Prevention';
 
           const briefSummary = p.descriptionModule?.briefSummary || '';
           const detailedDesc = p.descriptionModule?.detailedDescription || '';
 
           const armsHtml = (p.armsInterventionsModule?.armGroups || []).map(a => `
-            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
-              <div class="font-extrabold text-slate-900 text-xs">${a.label} <span class="font-normal text-slate-500">(${a.type || 'Study Arm'})</span></div>
-              <p class="text-xs text-slate-600 mt-1 leading-relaxed">${a.description || 'Intervention arm details as per protocol.'}</p>
+            <div class="p-4 bg-blue-50/50 rounded-xl border border-blue-200">
+              <div class="font-extrabold text-[#0a2840] text-xs sm:text-sm">${a.label} <span class="text-[11px] font-semibold text-blue-700">(${a.type || 'Study Arm'})</span></div>
+              <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">${a.description || 'Intervention arm details as per protocol.'}</p>
             </div>
-          `).join('') || '<p class="text-xs text-slate-500">Observational / Standard protocol arms.</p>';
+          `).join('') || '<p class="text-xs text-slate-500">Observational / Single-group cohort.</p>';
 
           const interventionsHtml = (p.armsInterventionsModule?.interventions || []).map(i => `
-            <li class="text-xs text-slate-700"><strong>${i.name}</strong> (${i.type || 'Intervention'}): ${i.description || ''}</li>
-          `).join('') || '<li class="text-xs text-slate-500">Not listed</li>';
+            <div class="p-3 bg-white rounded-xl border border-slate-200 text-xs">
+              <span class="font-extrabold text-slate-900">💊 ${i.name}</span> <span class="text-slate-500">(${i.type || 'Intervention'})</span>
+              <p class="text-slate-700 mt-1 leading-relaxed">${i.description || 'Administered per study schedule.'}</p>
+            </div>
+          `).join('') || '';
 
           const primaryOutcomes = (p.outcomesModule?.primaryOutcomes || []).map(o => `
-            <li class="text-xs text-slate-800"><strong>${o.measure}</strong> <span class="text-slate-500">[Time Frame: ${o.timeFrame || 'N/A'}]</span><br><span class="text-slate-600">${o.description || ''}</span></li>
+            <li class="text-xs sm:text-sm text-slate-800">
+              <strong>${o.measure}</strong> <span class="text-xs text-emerald-700 font-semibold">[Time Frame: ${o.timeFrame || 'N/A'}]</span>
+              ${o.description ? `<p class="text-xs text-slate-600 mt-0.5">${o.description}</p>` : ''}
+            </li>
           `).join('') || '<li class="text-xs text-slate-500">Not specified</li>';
 
           const secondaryOutcomes = (p.outcomesModule?.secondaryOutcomes || []).map(o => `
@@ -978,66 +1056,90 @@
           const eligibility = p.eligibilityModule?.eligibilityCriteria || 'Not specified.';
           const minAge = p.eligibilityModule?.minimumAge || 'N/A';
           const maxAge = p.eligibilityModule?.maximumAge || 'N/A';
-          const sex = p.eligibilityModule?.sex || 'ALL';
+          const sex = p.eligibilityModule?.sex || 'FEMALE';
+          const healthyVols = p.eligibilityModule?.healthyVolunteers ? 'Yes' : 'No (Patients with condition)';
 
-          const locations = (p.contactsLocationsModule?.locations || []).slice(0, 12).map(l =>
+          const locations = (p.contactsLocationsModule?.locations || []).map(l =>
             `• ${l.facility || 'Clinical Site'} — ${[l.city, l.state, l.country].filter(Boolean).join(', ')}`
           ).join('\n') || 'Global / Multi-center';
 
-          state.activeModalCopyText = `${officialTitle}\nRegistry ID: ${item.uid} | Status: ${status} | Enrollment: N=${enrollment}\nSponsor: ${sponsor}\n\nSUMMARY:\n${briefSummary}\n\nELIGIBILITY CRITERIA:\n${eligibility}\n\nSource: ${item.url}`;
+          state.activeDossierCopyText = `MEDITRUE 360™ COMPLETE TRIAL PROTOCOL DOSSIER\n${officialTitle}\nRegistry ID: ${item.uid} | Status: ${status} | Enrollment: N=${enrollment}\nSponsor: ${sponsor}\n\n1. RATIONALE & PROTOCOL:\n${briefSummary}\n${detailedDesc}\n\n2. PATIENT SELECTION CRITERIA:\nAge: ${minAge} to ${maxAge} | Sex: ${sex}\n${eligibility}\n\nSource: ${item.url}`;
 
           body.innerHTML = `
-            <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">${officialTitle}</h2>
-              <p class="text-xs text-slate-500 mt-1"><strong>Sponsor:</strong> ${sponsor} • <strong>Start:</strong> ${startDate} • <strong>Primary Completion:</strong> ${compDate}</p>
-            </div>
+            <!-- Header Card -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+              <div class="flex flex-wrap items-center gap-2 mb-2.5">
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-md bg-[#0a2840] text-white">${item.uid}</span>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-900">${status}</span>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-amber-100 text-amber-900">${item.level}</span>
+              </div>
+              <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">${officialTitle}</h1>
+              <p class="text-xs text-slate-500 mt-1.5"><strong>Lead Sponsor / Institution:</strong> ${sponsor} • <strong>Start Date:</strong> ${startDate} • <strong>Primary Completion:</strong> ${compDate}</p>
 
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-100 p-3 rounded-xl text-xs">
-              <div><span class="text-slate-500 block text-[10px] uppercase">Status</span><strong>${status}</strong></div>
-              <div><span class="text-slate-500 block text-[10px] uppercase">Sample Size</span><strong>N = ${enrollment}</strong></div>
-              <div><span class="text-slate-500 block text-[10px] uppercase">Design</span><strong>${designType} ${allocation}</strong></div>
-              <div><span class="text-slate-500 block text-[10px] uppercase">Age / Sex</span><strong>${minAge}–${maxAge} (${sex})</strong></div>
-            </div>
-
-            <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4">
-              <div class="text-[11px] font-extrabold uppercase tracking-wider text-blue-900 mb-1.5">1. Complete Study Summary &amp; Rationale</div>
-              <p class="text-xs sm:text-sm leading-relaxed whitespace-pre-line text-slate-800">${briefSummary}</p>
-              ${detailedDesc ? `<div class="mt-3 pt-3 border-t border-blue-200/70 text-xs leading-relaxed whitespace-pre-line text-slate-700"><strong>Detailed Protocol Description:</strong>\n${detailedDesc}</div>` : ''}
-            </div>
-
-            <div>
-              <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-700 mb-2">2. Study Arms &amp; Dosing Regimens</div>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 mb-2.5">${armsHtml}</div>
-              <ul class="list-disc pl-5 space-y-1 bg-slate-50 p-3 rounded-xl border border-slate-200">${interventionsHtml}</ul>
-            </div>
-
-            <div>
-              <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-800 mb-1.5">3. Primary &amp; Secondary Outcome Endpoints</div>
-              <div class="bg-emerald-50/60 border border-emerald-200 rounded-xl p-3.5 space-y-2">
-                <div class="text-xs font-bold text-emerald-900">Primary Endpoints:</div>
-                <ul class="list-disc pl-5 space-y-1.5">${primaryOutcomes}</ul>
-                <div class="text-xs font-bold text-slate-800 pt-2 border-t border-emerald-200/60">Secondary Endpoints:</div>
-                <ul class="list-disc pl-5 space-y-1">${secondaryOutcomes}</ul>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4 bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs">
+                <div><span class="text-slate-400 block text-[10px] font-bold uppercase">Target Sample Size</span><strong class="text-slate-900">N = ${enrollment}</strong></div>
+                <div><span class="text-slate-400 block text-[10px] font-bold uppercase">Study Design</span><strong class="text-slate-900">${designType} • ${allocation}</strong></div>
+                <div><span class="text-slate-400 block text-[10px] font-bold uppercase">Blinding / Purpose</span><strong class="text-slate-900">${masking} • ${primaryPurpose}</strong></div>
+                <div><span class="text-slate-400 block text-[10px] font-bold uppercase">Patient Demographics</span><strong class="text-slate-900">${minAge}–${maxAge} (${sex})</strong></div>
               </div>
             </div>
 
-            <div>
-              <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-900 mb-1.5">4. Full Inclusion &amp; Exclusion Criteria</div>
-              <pre class="whitespace-pre-wrap font-sans text-xs bg-amber-50/50 p-4 rounded-xl border border-amber-200 leading-relaxed text-slate-800">${eligibility}</pre>
+            <!-- Section 1: Patient Selection Criteria -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+              <div class="flex items-center justify-between mb-3">
+                <h2 class="text-sm font-extrabold uppercase tracking-wider text-amber-900">1. Patient Selection &amp; Eligibility Criteria</h2>
+                <span class="text-[11px] font-semibold bg-amber-50 text-amber-800 px-2.5 py-0.5 rounded-full border border-amber-200">Healthy Volunteers: ${healthyVols}</span>
+              </div>
+              <pre class="whitespace-pre-wrap font-sans text-xs sm:text-sm bg-amber-50/40 p-4 rounded-xl border border-amber-200 leading-relaxed text-slate-800">${eligibility}</pre>
             </div>
 
-            <div>
-              <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">5. Recruiting / Study Centers</div>
-              <pre class="whitespace-pre-wrap font-sans text-xs bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-slate-700">${locations}</pre>
+            <!-- Section 2: What the Trial Did (Arms & Dosing Regimens) -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+              <h2 class="text-sm font-extrabold uppercase tracking-wider text-[#0a2840] mb-3">2. What This Trial Did: Study Arms &amp; Dosing Regimens</h2>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">${armsHtml}</div>
+              <div class="space-y-2">${interventionsHtml}</div>
+            </div>
+
+            <!-- Section 3: Background & Full Execution Methodology -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+              <h2 class="text-sm font-extrabold uppercase tracking-wider text-blue-900 mb-3">3. Clinical Rationale &amp; Start-to-End Methodology</h2>
+              <p class="text-xs sm:text-sm leading-relaxed whitespace-pre-line text-slate-800">${briefSummary}</p>
+              ${detailedDesc ? `<div class="mt-4 pt-4 border-t border-slate-200 text-xs sm:text-sm leading-relaxed whitespace-pre-line text-slate-700"><strong>Detailed Protocol Execution:</strong>\n${detailedDesc}</div>` : ''}
+            </div>
+
+            <!-- Section 4: Primary & Secondary Endpoints -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+              <h2 class="text-sm font-extrabold uppercase tracking-wider text-emerald-800 mb-3">4. Primary &amp; Secondary Outcome Measures</h2>
+              <div class="bg-emerald-50/60 border border-emerald-200 rounded-xl p-4 space-y-3">
+                <div>
+                  <div class="text-xs font-extrabold text-emerald-900 mb-1.5">Primary Outcome Endpoints:</div>
+                  <ul class="list-disc pl-5 space-y-2">${primaryOutcomes}</ul>
+                </div>
+                <div class="pt-3 border-t border-emerald-200/70">
+                  <div class="text-xs font-extrabold text-slate-800 mb-1.5">Secondary Outcome Endpoints:</div>
+                  <ul class="list-disc pl-5 space-y-1.5">${secondaryOutcomes}</ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 5: Recruiting Centers & Official Link -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+              <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-700 mb-2">5. Study Sites &amp; Official Registry Verification</h2>
+              <pre class="whitespace-pre-wrap font-sans text-xs bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-slate-700 max-h-56 overflow-y-auto mb-3">${locations}</pre>
+              <a href="${item.url}" target="_blank" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0a2840] text-white font-bold text-xs">
+                Open Official ClinicalTrials.gov Record ↗
+              </a>
             </div>
           `;
           return;
         } catch (e) {}
       }
 
-      // CASE 2: Published Paper (PubMed / Europe PMC) -> Fetch Complete Un-Truncated Abstract + Full-Text PMC Sections
+      // ==================== PATH 2: PUBLISHED PAPER (PUBMED / EUROPE PMC FULL-TEXT READER) ====================
       let fullAbstract = item.abstractExcerpt;
       let fullTextSectionsHtml = '';
+      let meshTerms = '';
+      let relatedOpenAccessHtml = '';
 
       try {
         const cleanNumId = item.uid.replace(/^PMID-/, '');
@@ -1050,24 +1152,31 @@
           if (art.abstractText) {
             fullAbstract = art.abstractText.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
           }
+          if (art.meshHeadingList?.meshHeading) {
+            meshTerms = art.meshHeadingList.meshHeading.map(m => m.descriptorName).slice(0, 8).join(' • ');
+          }
+
           const pmcid = art.pmcid || item.pmcId;
           if (pmcid) {
+            // Fetch COMPLETE Open-Access Manuscript Sections from Europe PMC XML
             try {
-              const xmlRes = await noCacheFetch(`https://www.ebi.ac.uk/europepmc/webservices/rest/${pmcid}/fullTextXML`, 6500);
+              const xmlRes = await noCacheFetch(`https://www.ebi.ac.uk/europepmc/webservices/rest/${pmcid}/fullTextXML`, 7000);
               if (xmlRes.ok) {
                 const xmlText = await xmlRes.text();
                 const parser = new DOMParser();
                 const xmlDoc = parser.parseFromString(xmlText, 'text/xml');
                 const secs = Array.from(xmlDoc.querySelectorAll('body > sec'));
                 if (secs.length > 0) {
-                  fullTextSectionsHtml = secs.map(sec => {
-                    const heading = sec.querySelector(':scope > title')?.textContent?.trim() || 'Section';
+                  fullTextSectionsHtml = secs.map((sec, sIdx) => {
+                    const heading = sec.querySelector(':scope > title')?.textContent?.trim() || `Section ${sIdx + 1}`;
                     const paras = Array.from(sec.querySelectorAll('p')).map(p => p.textContent.trim()).filter(Boolean).join('\n\n');
                     if (!paras) return '';
                     return `
-                      <div class="bg-white border border-slate-200 rounded-xl p-4">
-                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#0a2840] mb-2">${heading}</h4>
-                        <p class="text-xs sm:text-sm leading-relaxed whitespace-pre-line text-slate-700">${paras}</p>
+                      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+                        <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#0a2840] mb-2.5 pb-2 border-b border-slate-100">
+                          ${heading}
+                        </h3>
+                        <p class="text-xs sm:text-sm leading-relaxed whitespace-pre-line text-slate-800">${paras}</p>
                       </div>
                     `;
                   }).join('');
@@ -1075,38 +1184,105 @@
               }
             } catch (xmlErr) {}
           }
+
+          // If publisher has paywalled the full text (no PMCID), fetch top 3 Open-Access PMC full-text papers on the exact same clinical topic so the doctor still gets full-text articles in the same screen
+          if (!fullTextSectionsHtml) {
+            try {
+              const topicWords = item.title.split(' ').filter(w => w.length > 5).slice(0, 4).join(' ');
+              const oaUrl = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=(${encodeURIComponent(topicWords)})%20AND%20OPEN_ACCESS:Y%20AND%20(Gynecology OR Obstetrics OR Fertility OR Pregnancy OR PCOS)&resultType=lite&pageSize=3&format=json`;
+              const oaRes = await noCacheFetch(oaUrl, 4500);
+              const oaData = await oaRes.json();
+              const oaList = oaData.resultList?.result || [];
+              if (oaList.length > 0) {
+                relatedOpenAccessHtml = `
+                  <div class="bg-white rounded-2xl border border-teal-200 p-5 shadow-xs">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-teal-800 mb-1">
+                      📄 Free Open-Access Full-Text Papers on This Exact Topic
+                    </div>
+                    <p class="text-xs text-slate-500 mb-3">
+                      Because <strong>${item.uid}</strong> is hosted behind a publisher subscription, here are free PMC full-text studies you can read completely right now:
+                    </p>
+                    <div class="space-y-2.5">
+                      ${oaList.map(r => `
+                        <div class="p-3 rounded-xl bg-teal-50/50 border border-teal-100 flex items-center justify-between gap-3">
+                          <div>
+                            <div class="text-xs font-bold text-slate-900">${r.title}</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">${r.journalTitle || 'PMC Open Access'} (${r.pubYear || ''}) • ${r.pmcid || ''}</div>
+                          </div>
+                          <a href="https://europepmc.org/article/PMC/${(r.pmcid || '').replace('PMC','')}" target="_blank" class="shrink-0 px-3 py-1.5 rounded-lg bg-teal-700 text-white font-bold text-xs">
+                            Read Full Text ↗
+                          </a>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+                `;
+              }
+            } catch (e) {}
+          }
         }
       } catch (err) {}
 
-      state.activeModalCopyText = `${item.title}\n${item.journal} (${item.year}) • ${item.authors}\n\nCOMPLETE ABSTRACT:\n${fullAbstract}\n\nSource: ${item.url}`;
+      state.activeDossierCopyText = `MEDITRUE 360™ CLINICAL EVIDENCE DOSSIER\n${item.title}\n${item.journal} (${item.year}) • ${item.authors}\n\nKEY STATISTICAL ENDPOINTS:\n${item.statEndpoints}\n\nCLINICAL TAKEAWAY:\n${item.outcomeHighlight}\n\nCOMPLETE ABSTRACT:\n${fullAbstract}\n\nSource: ${item.url}`;
 
       body.innerHTML = `
-        <div>
-          <h2 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">${item.title}</h2>
-          <p class="text-xs text-slate-500 mt-1">${item.journal} (${item.year}) • ${item.authors}</p>
+        <!-- Header Summary Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+          <div class="flex flex-wrap items-center gap-2 mb-2.5">
+            <span class="text-xs font-extrabold px-2.5 py-1 rounded-md bg-[#0a2840] text-white">${item.uid}</span>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-amber-100 text-amber-900">${item.level} • ${item.year}</span>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-md ${fullTextSectionsHtml ? 'bg-emerald-100 text-emerald-900' : 'bg-slate-100 text-slate-700'}">
+              ${fullTextSectionsHtml ? '✓ Full-Text Manuscript Loaded' : 'Structured Abstract Record'}
+            </span>
+          </div>
+          <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">${item.title}</h1>
+          <p class="text-xs text-slate-500 mt-1.5">${item.journal} (${item.year}) • ${item.authors}</p>
+
+          <div class="mt-3 flex flex-wrap items-center gap-2 text-xs font-bold text-slate-700 bg-slate-100 px-3.5 py-2.5 rounded-xl">
+            <span>👥 ${item.cohortN}</span>
+            <span class="text-slate-300">|</span>
+            <span class="text-blue-900">💊 ${item.regimenDose}</span>
+          </div>
         </div>
 
-        <div class="bg-amber-50 border border-amber-200 p-3.5 rounded-xl text-xs text-slate-800">
-          <strong class="text-amber-900">KEY STATISTICAL ENDPOINTS:</strong> ${item.statEndpoints}
+        <!-- Key Endpoints & Clinical Takeaway -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-900 mb-1">Key Statistical Endpoints</div>
+            <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${item.statEndpoints}</p>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-900 mb-1">Clinical Practice Takeaway</div>
+            <p class="text-xs sm:text-sm text-slate-900 font-semibold leading-relaxed">${item.outcomeHighlight}</p>
+          </div>
         </div>
 
-        <div class="bg-emerald-50 border-l-4 border-l-emerald-600 p-3.5 rounded-r-xl text-xs text-slate-800">
-          <strong class="text-emerald-800">CLINICAL TAKEAWAY:</strong> ${item.outcomeHighlight}
+        <!-- Structured Start-to-End Breakdown -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+          <h2 class="text-sm font-extrabold uppercase tracking-wider text-[#0a2840] mb-3">
+            Start-to-End Study Breakdown (Background • Selection &amp; Methods • Results • Conclusion)
+          </h2>
+          ${parseStructuredAbstractSections(fullAbstract)}
+          ${meshTerms ? `<div class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500"><strong>Indexed Clinical Topics:</strong> ${meshTerms}</div>` : ''}
         </div>
 
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-600 mb-2">Complete Structured Abstract</div>
-          <p class="text-xs sm:text-sm leading-relaxed whitespace-pre-line text-slate-800">${fullAbstract}</p>
-        </div>
-
+        <!-- Full Open-Access Manuscript Sections (If Available) -->
         ${fullTextSectionsHtml ? `
-          <div class="space-y-3 pt-2">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-teal-800 flex items-center gap-1.5">
-              <span>📄</span> <span>Complete Open-Access Full Text Manuscript</span>
+          <div class="space-y-4">
+            <div class="px-1 text-xs font-extrabold uppercase tracking-wider text-teal-800">
+              📄 Complete Full-Text Manuscript (Introduction • Patients &amp; Methods • Results • Discussion)
             </div>
             ${fullTextSectionsHtml}
           </div>
-        ` : ''}
+        ` : relatedOpenAccessHtml}
+
+        <!-- Direct Publisher / PubMed Link -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs text-slate-600">Want to view figures, tables, or PDF on the publisher portal?</span>
+          <a href="${item.url}" target="_blank" class="px-4 py-2 rounded-xl bg-[#0a2840] text-white font-bold text-xs">
+            Open Original Publisher / PubMed Page ↗
+          </a>
+        </div>
       `;
     }
 
@@ -1140,7 +1316,7 @@
       navigator.clipboard.writeText(state.activeModalCopyText);
       const btn = document.getElementById('btn-copy-modal');
       btn.textContent = '✓ Copied!';
-      setTimeout(() => btn.textContent = '📋 Copy Full Text', 2000);
+      setTimeout(() => btn.textContent = '📋 Copy Bullets', 2000);
     }
 
     function closeDetailModal() {

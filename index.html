@@ -129,7 +129,7 @@
           </h1>
 
           <p class="text-slate-300/90 text-xs sm:text-sm mt-4 leading-relaxed max-w-xl font-normal">
-            An executive clinical intelligence terminal curated exclusively for Gynecologists &amp; IVF Specialists—synthesizing worldwide trial registries across 220+ countries, posted outcome tables, and Level-1 PubMed evidence into instant bedside protocols.
+            An executive clinical intelligence terminal curated exclusively for Gynecologists &amp; IVF Specialists—synthesizing worldwide trial registries across 220+ countries, all 18 WHO Primary Registries, posted outcome tables, and Level-1 PubMed evidence into instant bedside protocols.
           </p>
         </div>
 
@@ -137,7 +137,7 @@
           <div class="glass-stat rounded-2xl p-3 sm:p-4">
             <div class="text-[10px] font-bold uppercase tracking-wider text-sky-300 mb-0.5">All Countries</div>
             <div class="text-sm sm:text-base font-extrabold text-white">220+ Nations</div>
-            <div class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">NIH • CTRI • 18 WHO Regs</div>
+            <div class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">NIH • CTRI • 18/18 WHO</div>
           </div>
           <div class="glass-stat rounded-2xl p-3 sm:p-4">
             <div class="text-[10px] font-bold uppercase tracking-wider text-amber-300 mb-0.5">Evidence Grade</div>
@@ -180,7 +180,7 @@
             MODULE 01 • LIVE &amp; ACTIVE
           </span>
           <span class="text-[11px] font-bold text-slate-400 tracking-wide">
-            PubMed • ClinicalTrials.gov • CTRI • WHO ICTRP • OpenAlex
+            PubMed • ClinicalTrials.gov • CTRI • 18/18 WHO ICTRP • OpenAlex
           </span>
         </div>
 
@@ -284,7 +284,7 @@
           <button onclick="backToHome()" class="text-emerald-300 hover:text-emerald-200 font-bold flex items-center gap-1">
             ← Meditrue 360™ Home
           </button>
-          <span class="champagne-pill text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">🌎 220+ COUNTRIES • 18 WHO REGISTRIES</span>
+          <span class="champagne-pill text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">🌎 220+ COUNTRIES • 18/18 WHO REGISTRIES</span>
         </div>
 
         <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
@@ -297,7 +297,7 @@
         </div>
 
         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
-          CTRI (India) • NIH (Global) • EU-CTR/CTIS • ISRCTN (UK) • ChiCTR • ANZCTR • jRCT • KCT • IRCT • PACTR (Africa) • ReBEC (Brazil) • PubMed &amp; OpenAlex
+          CTRI (India) • NIH (Global) • EU-CTIS • ISRCTN • ChiCTR • ANZCTR • jRCT • CRiS • DRKS • IRCT • PACTR • ReBEC • TCTR • SLCTR • REPEC • RPCEC • LBCTR • ITMCTR • PubMed &amp; OpenAlex
         </p>
 
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
@@ -314,7 +314,7 @@
             Upcoming
           </button>
           <button onclick="setSourceTab(this, 'WORLD_REG')" class="src-pill shrink-0 text-xs font-bold px-3.5 py-1.5 rounded-full bg-white/10 text-slate-200 border border-white/15 transition">
-            WHO ICTRP (18 National Regs)
+            WHO ICTRP (18/18 National Regs)
           </button>
           <button onclick="showSavedItems()" class="src-pill shrink-0 text-xs font-bold px-3.5 py-1.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 transition">
             ★ Saved (<span id="saved-count">0</span>)
@@ -442,18 +442,32 @@
 
           <select id="portal-jump" onchange="jumpOfficialRegistry(this)" class="px-3 py-2 rounded-xl border border-amber-300 text-xs font-bold text-amber-900 bg-amber-50/90">
             <option value="">🌐 Verify on Official Registry ↗</option>
-            <option value="WHO">🌐 WHO ICTRP (All 18 Primary Regs)</option>
-            <option value="CTRI">🇮🇳 CTRI India Portal</option>
-            <option value="CTIS">🇪🇺 EU CTIS (European Union)</option>
-            <option value="ISRCTN">🇬🇧 ISRCTN Registry (UK/Global)</option>
-            <option value="ANZCTR">🇦🇺 ANZCTR (Australia &amp; NZ)</option>
-            <option value="CHICTR">🇨🇳 ChiCTR (China)</option>
-            <option value="JRCT">🇯🇵 jRCT (Japan)</option>
-            <option value="IRCT">🇮🇷 IRCT (Iran)</option>
-            <option value="PACTR">🇿🇦 PACTR (Pan-African)</option>
-            <option value="REBEC">🇧🇷 ReBEC (Brazil)</option>
-            <option value="DRKS">🇩🇪 DRKS (Germany)</option>
-            <option value="TCTR">🇹🇭 TCTR (Thailand)</option>
+            <optgroup label="WHO ICTRP &amp; 18/18 Primary Registries">
+              <option value="WHO">🌐 WHO ICTRP (All 18 Primary Regs)</option>
+              <option value="CTRI">🇮🇳 CTRI India Portal</option>
+              <option value="CTIS">🇪🇺 EU CTIS (European Union)</option>
+              <option value="ISRCTN">🇬🇧 ISRCTN Registry (UK/Global)</option>
+              <option value="ANZCTR">🇦🇺 ANZCTR (Australia &amp; NZ)</option>
+              <option value="CHICTR">🇨🇳 ChiCTR (China)</option>
+              <option value="JRCT">🇯🇵 jRCT (Japan)</option>
+              <option value="CRIS">🇰🇷 CRiS (South Korea)</option>
+              <option value="DRKS">🇩🇪 DRKS (Germany)</option>
+              <option value="REBEC">🇧🇷 ReBEC (Brazil)</option>
+              <option value="IRCT">🇮🇷 IRCT (Iran)</option>
+              <option value="PACTR">🇿🇦 PACTR (Pan-African)</option>
+              <option value="TCTR">🇹🇭 TCTR (Thailand)</option>
+              <option value="SLCTR">🇱🇰 SLCTR (Sri Lanka)</option>
+              <option value="REPEC">🇵🇪 REPEC (Peru)</option>
+              <option value="RPCEC">🇨🇺 RPCEC (Cuba)</option>
+              <option value="LBCTR">🇱🇧 LBCTR (Lebanon)</option>
+              <option value="ITMCTR">🌿 ITMCTR (Traditional Medicine)</option>
+            </optgroup>
+            <optgroup label="OB/GYN &amp; Gynecologic Oncology Networks">
+              <option value="CENTERWATCH">🩺 CenterWatch (OB/GYN &amp; Women's Health)</option>
+              <option value="GOG">🎗️ GOG Foundation (Gyn Oncology Trials)</option>
+              <option value="GCIG">🌍 GCIG / IGCS (Global Gyn Oncology)</option>
+              <option value="KOLGOTRG">🇮🇳 KolGOTrg (India Gyn Oncology Network)</option>
+            </optgroup>
           </select>
         </div>
 
@@ -867,7 +881,6 @@
       return OBGYN_REGEX.test(blob);
     }
 
-    // Clean sentence-boundary truncation (never cuts mid-word)
     function smartTruncate(text, maxLen = 250) {
       if (!text) return '';
       const clean = text.replace(/\s+/g, ' ').trim();
@@ -895,7 +908,6 @@
       if (!rawInput) return 1;
       const cleanRaw = rawInput.trim().toLowerCase();
       if (title.includes(cleanRaw)) return 3;
-      // Check UK/US spelling variants
       const altForms = [];
       if (cleanRaw.includes('anemia')) altForms.push(cleanRaw.replace('anemia', 'anaemia'));
       if (cleanRaw.includes('anaemia')) altForms.push(cleanRaw.replace('anaemia', 'anemia'));
@@ -1155,11 +1167,21 @@
         ANZCTR: `https://www.anzctr.org.au/TrialSearch.aspx`,
         CHICTR: `https://www.chictr.org.cn/searchprojEN.html`,
         JRCT: `https://jrct.niph.go.jp/search`,
+        CRIS: `https://cris.nih.go.kr/cris/search/listDetail.do`,
+        DRKS: `https://drks.de/search/en`,
+        REBEC: `https://ensaiosclinicos.gov.br/rg/?q=${q}`,
         IRCT: `https://irct.behdasht.gov.ir/search/result?query=${q}`,
         PACTR: `https://pactr.samrc.ac.za/Search.aspx`,
-        REBEC: `https://ensaiosclinicos.gov.br/rg/?q=${q}`,
-        DRKS: `https://drks.de/search/en`,
-        TCTR: `https://www.thaiclinicaltrials.org/`
+        TCTR: `https://www.thaiclinicaltrials.org/`,
+        SLCTR: `https://slctr.lk/trials`,
+        REPEC: `https://ensayosclinicos-repec.ins.gob.pe/en/`,
+        RPCEC: `https://rpcec.sld.cu/en/home`,
+        LBCTR: `https://lbctr.moph.gov.lb/`,
+        ITMCTR: `http://itmctr.ccebtcm.org.cn/en-US`,
+        CENTERWATCH: `https://www.centerwatch.com/clinical-trials/listings/therapeutic-area/11/obstetrics-gynecology-womens-health`,
+        GOG: `https://www.gog.org/gog-partners/trial-search/`,
+        GCIG: `https://igcs.org/ecn-gcig/`,
+        KOLGOTRG: `https://www.kolgotrg.org/trials/`
       };
       if (urls[target]) window.open(urls[target], '_blank');
       selectEl.value = '';
@@ -1172,13 +1194,17 @@
       if (/\bISRCTN/i.test(blob) || /United Kingdom|London|Oxford|Cambridge/i.test(blob)) return '🇬🇧 ISRCTN / UK';
       if (/\bEUCTR|\bCTIS/i.test(blob) || /Germany|France|Italy|Spain|Netherlands|Sweden|Denmark|Belgium|Europe/i.test(blob)) return '🇪🇺 EU-CTR / Europe';
       if (/\bjRCT|\bUMIN/i.test(blob) || /Japan|Tokyo|Osaka/i.test(blob)) return '🇯🇵 jRCT / Japan';
-      if (/\bKCT\d+/i.test(blob) || /Korea|Seoul/i.test(blob)) return '🇰🇷 CRIS / Korea';
+      if (/\bKCT\d+|\bCRiS/i.test(blob) || /Korea|Seoul/i.test(blob)) return '🇰🇷 CRiS / Korea';
       if (/\bIRCT/i.test(blob) || /Iran|Tehran/i.test(blob)) return '🇮🇷 IRCT / Iran';
       if (/\bPACTR/i.test(blob) || /South Africa|Nigeria|Kenya|Ethiopia|Egypt|Ghana/i.test(blob)) return '🌍 PACTR / Africa';
-      if (/\bRBR-|\bReBEC/i.test(blob) || /Brazil|Mexico|Argentina|Colombia|Chile|Peru/i.test(blob)) return '🇧🇷 ReBEC / LatAm';
+      if (/\bRBR-|\bReBEC/i.test(blob) || /Brazil|Mexico|Argentina|Colombia|Chile/i.test(blob)) return '🇧🇷 ReBEC / LatAm';
       if (/\bDRKS/i.test(blob)) return '🇩🇪 DRKS / Germany';
       if (/\bTCTR/i.test(blob) || /Thailand|Singapore|Malaysia/i.test(blob)) return '🇹🇭 TCTR / SE Asia';
       if (/\bSLCTR/i.test(blob) || /Sri Lanka/i.test(blob)) return '🇱🇰 SLCTR / Sri Lanka';
+      if (/\bREPEC|\bPER-\d+/i.test(blob) || /Peru|Lima/i.test(blob)) return '🇵🇪 REPEC / Peru';
+      if (/\bRPCEC/i.test(blob) || /Cuba|Havana/i.test(blob)) return '🇨🇺 RPCEC / Cuba';
+      if (/\bLBCTR/i.test(blob) || /Lebanon|Beirut/i.test(blob)) return '🇱🇧 LBCTR / Lebanon';
+      if (/\bITMCTR/i.test(blob)) return '🌿 ITMCTR / Trad. Med';
       return '🌎 Global Cohort';
     }
 
@@ -1303,7 +1329,6 @@
             hasIndia ? '🇮🇳 Active India Site' : `🌎 ${countryLabel}`,
             sponsorType
           ];
-          // Only show upcoming readouts (2025 or later)
           if (isRecruiting && completionDate && completionDate >= '2025-01') {
             badges.push(`📅 Readout: ${completionDate}`);
           }
@@ -1547,7 +1572,7 @@
       if (state.sourceTab !== 'ONGOING' && state.sourceTab !== 'FUTURE' && !phaseVal) {
         let fullPmcQ = pmcQuery;
         if (state.sourceTab === 'WORLD_REG') {
-          fullPmcQ += ' AND (CTRI OR ChiCTR OR ACTRN OR ISRCTN OR EUCTR OR jRCT OR KCT OR IRCT OR PACTR OR ReBEC OR DRKS OR TCTR OR SLCTR OR NTR)';
+          fullPmcQ += ' AND (CTRI OR ChiCTR OR ACTRN OR ISRCTN OR EUCTR OR CTIS OR jRCT OR KCT OR CRiS OR IRCT OR PACTR OR ReBEC OR DRKS OR TCTR OR SLCTR OR REPEC OR RPCEC OR LBCTR OR ITMCTR OR NTR)';
         }
         if (state.filters.rct) fullPmcQ += ' AND (PUB_TYPE:"Meta-Analysis" OR PUB_TYPE:"Randomized Controlled Trial")';
         if (regionVal) fullPmcQ += ` AND "${regionVal}"`;
@@ -1690,7 +1715,7 @@
             <div class="flex flex-wrap items-center gap-1.5 mb-2.5">
               ${item.badges.map(b => {
                 let cls = 'bg-sky-50 text-sky-700';
-                if (/India|China|ANZCTR|Japan|Korea|Iran|Africa|Brazil|Europe|UK/i.test(b)) cls = 'bg-rose-50 text-rose-700';
+                if (/India|China|ANZCTR|Japan|Korea|Iran|Africa|Brazil|Europe|UK|Peru|Cuba|Lebanon|Trad\. Med/i.test(b)) cls = 'bg-rose-50 text-rose-700';
                 else if (/Full Text|RECRUITING|Published|Posted|Open Access/i.test(b)) cls = 'bg-emerald-50 text-emerald-700';
                 else if (/Readout/i.test(b)) cls = 'bg-indigo-50 text-indigo-800';
                 else if (/Academic|Industry/i.test(b)) cls = 'bg-slate-100 text-slate-700';
@@ -1815,7 +1840,6 @@
       return `<div class="space-y-2.5">${blocks.join('')}</div>`;
     }
 
-    // BUILD ACTUAL POSTED RESULTS & ADVERSE EVENTS HTML FROM CLINICALTRIALS.GOV resultsSection
     function buildPostedResultsHtml(resultsSection) {
       if (!resultsSection) return '';
       const outcomes = resultsSection.outcomeMeasuresModule?.outcomeMeasures || [];

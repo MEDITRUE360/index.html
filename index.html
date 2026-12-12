@@ -18,9 +18,7 @@
       color: #0b1324;
       -webkit-font-smoothing: antialiased;
     }
-    .font-editorial {
-      font-family: 'Instrument Serif', Georgia, serif;
-    }
+    .font-editorial { font-family: 'Instrument Serif', Georgia, serif; }
     .ultra-obsidian {
       background:
         radial-gradient(ellipse 80% 60% at 85% -10%, rgba(56, 189, 248, 0.22) 0%, transparent 60%),
@@ -280,7 +278,7 @@
           <button onclick="backToHome()" class="text-emerald-300 hover:text-emerald-200 font-bold flex items-center gap-1">
             ← Meditrue 360™ Home
           </button>
-          <span class="champagne-pill text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">⚡ PRECISION CLINICAL SEARCH</span>
+          <span class="champagne-pill text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">⚡ FAST WORLDWIDE ENGINE</span>
         </div>
 
         <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
@@ -341,7 +339,7 @@
         </div>
 
         <div id="standard-search-box" class="flex gap-2 mb-3">
-          <input type="text" id="search-input" placeholder="Search molecule, dose, IVF, PCOS, RIF, DOR, CTRI..."
+          <input type="text" id="search-input" placeholder="Search molecule, dose, Iron, IVF, PCOS, RIF, DOR, CTRI..."
             class="flex-1 px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-600"
             onkeydown="if(event.key==='Enter') { state.activeBriefing = null; renderBriefings(); executeEvidenceSearch(); }" />
           <button onclick="state.activeBriefing = null; renderBriefings(); executeEvidenceSearch();" class="px-5 py-2.5 bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm rounded-xl transition shrink-0">
@@ -524,30 +522,30 @@
 
   <script>
     const ALL_BRIEFINGS = [
-      { label: "PCOS & Myo-Inositol", pmcQuery: '(PCOS OR "Polycystic Ovary") AND (inositol OR "myo-inositol" OR "d-chiro-inositol")', ctQuery: 'Polycystic Ovary Syndrome AND Inositol', fallbackCt: 'Polycystic Ovary Syndrome', boost: /myo-inositol|d-chiro-inositol|inositol/i },
-      { label: "Anemia & Lactoferrin", pmcQuery: '(lactoferrin OR "bovine lactoferrin" OR "ferric pyrophosphate" OR "liposomal iron" OR "sucrosomial iron") AND (anemia OR anaemia OR iron OR ferritin OR hemoglobin OR pregnancy)', ctQuery: 'Lactoferrin AND Iron', fallbackCt: 'Anemia AND Pregnancy', boost: /lactoferrin|ferric pyrophosphate|liposomal iron|sucrosomial/i },
-      { label: "Active Folate (5-MTHF)", pmcQuery: '("5-MTHF" OR "methylfolate" OR "L-methylfolate" OR "methyltetrahydrofolate" OR "Quatrefolic") AND (pregnancy OR preconception OR folate OR homocysteine)', ctQuery: 'Methylfolate OR 5-MTHF', fallbackCt: 'Folic Acid AND Pregnancy', boost: /5-mthf|methylfolate|methyltetrahydrofolate|quatrefolic/i },
-      { label: "DHA + Choline Brain", pmcQuery: '("docosahexaenoic" OR "DHA" OR "choline") AND (pregnancy OR fetal OR neurodevelopment OR maternal)', ctQuery: 'Choline OR DHA AND Pregnancy', fallbackCt: 'Omega-3 AND Pregnancy', boost: /choline|docosahexaenoic|dha/i },
+      { label: "PCOS & Myo-Inositol", pmcQuery: '(PCOS OR "Polycystic Ovary") AND (inositol OR "myo-inositol" OR "d-chiro-inositol")', ctQuery: 'Polycystic Ovary Syndrome Inositol', fallbackCt: 'Polycystic Ovary Syndrome', boost: /myo-inositol|d-chiro-inositol|inositol/i },
+      { label: "Anemia & Lactoferrin", pmcQuery: '(lactoferrin OR "bovine lactoferrin" OR "ferric pyrophosphate" OR "liposomal iron" OR "sucrosomial iron") AND (anemia OR anaemia OR iron OR ferritin OR hemoglobin OR pregnancy)', ctQuery: 'Lactoferrin Anemia Iron', fallbackCt: 'Anemia Pregnancy Iron', boost: /lactoferrin|ferric pyrophosphate|liposomal iron|sucrosomial/i },
+      { label: "Active Folate (5-MTHF)", pmcQuery: '("5-MTHF" OR "methylfolate" OR "L-methylfolate" OR "methyltetrahydrofolate" OR "Quatrefolic") AND (pregnancy OR preconception OR folate OR homocysteine)', ctQuery: 'Methylfolate OR 5-MTHF Pregnancy', fallbackCt: 'Folic Acid Pregnancy', boost: /5-mthf|methylfolate|methyltetrahydrofolate|quatrefolic/i },
+      { label: "DHA + Choline Brain", pmcQuery: '("docosahexaenoic" OR "DHA" OR "choline") AND (pregnancy OR fetal OR neurodevelopment OR maternal)', ctQuery: 'Choline DHA Pregnancy', fallbackCt: 'Omega-3 Pregnancy', boost: /choline|docosahexaenoic|dha/i },
       { label: "Recurrent Pregnancy Loss", pmcQuery: '("recurrent pregnancy loss" OR "recurrent miscarriage" OR "recurrent spontaneous abortion")', ctQuery: 'Recurrent Pregnancy Loss', fallbackCt: 'Recurrent Miscarriage', boost: /recurrent pregnancy loss|recurrent miscarriage/i },
       { label: "Gestational Diabetes", pmcQuery: '("gestational diabetes" OR "GDM")', ctQuery: 'Gestational Diabetes Mellitus', fallbackCt: 'Gestational Diabetes', boost: /gestational diabetes|gdm/i },
-      { label: "Preeclampsia / PIH", pmcQuery: '("preeclampsia" OR "pre-eclampsia" OR "pregnancy-induced hypertension")', ctQuery: 'Preeclampsia', fallbackCt: 'Hypertension AND Pregnancy', boost: /preeclampsia|pre-eclampsia/i },
-      { label: "Magnesium in Pregnancy", pmcQuery: '("magnesium" OR "magnesium bisglycinate" OR "magnesium sulfate" OR "magnesium citrate") AND (pregnancy OR "leg cramps" OR preeclampsia OR preterm)', ctQuery: 'Magnesium AND Pregnancy', fallbackCt: 'Magnesium AND Obstetrics', boost: /magnesium/i },
-      { label: "IVF Luteal Support", pmcQuery: '("luteal phase support" OR "luteal support" OR dydrogesterone OR "vaginal progesterone") AND (IVF OR "frozen embryo transfer" OR ICSI)', ctQuery: 'Luteal Phase Support AND IVF', fallbackCt: 'Progesterone AND IVF', boost: /luteal|dydrogesterone|progesterone/i },
-      { label: "Endometriosis", pmcQuery: '("endometriosis")', ctQuery: 'Endometriosis', fallbackCt: 'Endometriosis AND Pain', boost: /endometriosis/i },
+      { label: "Preeclampsia / PIH", pmcQuery: '("preeclampsia" OR "pre-eclampsia" OR "pregnancy-induced hypertension")', ctQuery: 'Preeclampsia', fallbackCt: 'Hypertension Pregnancy', boost: /preeclampsia|pre-eclampsia/i },
+      { label: "Magnesium in Pregnancy", pmcQuery: '("magnesium" OR "magnesium bisglycinate" OR "magnesium sulfate" OR "magnesium citrate") AND (pregnancy OR "leg cramps" OR preeclampsia OR preterm)', ctQuery: 'Magnesium Pregnancy', fallbackCt: 'Magnesium Obstetrics', boost: /magnesium/i },
+      { label: "IVF Luteal Support", pmcQuery: '("luteal phase support" OR "luteal support" OR dydrogesterone OR "vaginal progesterone") AND (IVF OR "frozen embryo transfer" OR ICSI)', ctQuery: 'Luteal Phase Support IVF', fallbackCt: 'Progesterone IVF', boost: /luteal|dydrogesterone|progesterone/i },
+      { label: "Endometriosis", pmcQuery: '("endometriosis")', ctQuery: 'Endometriosis', fallbackCt: 'Endometriosis Pain', boost: /endometriosis/i },
       { label: "Preterm Birth", pmcQuery: '("preterm birth" OR "preterm labor" OR "cervical insufficiency")', ctQuery: 'Preterm Birth', fallbackCt: 'Preterm Labor', boost: /preterm birth|preterm labor|cervical insufficiency/i },
-      { label: "Vaginal Microbiome", pmcQuery: '("vaginal microbiome" OR "vaginal microbiota" OR "Lactobacillus crispatus" OR "bacterial vaginosis")', ctQuery: 'Vaginal Microbiome OR Bacterial Vaginosis', fallbackCt: 'Lactobacillus AND Vaginal', boost: /vaginal microbio|bacterial vaginosis|lactobacillus/i },
-      { label: "Diminished Ovarian Reserve (DOR)", pmcQuery: '("diminished ovarian reserve" OR "poor ovarian response" OR "POSEIDON")', ctQuery: 'Diminished Ovarian Reserve', fallbackCt: 'Poor Ovarian Response AND IVF', boost: /diminished ovarian reserve|poor ovarian|poseidon/i },
-      { label: "Recurrent Implantation Failure (RIF)", pmcQuery: '("recurrent implantation failure" OR "repeated implantation failure")', ctQuery: 'Recurrent Implantation Failure', fallbackCt: 'Implantation Failure AND IVF', boost: /implantation failure/i },
-      { label: "Male Factor & Antioxidants", pmcQuery: '("male infertility" OR "oligoasthenoteratozoospermia" OR "sperm DNA fragmentation")', ctQuery: 'Male Infertility AND Antioxidant', fallbackCt: 'Sperm DNA Fragmentation', boost: /male infertility|sperm|oligoasthenoteratozoospermia/i },
+      { label: "Vaginal Microbiome", pmcQuery: '("vaginal microbiome" OR "vaginal microbiota" OR "Lactobacillus crispatus" OR "bacterial vaginosis")', ctQuery: 'Vaginal Microbiome Bacterial Vaginosis', fallbackCt: 'Lactobacillus Vaginal', boost: /vaginal microbio|bacterial vaginosis|lactobacillus/i },
+      { label: "Diminished Ovarian Reserve (DOR)", pmcQuery: '("diminished ovarian reserve" OR "poor ovarian response" OR "POSEIDON")', ctQuery: 'Diminished Ovarian Reserve', fallbackCt: 'Poor Ovarian Response IVF', boost: /diminished ovarian reserve|poor ovarian|poseidon/i },
+      { label: "Recurrent Implantation Failure (RIF)", pmcQuery: '("recurrent implantation failure" OR "repeated implantation failure")', ctQuery: 'Recurrent Implantation Failure', fallbackCt: 'Implantation Failure IVF', boost: /implantation failure/i },
+      { label: "Male Factor & Antioxidants", pmcQuery: '("male infertility" OR "oligoasthenoteratozoospermia" OR "sperm DNA fragmentation")', ctQuery: 'Male Infertility Antioxidant', fallbackCt: 'Sperm DNA Fragmentation', boost: /male infertility|sperm|oligoasthenoteratozoospermia/i },
       { label: "Uterine Fibroids & AUB", pmcQuery: '("uterine fibroids" OR "leiomyoma" OR "abnormal uterine bleeding")', ctQuery: 'Uterine Fibroids', fallbackCt: 'Abnormal Uterine Bleeding', boost: /fibroid|leiomyoma|uterine bleeding/i },
-      { label: "Thyroid in Pregnancy & IVF", pmcQuery: '("subclinical hypothyroidism" OR "thyroid peroxidase" OR "levothyroxine") AND (pregnancy OR miscarriage OR IVF)', ctQuery: 'Hypothyroidism AND Pregnancy', fallbackCt: 'Thyroid AND Pregnancy', boost: /hypothyroidism|thyroid|levothyroxine/i },
-      { label: "Adenomyosis & Fertility", pmcQuery: '("adenomyosis")', ctQuery: 'Adenomyosis', fallbackCt: 'Adenomyosis AND Fertility', boost: /adenomyosis/i },
-      { label: "OHSS Prevention", pmcQuery: '("ovarian hyperstimulation syndrome" OR "OHSS")', ctQuery: 'Ovarian Hyperstimulation Syndrome', fallbackCt: 'OHSS AND IVF', boost: /ovarian hyperstimulation|ohss/i },
+      { label: "Thyroid in Pregnancy & IVF", pmcQuery: '("subclinical hypothyroidism" OR "thyroid peroxidase" OR "levothyroxine") AND (pregnancy OR miscarriage OR IVF)', ctQuery: 'Hypothyroidism Pregnancy', fallbackCt: 'Thyroid Pregnancy', boost: /hypothyroidism|thyroid|levothyroxine/i },
+      { label: "Adenomyosis & Fertility", pmcQuery: '("adenomyosis")', ctQuery: 'Adenomyosis', fallbackCt: 'Adenomyosis Fertility', boost: /adenomyosis/i },
+      { label: "OHSS Prevention", pmcQuery: '("ovarian hyperstimulation syndrome" OR "OHSS")', ctQuery: 'Ovarian Hyperstimulation Syndrome', fallbackCt: 'OHSS IVF', boost: /ovarian hyperstimulation|ohss/i },
       { label: "Premature Ovarian Insufficiency", pmcQuery: '("premature ovarian insufficiency" OR "premature ovarian failure" OR "POI")', ctQuery: 'Premature Ovarian Insufficiency', fallbackCt: 'Primary Ovarian Insufficiency', boost: /ovarian insufficiency|ovarian failure/i },
       { label: "Postpartum Hemorrhage (PPH)", pmcQuery: '("postpartum hemorrhage" OR "postpartum haemorrhage")', ctQuery: 'Postpartum Hemorrhage', fallbackCt: 'Obstetric Hemorrhage', boost: /postpartum hemorrhage|postpartum haemorrhage|carbetocin/i },
       { label: "Fetal Growth Restriction (FGR)", pmcQuery: '("fetal growth restriction" OR "intrauterine growth restriction" OR "IUGR")', ctQuery: 'Fetal Growth Restriction', fallbackCt: 'Intrauterine Growth Restriction', boost: /growth restriction|iugr|fgr/i },
-      { label: "Menopause & GSM", pmcQuery: '("menopause" OR "genitourinary syndrome of menopause" OR "vasomotor symptoms")', ctQuery: 'Menopause AND Vasomotor', fallbackCt: 'Menopause', boost: /menopause|vasomotor|genitourinary syndrome/i },
-      { label: "Hyperemesis Gravidarum", pmcQuery: '("hyperemesis gravidarum" OR "nausea and vomiting of pregnancy")', ctQuery: 'Hyperemesis Gravidarum', fallbackCt: 'Nausea AND Pregnancy', boost: /hyperemesis|nausea and vomiting of pregnancy/i }
+      { label: "Menopause & GSM", pmcQuery: '("menopause" OR "genitourinary syndrome of menopause" OR "vasomotor symptoms")', ctQuery: 'Menopause Vasomotor', fallbackCt: 'Menopause', boost: /menopause|vasomotor|genitourinary syndrome/i },
+      { label: "Hyperemesis Gravidarum", pmcQuery: '("hyperemesis gravidarum" OR "nausea and vomiting of pregnancy")', ctQuery: 'Hyperemesis Gravidarum', fallbackCt: 'Nausea Pregnancy', boost: /hyperemesis|nausea and vomiting of pregnancy/i }
     ];
 
     const CLINICAL_SYNONYMS = {
@@ -569,6 +567,9 @@
     const OBGYN_REGEX = /(gynecolog|obstetric|pregnan|pcos|polycystic ovary|endometrios|infertilit|ivf|icsi|preeclampsia|gestational|placenta|ovarian|uterin|cervical|endometri|luteal|miscarriage|preterm|fetal|maternal|folate|lactoferrin|myo-inositol|dydrogesterone|progesterone|menopaus|fibroid|anemia|anaemia|iron|sperm|thyroid|adenomyosis|hyperemesis|women)/i;
     const VETERINARY_EXCLUDE_REGEX = /\b(dairy cows?|heifers?|calves|piglets?|murine|mouse|mice|rats?|porcine|ovine|ewes?|canine|equine|mares?|rabbits?|zebrafish)\b/i;
 
+    const searchCache = new Map();
+    let activeSearchSeq = 0;
+
     let state = {
       sourceTab: 'ALL',
       mode: 'standard',
@@ -585,17 +586,17 @@
       savedScrollY: 0
     };
 
-    async function noCacheFetch(url, timeoutMs = 7000) {
+    // CLEAN CORS-SAFE FETCH: No custom headers on external APIs, no invalid query params on ClinicalTrials.gov
+    async function cleanFetch(url, timeoutMs = 8000) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
-        const sep = url.includes('?') ? '&' : '?';
-        const res = await fetch(`${url}${sep}_nc=${Date.now()}`, {
-          cache: 'no-store',
-          headers: { 'Cache-Control': 'no-cache' },
-          signal: controller.signal
-        });
+        const finalUrl = url.startsWith('./')
+          ? `${url}${url.includes('?') ? '&' : '?'}_nc=${Date.now()}`
+          : url;
+        const res = await fetch(finalUrl, { signal: controller.signal });
         clearTimeout(timer);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res;
       } catch (err) {
         clearTimeout(timer);
@@ -608,14 +609,12 @@
       updateSavedCount();
       renderBriefings();
       try {
-        const res = await noCacheFetch('./data/global_trials.json', 4000);
-        if (res.ok) {
-          const data = await res.json();
-          state.syncedWorldTrials = (data.trials || []).filter(t => {
-            const blob = `${t.title} ${t.abstractExcerpt}`;
-            return OBGYN_REGEX.test(blob) && !VETERINARY_EXCLUDE_REGEX.test(blob);
-          });
-        }
+        const res = await cleanFetch('./data/global_trials.json', 3500);
+        const data = await res.json();
+        state.syncedWorldTrials = (data.trials || []).filter(t => {
+          const blob = `${t.title} ${t.abstractExcerpt}`;
+          return OBGYN_REGEX.test(blob) && !VETERINARY_EXCLUDE_REGEX.test(blob);
+        });
       } catch (e) {}
     });
 
@@ -891,7 +890,29 @@
         });
     }
 
+    function mergeAndRank(items, boostRegex, rawInput) {
+      const seen = new Set();
+      const merged = [];
+      items.forEach(item => {
+        if (item && item.uid && !seen.has(item.uid)) {
+          seen.add(item.uid);
+          merged.push(item);
+        }
+      });
+
+      const kwRegex = boostRegex || (rawInput ? new RegExp(rawInput.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i') : null);
+      if (kwRegex) {
+        merged.sort((a, b) => {
+          const aScore = (kwRegex.test(a.title) ? 3 : 0) + (kwRegex.test(a.abstractExcerpt) ? 1 : 0);
+          const bScore = (kwRegex.test(b.title) ? 3 : 0) + (kwRegex.test(b.abstractExcerpt) ? 1 : 0);
+          return bScore - aScore;
+        });
+      }
+      return merged;
+    }
+
     async function executeEvidenceSearch() {
+      const seq = ++activeSearchSeq;
       const countLabel = document.getElementById('registry-count-label');
       const statusPill = document.getElementById('live-status-pill');
       const feed = document.getElementById('evidence-feed');
@@ -900,6 +921,31 @@
 
       const activeBriefObj = (state.activeBriefing !== null) ? ALL_BRIEFINGS[state.activeBriefing] : null;
       const rawInput = document.getElementById('search-input').value.trim();
+
+      const cacheKey = JSON.stringify({
+        tab: state.sourceTab,
+        mode: state.mode,
+        filters: state.filters,
+        brief: state.activeBriefing,
+        raw: rawInput.toLowerCase(),
+        picoA: document.getElementById('pico-a')?.value || '',
+        picoB: document.getElementById('pico-b')?.value || '',
+        picoC: document.getElementById('pico-cond')?.value || '',
+        region: regionVal,
+        year: yearVal
+      });
+
+      const topicHeading = activeBriefObj ? `Briefing: ${activeBriefObj.label}` : (rawInput ? `Search: "${rawInput}"` : 'All OB/GYN & IVF Evidence');
+
+      // 0 ms Instant Cache Hit
+      if (searchCache.has(cacheKey)) {
+        const cached = searchCache.get(cacheKey);
+        state.currentItems = cached;
+        statusPill.textContent = '⚡ Instant Cache';
+        countLabel.textContent = `${topicHeading} • ${cached.length} live studies & trials`;
+        renderEvidenceFeed(cached);
+        return;
+      }
 
       let pmcQuery = '';
       let ctQuery = '';
@@ -910,7 +956,7 @@
         const b = document.getElementById('pico-b').value.trim();
         const c = document.getElementById('pico-cond').value.trim() || 'Pregnancy OR IVF';
         pmcQuery = [a, b, c].filter(Boolean).join(' AND ');
-        ctQuery = pmcQuery;
+        ctQuery = [a, b, c].filter(Boolean).join(' ');
         fallbackCtQuery = a || b || c;
       } else if (activeBriefObj) {
         pmcQuery = activeBriefObj.pmcQuery;
@@ -918,8 +964,8 @@
         fallbackCtQuery = activeBriefObj.fallbackCt;
       } else if (rawInput) {
         pmcQuery = expandSynonyms(rawInput);
-        ctQuery = rawInput;
-        fallbackCtQuery = `${rawInput} pregnancy`;
+        ctQuery = state.filters.obgyn ? `${rawInput} pregnancy OR gynecology OR women` : rawInput;
+        fallbackCtQuery = rawInput;
       } else {
         pmcQuery = '(PCOS OR pregnancy OR IVF OR endometriosis OR infertility OR preeclampsia)';
         ctQuery = 'Pregnancy OR PCOS OR IVF OR Endometriosis';
@@ -932,7 +978,8 @@
         pmcQuery += ' AND (Guideline OR ACOG OR ESHRE OR FOGSI OR Consensus)';
       }
 
-      let instantResults = state.syncedWorldTrials.filter(t => {
+      // Local pre-loaded instant matches
+      let pool = state.syncedWorldTrials.filter(t => {
         const blob = `${t.title} ${t.abstractExcerpt} ${t.country} ${t.source}`.toLowerCase();
         const topicOk = activeBriefObj
           ? activeBriefObj.boost.test(blob)
@@ -950,19 +997,29 @@
         };
       });
 
-      const topicHeading = activeBriefObj ? `Briefing: ${activeBriefObj.label}` : (rawInput ? `Search: "${rawInput}"` : 'All OB/GYN & IVF Evidence');
-
-      if (instantResults.length > 0) {
-        state.currentItems = instantResults;
-        countLabel.textContent = `${topicHeading} • ${instantResults.length} studies (fetching live...)`;
-        renderEvidenceFeed(instantResults);
+      if (pool.length > 0) {
+        state.currentItems = pool;
+        countLabel.textContent = `${topicHeading} • ${pool.length} studies (streaming live...)`;
+        renderEvidenceFeed(pool);
       } else {
         feed.innerHTML = `<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-600 text-xs sm:text-sm font-semibold">🔍 Searching global registries &amp; PubMed for <strong>${activeBriefObj ? activeBriefObj.label : (rawInput || 'OB/GYN trials')}</strong>...</div>`;
       }
 
-      statusPill.textContent = '🔄 Fetching Live...';
+      statusPill.textContent = '🔄 Streaming Live...';
+      const boostRegex = activeBriefObj ? activeBriefObj.boost : null;
+
+      // Helper to progressively paint results the moment EITHER API finishes
+      const pushProgressive = (newItems) => {
+        if (seq !== activeSearchSeq || !newItems.length) return;
+        pool = mergeAndRank([...pool, ...newItems], boostRegex, rawInput);
+        state.currentItems = pool;
+        countLabel.textContent = `${topicHeading} • ${pool.length} live studies & trials`;
+        renderEvidenceFeed(pool);
+      };
+
       const tasks = [];
 
+      // Task A: Europe PMC / PubMed (Fast parallel stream)
       if (state.sourceTab !== 'ONGOING' && state.sourceTab !== 'FUTURE') {
         let fullPmcQ = pmcQuery;
         if (state.sourceTab === 'WORLD_REG') fullPmcQ += ' AND (CTRI OR ChiCTR OR ACTRN OR ISRCTN OR jRCT OR KCT OR IRCT OR EUCTR)';
@@ -972,67 +1029,57 @@
         else if (yearVal === '2025') fullPmcQ += ' AND (PUB_YEAR:2025 OR PUB_YEAR:2026)';
 
         const sortMode = (activeBriefObj || rawInput || state.mode === 'pico') ? '' : '&sort=FIRST_PDATE_D%20desc';
-        const pmcUrl = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(fullPmcQ)}&resultType=core${sortMode}&pageSize=20&format=json`;
+        const pmcUrl = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(fullPmcQ)}&resultType=core${sortMode}&pageSize=18&format=json`;
 
         tasks.push(
-          noCacheFetch(pmcUrl, 7000).then(r => r.json()).then(d => mapPmcArticles(d.resultList?.result)).catch(() => [])
+          cleanFetch(pmcUrl, 7500)
+            .then(r => r.json())
+            .then(d => {
+              const mapped = mapPmcArticles(d.resultList?.result);
+              pushProgressive(mapped);
+              return mapped;
+            })
+            .catch(() => [])
         );
       }
 
+      // Task B: ClinicalTrials.gov v2 (Fast parallel stream)
       if (state.sourceTab !== 'PUBMED') {
-        let ctUrl = `https://clinicaltrials.gov/api/v2/studies?query.term=${encodeURIComponent(ctQuery)}&pageSize=20`;
+        let ctUrl = `https://clinicaltrials.gov/api/v2/studies?query.term=${encodeURIComponent(ctQuery)}&pageSize=18`;
         if (state.sourceTab === 'ONGOING') ctUrl += '&filter.overallStatus=RECRUITING,ACTIVE_NOT_RECRUITING';
         else if (state.sourceTab === 'FUTURE') ctUrl += '&filter.overallStatus=NOT_YET_RECRUITING';
         if (regionVal) ctUrl += `&query.locn=${encodeURIComponent(regionVal)}`;
 
         tasks.push(
-          noCacheFetch(ctUrl, 7000).then(r => r.json()).then(d => mapCtStudies(d.studies)).catch(() => [])
+          cleanFetch(ctUrl, 7500)
+            .then(r => r.json())
+            .then(d => {
+              const mapped = mapCtStudies(d.studies);
+              pushProgressive(mapped);
+              return mapped;
+            })
+            .catch(() => [])
         );
       }
 
-      const settled = await Promise.all(tasks);
-      let liveMerged = settled.flat();
+      await Promise.all(tasks);
+      if (seq !== activeSearchSeq) return;
 
-      // Guarantee results even when a single broad keyword or strict filter has few direct hits
-      if (liveMerged.length < 3) {
+      // Zero-Dead-End Fallback if strict region/year returned < 3 items
+      if (pool.length < 3) {
         try {
-          const fbPmcUrl = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(`${rawInput || fallbackCtQuery} pregnancy`)}&resultType=core&pageSize=12&format=json`;
-          const fbPmcRes = await noCacheFetch(fbPmcUrl, 5500);
-          const fbPmcData = await fbPmcRes.json();
-          liveMerged = [...liveMerged, ...mapPmcArticles(fbPmcData.resultList?.result)];
+          const fbUrl = `https://clinicaltrials.gov/api/v2/studies?query.term=${encodeURIComponent(fallbackCtQuery)}&pageSize=15`;
+          const fbRes = await cleanFetch(fbUrl, 6000);
+          const fbData = await fbRes.json();
+          pushProgressive(mapCtStudies(fbData.studies));
         } catch (e) {}
       }
 
-      if (liveMerged.length < 3) {
-        try {
-          const fbCtUrl = `https://clinicaltrials.gov/api/v2/studies?query.term=${encodeURIComponent(fallbackCtQuery)}&pageSize=15`;
-          const fbCtRes = await noCacheFetch(fbCtUrl, 5500);
-          const fbCtData = await fbCtRes.json();
-          liveMerged = [...liveMerged, ...mapCtStudies(fbCtData.studies)];
-        } catch (e) {}
-      }
-
-      const seen = new Set();
-      const combined = [];
-      [...liveMerged, ...instantResults].forEach(item => {
-        if (!seen.has(item.uid)) {
-          seen.add(item.uid);
-          combined.push(item);
-        }
-      });
-
-      if (activeBriefObj && activeBriefObj.boost) {
-        combined.sort((a, b) => {
-          const aScore = (activeBriefObj.boost.test(a.title) ? 2 : 0) + (activeBriefObj.boost.test(a.abstractExcerpt) ? 1 : 0);
-          const bScore = (activeBriefObj.boost.test(b.title) ? 2 : 0) + (activeBriefObj.boost.test(b.abstractExcerpt) ? 1 : 0);
-          return bScore - aScore;
-        });
-      }
-
-      state.currentItems = combined;
+      if (seq !== activeSearchSeq) return;
+      searchCache.set(cacheKey, pool);
       statusPill.textContent = '⚡ Verified Live';
-      countLabel.textContent = `${topicHeading} • ${combined.length} live studies & trials`;
-      renderEvidenceFeed(combined);
+      countLabel.textContent = `${topicHeading} • ${pool.length} live studies & trials`;
+      if (pool.length === 0) renderEvidenceFeed([]);
     }
 
     function renderEvidenceFeed(items) {
@@ -1185,7 +1232,7 @@
 
       if (item.uid.startsWith('NCT')) {
         try {
-          const res = await noCacheFetch(`https://clinicaltrials.gov/api/v2/studies/${item.uid}`, 7000);
+          const res = await cleanFetch(`https://clinicaltrials.gov/api/v2/studies/${item.uid}`, 7500);
           const data = await res.json();
           const p = data.protocolSection;
 
@@ -1312,7 +1359,7 @@
       try {
         const cleanNumId = item.uid.replace(/^PMID-/, '');
         const searchUrl = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(cleanNumId)}&resultType=core&format=json`;
-        const metaRes = await noCacheFetch(searchUrl, 6000);
+        const metaRes = await cleanFetch(searchUrl, 6000);
         const metaData = await metaRes.json();
         const art = metaData.resultList?.result?.[0];
 
@@ -1327,27 +1374,25 @@
           const pmcid = art.pmcid || item.pmcId;
           if (pmcid) {
             try {
-              const xmlRes = await noCacheFetch(`https://www.ebi.ac.uk/europepmc/webservices/rest/${pmcid}/fullTextXML`, 7000);
-              if (xmlRes.ok) {
-                const xmlText = await xmlRes.text();
-                const parser = new DOMParser();
-                const xmlDoc = parser.parseFromString(xmlText, 'text/xml');
-                const secs = Array.from(xmlDoc.querySelectorAll('body > sec'));
-                if (secs.length > 0) {
-                  fullTextSectionsHtml = secs.map((sec, sIdx) => {
-                    const heading = sec.querySelector(':scope > title')?.textContent?.trim() || `Section ${sIdx + 1}`;
-                    const paras = Array.from(sec.querySelectorAll('p')).map(p => p.textContent.trim()).filter(Boolean).join('\n\n');
-                    if (!paras) return '';
-                    return `
-                      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-                        <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#071326] mb-2.5 pb-2 border-b border-slate-100">
-                          ${heading}
-                        </h3>
-                        <p class="text-xs sm:text-sm leading-relaxed whitespace-pre-line text-slate-800">${paras}</p>
-                      </div>
-                    `;
-                  }).join('');
-                }
+              const xmlRes = await cleanFetch(`https://www.ebi.ac.uk/europepmc/webservices/rest/${pmcid}/fullTextXML`, 7000);
+              const xmlText = await xmlRes.text();
+              const parser = new DOMParser();
+              const xmlDoc = parser.parseFromString(xmlText, 'text/xml');
+              const secs = Array.from(xmlDoc.querySelectorAll('body > sec'));
+              if (secs.length > 0) {
+                fullTextSectionsHtml = secs.map((sec, sIdx) => {
+                  const heading = sec.querySelector(':scope > title')?.textContent?.trim() || `Section ${sIdx + 1}`;
+                  const paras = Array.from(sec.querySelectorAll('p')).map(p => p.textContent.trim()).filter(Boolean).join('\n\n');
+                  if (!paras) return '';
+                  return `
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+                      <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#071326] mb-2.5 pb-2 border-b border-slate-100">
+                        ${heading}
+                      </h3>
+                      <p class="text-xs sm:text-sm leading-relaxed whitespace-pre-line text-slate-800">${paras}</p>
+                    </div>
+                  `;
+                }).join('');
               }
             } catch (xmlErr) {}
           }
@@ -1356,7 +1401,7 @@
             try {
               const topicWords = item.title.split(' ').filter(w => w.length > 5).slice(0, 4).join(' ');
               const oaUrl = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=(${encodeURIComponent(topicWords)})%20AND%20OPEN_ACCESS:Y&resultType=lite&pageSize=3&format=json`;
-              const oaRes = await noCacheFetch(oaUrl, 4500);
+              const oaRes = await cleanFetch(oaUrl, 4500);
               const oaData = await oaRes.json();
               const oaList = oaData.resultList?.result || [];
               if (oaList.length > 0) {

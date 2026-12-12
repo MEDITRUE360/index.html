@@ -72,6 +72,11 @@
       border-color: #071326 !important;
       box-shadow: 0 4px 10px rgba(7, 19, 38, 0.22);
     }
+    .lm-tab-active {
+      background-color: #78350f !important;
+      color: #ffffff !important;
+      border-color: #78350f !important;
+    }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
@@ -124,7 +129,7 @@
           </h1>
 
           <p class="text-slate-300/90 text-xs sm:text-sm mt-4 leading-relaxed max-w-xl font-normal">
-            An executive clinical intelligence terminal curated exclusively for Gynecologists &amp; IVF Specialists—synthesizing worldwide trial registries across 220+ countries and Level-1 PubMed evidence into instant bedside protocols.
+            An executive clinical intelligence terminal curated exclusively for Gynecologists &amp; IVF Specialists—synthesizing worldwide trial registries across 220+ countries, posted outcome tables, and Level-1 PubMed evidence into instant bedside protocols.
           </p>
         </div>
 
@@ -137,7 +142,7 @@
           <div class="glass-stat rounded-2xl p-3 sm:p-4">
             <div class="text-[10px] font-bold uppercase tracking-wider text-amber-300 mb-0.5">Evidence Grade</div>
             <div class="text-sm sm:text-base font-extrabold text-white">Level 1A / 1B</div>
-            <div class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">Pyramid Auto-Ranked</div>
+            <div class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">Posted Results &amp; Safety</div>
           </div>
           <div class="glass-stat rounded-2xl p-3 sm:p-4">
             <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-300 mb-0.5">Chamber Export</div>
@@ -183,7 +188,7 @@
           Clinical Trials &amp; Evidence Desk
         </h2>
         <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed max-w-2xl">
-          Interrogate worldwide &amp; Indian clinical trials across every major registry on Earth—with Exact Compound Precision, Evidence-Pyramid sorting, Landmark OB/GYN Trials, side-by-side dosing matrices, WhatsApp peer briefs, and instant CME graphic cards.
+          Interrogate worldwide &amp; Indian clinical trials across every major registry on Earth—with Exact Compound Precision, Posted Results &amp; Adverse Event tables, 12 Landmark OB/GYN Trials, side-by-side dosing matrices, WhatsApp peer briefs, and instant CME graphic cards.
         </p>
 
         <div class="mt-5 pt-5 border-t border-slate-100">
@@ -334,8 +339,8 @@
           </span>
         </div>
 
-        <div id="synonym-banner" class="text-[11px] font-bold text-teal-700 mb-2 flex items-center gap-1.5">
-          <span>Title-Locked for Exact Ingredient / Compound Matches (RIF, DOR, PIH, RPL, GDM, POI, OHSS)</span>
+        <div id="synonym-banner" class="text-[11px] font-bold text-teal-700 mb-2 flex items-center flex-wrap gap-1.5">
+          <span>Auto-Matches UK/US Spellings &amp; Clinical Aliases (Anemia/Anaemia, Folic Acid/5-MTHF, RIF, DOR, PIH, RPL)</span>
           <span id="expanded-terms-label" class="font-normal text-slate-500"></span>
         </div>
 
@@ -478,11 +483,18 @@
           </select>
         </div>
 
+        <!-- 12 LANDMARK OB/GYN & IVF TRIALS WITH CATEGORY FILTER -->
         <div class="pt-3 pb-3 border-t border-slate-100">
-          <div class="flex items-center justify-between mb-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <span class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-amber-800">
-              ⭐ Landmark OB/GYN &amp; IVF Trials (1-Tap Instant Dossier)
+              ⭐ 12 Landmark OB/GYN &amp; IVF Trials (1-Tap Instant Dossier)
             </span>
+            <div class="flex items-center gap-1">
+              <button onclick="setLandmarkCategory('ALL', this)" class="lm-cat-btn lm-tab-active text-[10px] font-bold px-2 py-0.5 rounded-full border border-amber-200 bg-amber-50 text-amber-900">All (12)</button>
+              <button onclick="setLandmarkCategory('OB', this)" class="lm-cat-btn text-[10px] font-bold px-2 py-0.5 rounded-full border border-amber-200 bg-amber-50 text-amber-900">Obstetrics</button>
+              <button onclick="setLandmarkCategory('IVF', this)" class="lm-cat-btn text-[10px] font-bold px-2 py-0.5 rounded-full border border-amber-200 bg-amber-50 text-amber-900">IVF / ART</button>
+              <button onclick="setLandmarkCategory('GYN', this)" class="lm-cat-btn text-[10px] font-bold px-2 py-0.5 rounded-full border border-amber-200 bg-amber-50 text-amber-900">Gynecology</button>
+            </div>
           </div>
           <div id="landmark-strip" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
         </div>
@@ -620,106 +632,163 @@
   </footer>
 
   <script>
+    // ==================== 12 LANDMARK OB/GYN & IVF TRIALS ====================
     const LANDMARK_TRIALS = [
       {
-        uid: 'LANDMARK-ASPRE',
-        shortName: 'ASPRE (Preeclampsia)',
-        year: '2017',
-        level: 'Level 1B • Landmark RCT',
-        evidenceRank: 1.5,
-        hasResults: true,
-        sponsorType: 'Academic / Multi-Center',
-        cohortN: 'N = 1,776 high-risk singleton pregnancies',
+        uid: 'LANDMARK-ASPRE', cat: 'OB', shortName: 'ASPRE (Preeclampsia)', year: '2017',
+        level: 'Level 1B • Landmark RCT', evidenceRank: 1.5, hasResults: true, isSignificant: true,
+        sponsorType: 'Academic / Multi-Center', cohortN: 'N = 1,776 high-risk singleton pregnancies',
         regimenDose: 'Aspirin 150 mg/day at bedtime (11–14 wks to 36 wks) vs Placebo',
         badges: ['NEJM Landmark', 'Results Published', '🇪🇺 Europe Multi-Center'],
         title: 'ASPRE Trial: Aspirin versus Placebo in Pregnancies at High Risk for Preterm Preeclampsia',
-        journal: 'New England Journal of Medicine (NEJM)',
-        authors: 'Rolnik DL, Wright D, Poon LC, Nicolaides KH et al.',
+        journal: 'New England Journal of Medicine (NEJM)', authors: 'Rolnik DL, Wright D, Poon LC, Nicolaides KH et al.',
         statEndpoints: 'Preterm preeclampsia (<37 wks): 1.6% Aspirin vs 4.3% Placebo (Adjusted OR 0.38; 95% CI 0.20–0.74; p = 0.004). 62% relative risk reduction.',
         outcomeHighlight: 'Low-dose aspirin 150 mg nightly started before 16 weeks reduces preterm preeclampsia by 62% in high-risk women screened via first-trimester combined algorithm.',
         abstractExcerpt: 'BACKGROUND: Preterm preeclampsia is a major cause of maternal and perinatal morbidity. METHODS: Double-blind, placebo-controlled trial across 13 maternity hospitals randomizing 1,776 women at high risk for preterm preeclampsia to aspirin 150 mg/day or placebo from 11–14 weeks until 36 weeks of gestation. RESULTS: Preterm preeclampsia occurred in 13 of 798 participants (1.6%) in the aspirin group vs 35 of 822 (4.3%) in the placebo group (OR 0.38; p=0.004). CONCLUSIONS: Treatment with low-dose aspirin in women at high risk for preterm preeclampsia resulted in a significantly lower incidence of this diagnosis than placebo.',
-        url: 'https://pubmed.ncbi.nlm.nih.gov/28657417/',
-        source: 'Landmark OB/GYN'
+        url: 'https://pubmed.ncbi.nlm.nih.gov/28657417/', source: 'Landmark OB/GYN'
       },
       {
-        uid: 'LANDMARK-LOTUS',
-        shortName: 'LOTUS I & II (IVF Luteal)',
-        year: '2018',
-        level: 'Level 1B • Phase 3 RCT',
-        evidenceRank: 1.5,
-        hasResults: true,
-        sponsorType: 'Global Multi-Center Phase 3',
-        cohortN: 'N = 2,065 IVF patients (LOTUS I + II)',
+        uid: 'LANDMARK-LOTUS', cat: 'IVF', shortName: 'LOTUS I & II (IVF Luteal)', year: '2018',
+        level: 'Level 1B • Phase 3 RCT', evidenceRank: 1.5, hasResults: true, isSignificant: true,
+        sponsorType: 'Global Multi-Center Phase 3', cohortN: 'N = 2,065 IVF patients (LOTUS I + II)',
         regimenDose: 'Oral Dydrogesterone 10 mg TID (30 mg/day) vs Micronized Vaginal Progesterone',
         badges: ['Human Reproduction', 'Results Published', '🌎 Global + India Sites'],
         title: 'LOTUS I & II Trials: Oral Dydrogesterone versus Micronized Vaginal Progesterone for Luteal Phase Support in IVF',
-        journal: 'Human Reproduction',
-        authors: 'Tournaye H, Sukhikh GT, Kahler E, Griesinger G et al.',
+        journal: 'Human Reproduction', authors: 'Tournaye H, Sukhikh GT, Kahler E, Griesinger G et al.',
         statEndpoints: 'Ongoing pregnancy at 12 wks: 37.6%–38.7% Oral Dydrogesterone vs 33.1%–35.0% Vaginal Progesterone (Non-inferiority met; pooled live birth rate OR 1.24, p < 0.05).',
-        outcomeHighlight: 'Oral dydrogesterone 10 mg three times daily is non-inferior (and numerically superior in pooled analysis) to vaginal progesterone capsules/gel for luteal support in fresh IVF cycles, with superior patient convenience.',
+        outcomeHighlight: 'Oral dydrogesterone 10 mg three times daily is non-inferior (and numerically superior in pooled analysis) to vaginal progesterone capsules/gel for luteal support in fresh IVF cycles.',
         abstractExcerpt: 'BACKGROUND: Luteal phase support is essential in IVF. METHODS: Two Phase III randomized trials (LOTUS I double-blind, LOTUS II open-label) enrolling >2,000 women across Europe, Asia, and India comparing oral dydrogesterone 30 mg daily vs micronized vaginal progesterone 600 mg/day or 8% gel 90 mg/day. RESULTS: Oral dydrogesterone achieved non-inferiority for ongoing pregnancy at 12 weeks and live birth rates with comparable maternal and fetal safety. CONCLUSIONS: Oral dydrogesterone is a well-tolerated, effective oral alternative to vaginal progesterone for IVF luteal support.',
-        url: 'https://pubmed.ncbi.nlm.nih.gov/28333339/',
-        source: 'Landmark OB/GYN'
+        url: 'https://pubmed.ncbi.nlm.nih.gov/28333339/', source: 'Landmark OB/GYN'
       },
       {
-        uid: 'LANDMARK-PRISM',
-        shortName: 'PRISM (Early Bleeding)',
-        year: '2019',
-        level: 'Level 1B • Landmark RCT',
-        evidenceRank: 1.5,
-        hasResults: true,
-        sponsorType: 'Academic / NIHR UK',
-        cohortN: 'N = 4,153 women with early pregnancy bleeding',
+        uid: 'LANDMARK-PRISM', cat: 'OB', shortName: 'PRISM (Early Bleeding)', year: '2019',
+        level: 'Level 1B • Landmark RCT', evidenceRank: 1.5, hasResults: true, isSignificant: true,
+        sponsorType: 'Academic / NIHR UK', cohortN: 'N = 4,153 women with early pregnancy bleeding',
         regimenDose: 'Micronized Vaginal Progesterone 400 mg BID up to 16 weeks vs Placebo',
         badges: ['NEJM Landmark', 'Results Published', '🇬🇧 UK Multi-Center'],
         title: 'PRISM Trial: A Randomized Trial of Progesterone in Women with Bleeding in Early Pregnancy',
-        journal: 'New England Journal of Medicine (NEJM)',
-        authors: 'Coomarasamy A, Devall AJ, Cheed V et al.',
+        journal: 'New England Journal of Medicine (NEJM)', authors: 'Coomarasamy A, Devall AJ, Cheed V et al.',
         statEndpoints: 'Overall live birth ≥34 wks: 75% vs 72% (RR 1.03, p=0.08). Subgroup with ≥3 prior miscarriages: 72% vs 57% (RR 1.28; 95% CI 1.08–1.51; p=0.004).',
-        outcomeHighlight: 'Vaginal progesterone 400 mg BID significantly increases live birth rates in women presenting with early pregnancy bleeding who have a history of previous miscarriage(s)—especially ≥3 prior losses (+15% absolute gain).',
-        abstractExcerpt: 'BACKGROUND: Bleeding in early pregnancy is strongly associated with pregnancy loss. METHODS: Multicenter, randomized, double-blind, placebo-controlled trial across 48 UK hospitals assigning 4,153 women with early pregnancy bleeding to vaginal micronized progesterone 400 mg twice daily or placebo until 16 weeks. RESULTS: While overall live birth difference was modest (75% vs 72%), prespecified subgroup analysis showed substantial benefit in women with ≥1 prior miscarriage, and a 15% absolute increase in live birth for those with ≥3 prior miscarriages (72% vs 57%). CONCLUSIONS: Progesterone therapy benefits women with early pregnancy bleeding and prior miscarriage history.',
-        url: 'https://pubmed.ncbi.nlm.nih.gov/31067371/',
-        source: 'Landmark OB/GYN'
+        outcomeHighlight: 'Vaginal progesterone 400 mg BID significantly increases live birth rates in women with early pregnancy bleeding who have prior miscarriage(s)—especially ≥3 prior losses (+15% absolute gain).',
+        abstractExcerpt: 'BACKGROUND: Bleeding in early pregnancy is strongly associated with pregnancy loss. METHODS: Multicenter, randomized, double-blind, placebo-controlled trial across 48 UK hospitals assigning 4,153 women with early pregnancy bleeding to vaginal micronized progesterone 400 mg twice daily or placebo until 16 weeks. RESULTS: Prespecified subgroup analysis showed substantial benefit in women with ≥1 prior miscarriage, and a 15% absolute increase in live birth for those with ≥3 prior miscarriages (72% vs 57%, p=0.004). CONCLUSIONS: Progesterone therapy benefits women with early pregnancy bleeding and prior miscarriage history.',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/31067371/', source: 'Landmark OB/GYN'
       },
       {
-        uid: 'LANDMARK-WOMAN',
-        shortName: 'WOMAN (TXA in PPH)',
-        year: '2017',
-        level: 'Level 1B • Landmark RCT',
-        evidenceRank: 1.5,
-        hasResults: true,
-        sponsorType: 'Academic / Global',
-        cohortN: 'N = 20,060 women with Postpartum Hemorrhage',
+        uid: 'LANDMARK-WOMAN', cat: 'OB', shortName: 'WOMAN (TXA in PPH)', year: '2017',
+        level: 'Level 1B • Landmark RCT', evidenceRank: 1.5, hasResults: true, isSignificant: true,
+        sponsorType: 'Academic / Global', cohortN: 'N = 20,060 women with Postpartum Hemorrhage',
         regimenDose: 'Tranexamic Acid 1 g IV immediately (+ 2nd 1 g dose if bleeding continues)',
         badges: ['The Lancet', 'Results Published', '🌍 21 Countries (Inc. India)'],
         title: 'WOMAN Trial: Effect of Early Tranexamic Acid Administration on Mortality, Hysterectomy, and Morbidity in Women with Postpartum Haemorrhage',
-        journal: 'The Lancet',
-        authors: 'WOMAN Trial Collaborators (Shakur H, Roberts I et al.)',
+        journal: 'The Lancet', authors: 'WOMAN Trial Collaborators (Shakur H, Roberts I et al.)',
         statEndpoints: 'Death due to bleeding within 3 hrs of birth: 1.2% TXA vs 1.7% Placebo (RR 0.69; 95% CI 0.52–0.91; p = 0.008). No increase in thromboembolic events.',
         outcomeHighlight: 'Administering 1 g IV Tranexamic Acid within 3 hours of delivery reduces death from postpartum hemorrhage by 31% without increasing VTE risk—now a global WHO & FOGSI standard of care.',
-        abstractExcerpt: 'BACKGROUND: Postpartum haemorrhage is the leading cause of maternal death worldwide. METHODS: International, randomized, double-blind, placebo-controlled trial across 193 hospitals in 21 countries enrolling 20,060 women aged ≥16 with clinical PPH. RESULTS: Death due to bleeding was significantly reduced in women given tranexamic acid (1.5% vs 1.9%, p=0.045), especially when administered within 3 hours of birth (1.2% vs 1.7%, RR 0.69, p=0.008). CONCLUSIONS: Tranexamic acid reduces death due to bleeding in women with postpartum haemorrhage with no adverse effects and should be given as soon as possible after bleeding onset.',
-        url: 'https://pubmed.ncbi.nlm.nih.gov/28456509/',
-        source: 'Landmark OB/GYN'
+        abstractExcerpt: 'BACKGROUND: Postpartum haemorrhage is the leading cause of maternal death worldwide. METHODS: International, randomized, double-blind, placebo-controlled trial across 193 hospitals in 21 countries enrolling 20,060 women aged ≥16 with clinical PPH. RESULTS: Death due to bleeding was significantly reduced in women given tranexamic acid within 3 hours of birth (1.2% vs 1.7%, RR 0.69, p=0.008). CONCLUSIONS: Tranexamic acid reduces death due to bleeding in women with postpartum haemorrhage with no adverse effects.',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/28456509/', source: 'Landmark OB/GYN'
       },
       {
-        uid: 'LANDMARK-PROMISE',
-        shortName: 'PROMISE (RPL)',
-        year: '2015',
-        level: 'Level 1B • Landmark RCT',
-        evidenceRank: 1.5,
-        hasResults: true,
-        sponsorType: 'Academic / UK & Netherlands',
-        cohortN: 'N = 836 women with unexplained RPL',
+        uid: 'LANDMARK-PROMISE', cat: 'IVF', shortName: 'PROMISE (RPL)', year: '2015',
+        level: 'Level 1B • Landmark RCT', evidenceRank: 1.5, hasResults: true, isSignificant: false,
+        sponsorType: 'Academic / UK & Netherlands', cohortN: 'N = 836 women with unexplained RPL',
         regimenDose: 'Vaginal Micronized Progesterone 400 mg BID from positive test to 12 wks',
         badges: ['NEJM Landmark', 'Results Published', '🇪🇺 UK & Netherlands'],
         title: 'PROMISE Trial: A Randomized Trial of Progesterone in Women with Recurrent Miscarriages',
-        journal: 'New England Journal of Medicine (NEJM)',
-        authors: 'Coomarasamy A, Williams H, Truchanowicz E et al.',
+        journal: 'New England Journal of Medicine (NEJM)', authors: 'Coomarasamy A, Williams H, Truchanowicz E et al.',
         statEndpoints: 'Live birth ≥24 weeks: 65.8% Progesterone vs 63.3% Placebo (RR 1.04; 95% CI 0.94–1.15; p = 0.45). No difference in congenital anomalies.',
         outcomeHighlight: 'In unexplained recurrent miscarriage WITHOUT early bleeding, empiric first-trimester vaginal progesterone did not significantly raise live birth rates—guiding targeted use primarily when bleeding occurs (PRISM).',
-        abstractExcerpt: 'BACKGROUND: Progesterone is essential for maintaining pregnancy, yet its empiric benefit in unexplained recurrent miscarriage was uncertain. METHODS: Multicenter, double-blind, placebo-controlled trial assigning 836 women with unexplained recurrent miscarriages to vaginal suppositories containing 400 mg micronized progesterone or placebo twice daily from positive pregnancy test through 12 weeks. RESULTS: Live birth rate was 65.8% in the progesterone group vs 63.3% in the placebo group (RR 1.04, p=0.45). CONCLUSIONS: First-trimester progesterone therapy did not result in a significantly higher rate of live births among women with a history of unexplained recurrent miscarriages.',
-        url: 'https://pubmed.ncbi.nlm.nih.gov/26605928/',
-        source: 'Landmark OB/GYN'
+        abstractExcerpt: 'BACKGROUND: Progesterone is essential for maintaining pregnancy, yet its empiric benefit in unexplained recurrent miscarriage was uncertain. METHODS: Multicenter, double-blind, placebo-controlled trial assigning 836 women with unexplained recurrent miscarriages to vaginal suppositories containing 400 mg micronized progesterone or placebo twice daily through 12 weeks. RESULTS: Live birth rate was 65.8% vs 63.3% (RR 1.04, p=0.45). CONCLUSIONS: First-trimester progesterone therapy did not result in a significantly higher rate of live births in asymptomatic unexplained RPL.',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/26605928/', source: 'Landmark OB/GYN'
+      },
+      {
+        uid: 'LANDMARK-MAGPIE', cat: 'OB', shortName: 'MAGPIE (MgSO4 Eclampsia)', year: '2002',
+        level: 'Level 1B • Landmark RCT', evidenceRank: 1.5, hasResults: true, isSignificant: true,
+        sponsorType: 'Academic / 33 Countries', cohortN: 'N = 10,141 women with preeclampsia',
+        regimenDose: 'Magnesium Sulfate (Pritchard IM or Zuspan IV regimen) vs Placebo',
+        badges: ['The Lancet', 'Results Published', '🌍 33 Countries (Inc. India)'],
+        title: 'MAGPIE Trial: Do Women with Pre-eclampsia, and Their Babies, Benefit from Magnesium Sulphate?',
+        journal: 'The Lancet', authors: 'Altman D, Carroli G, Duley L et al. (MAGPIE Trial Collaborative Group)',
+        statEndpoints: 'Eclampsia incidence: 0.8% MgSO4 vs 1.9% Placebo (58% lower risk; 95% CI 40–71%; p < 0.0001). Maternal mortality also lower (RR 0.55).',
+        outcomeHighlight: 'Magnesium sulfate more than halves the risk of eclampsia in women with preeclampsia and probably reduces maternal death without substantive harmful effects on mother or baby.',
+        abstractExcerpt: 'BACKGROUND: Pre-eclampsia complicates 2–8% of pregnancies and can progress to eclampsia. METHODS: Randomized placebo-controlled trial across 175 hospitals in 33 countries enrolling 10,141 women with pre-eclampsia. RESULTS: Women allocated magnesium sulphate had a 58% lower risk of eclampsia (0.8% vs 1.9%, p<0.0001). CONCLUSIONS: Magnesium sulphate halves the risk of eclampsia and is the global gold standard for seizure prophylaxis in severe preeclampsia.',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/12057549/', source: 'Landmark OB/GYN'
+      },
+      {
+        uid: 'LANDMARK-PPCOS2', cat: 'GYN', shortName: 'PPCOS II (Letrozole PCOS)', year: '2014',
+        level: 'Level 1B • Landmark RCT', evidenceRank: 1.5, hasResults: true, isSignificant: true,
+        sponsorType: 'Academic / NIH RMN', cohortN: 'N = 750 infertile women with PCOS',
+        regimenDose: 'Letrozole 2.5–7.5 mg/day vs Clomiphene Citrate 50–150 mg/day (Days 3–7)',
+        badges: ['NEJM Landmark', 'Results Published', '🇺🇸 NIH RMN Multi-Center'],
+        title: 'PPCOS II Trial: Letrozole versus Clomiphene for Infertility in the Polycystic Ovary Syndrome',
+        journal: 'New England Journal of Medicine (NEJM)', authors: 'Legro RS, Brzyski RG, Diamond MP et al.',
+        statEndpoints: 'Cumulative live birth rate: 27.5% Letrozole vs 19.1% Clomiphene (Rate ratio 1.44; 95% CI 1.10–1.87; p = 0.007). Higher ovulation rate (61.7% vs 48.3%).',
+        outcomeHighlight: 'Letrozole achieved significantly higher cumulative ovulation and live-birth rates than clomiphene citrate in infertile women with PCOS—establishing Letrozole as first-line ovulation induction therapy.',
+        abstractExcerpt: 'BACKGROUND: Clomiphene was historically first-line for PCOS ovulation induction. METHODS: Double-blind, multicenter trial randomizing 750 women with PCOS to letrozole or clomiphene for up to 5 treatment cycles. RESULTS: Women who received letrozole had more cumulative live births than those who received clomiphene (27.5% vs 19.1%, p=0.007). CONCLUSIONS: Letrozole was associated with higher live-birth and ovulation rates among infertile women with PCOS.',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/25006718/', source: 'Landmark OB/GYN'
+      },
+      {
+        uid: 'LANDMARK-ARRIVE', cat: 'OB', shortName: 'ARRIVE (39-Wk Induction)', year: '2018',
+        level: 'Level 1B • Landmark RCT', evidenceRank: 1.5, hasResults: true, isSignificant: true,
+        sponsorType: 'Academic / NICHD MFMU', cohortN: 'N = 6,106 low-risk nulliparous women',
+        regimenDose: 'Elective Induction of Labor at 39+0 to 39+4 weeks vs Expectant Management',
+        badges: ['NEJM Landmark', 'Results Published', '🇺🇸 41 Hospitals'],
+        title: 'ARRIVE Trial: Labor Induction versus Expectant Management in Low-Risk Nulliparous Women',
+        journal: 'New England Journal of Medicine (NEJM)', authors: 'Grobman WA, Rice MM, Reddy UM et al.',
+        statEndpoints: 'Cesarean delivery: 18.6% Induction vs 22.2% Expectant (RR 0.84; 95% CI 0.76–0.93; p < 0.001). Hypertensive disorders: 9.1% vs 14.1% (p < 0.001).',
+        outcomeHighlight: 'Elective induction at 39 weeks in low-risk nulliparous women significantly lowers cesarean delivery rates and gestational hypertension/preeclampsia without increasing adverse perinatal outcomes.',
+        abstractExcerpt: 'BACKGROUND: The maternal and perinatal consequences of elective induction at 39 weeks were debated. METHODS: Multicenter RCT randomizing 6,106 low-risk nulliparous women to induction at 39 weeks vs expectant management. RESULTS: Frequency of cesarean delivery was significantly lower in the induction group (18.6% vs 22.2%, p<0.001) and hypertensive disorders of pregnancy were reduced (9.1% vs 14.1%). CONCLUSIONS: Induction of labor at 39 weeks in low-risk nulliparous women resulted in a significantly lower frequency of cesarean delivery.',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/30089070/', source: 'Landmark OB/GYN'
+      },
+      {
+        uid: 'LANDMARK-CHAP', cat: 'OB', shortName: 'CHAP (Chronic HTN)', year: '2022',
+        level: 'Level 1B • Landmark RCT', evidenceRank: 1.5, hasResults: true, isSignificant: true,
+        sponsorType: 'Academic / NHLBI', cohortN: 'N = 2,408 pregnant women with mild chronic HTN',
+        regimenDose: 'Antihypertensive target <140/90 mmHg (Labetalol/Nifedipine) vs treat only if ≥160/105',
+        badges: ['NEJM Landmark', 'Results Published', '🇺🇸 61 Centers'],
+        title: 'CHAP Trial: Treatment for Mild Chronic Hypertension during Pregnancy',
+        journal: 'New England Journal of Medicine (NEJM)', authors: 'Tita AT, Szychowski JM, Boggess K et al.',
+        statEndpoints: 'Primary composite (preeclampsia, preterm <35w, abruption, fetal death): 30.2% Active vs 37.0% Control (aRR 0.82; p < 0.001). No increase in SGA <10th percentile.',
+        outcomeHighlight: 'Treating mild chronic hypertension in pregnancy to a target BP <140/90 mmHg significantly reduces severe preeclampsia and preterm birth without impairing fetal growth.',
+        abstractExcerpt: 'BACKGROUND: Benefits and safety of treating mild chronic hypertension (<160/100 mmHg) during pregnancy were uncertain. METHODS: Open-label multicenter RCT of 2,408 pregnant women randomized to target BP <140/90 vs standard care. RESULTS: Primary outcome occurred in 30.2% vs 37.0% (aRR 0.82, p<0.001) with no excess small-for-gestational-age infants. CONCLUSIONS: Targeting a blood pressure of less than 140/90 mmHg was associated with better pregnancy outcomes.',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/35363951/', source: 'Landmark OB/GYN'
+      },
+      {
+        uid: 'LANDMARK-EAGER', cat: 'IVF', shortName: 'EAGeR (Aspirin Preconception)', year: '2014',
+        level: 'Level 1B • Landmark RCT', evidenceRank: 1.5, hasResults: true, isSignificant: true,
+        sponsorType: 'Academic / NICHD', cohortN: 'N = 1,228 women with 1–2 prior losses',
+        regimenDose: 'Low-dose Aspirin 81 mg/day + Folic Acid 400 mcg preconception vs Placebo',
+        badges: ['The Lancet', 'Results Published', '🇺🇸 Multi-Center'],
+        title: 'EAGeR Trial: Preconception Low-Dose Aspirin and Pregnancy Outcomes in Women with Prior Pregnancy Loss',
+        journal: 'The Lancet', authors: 'Schisterman EF, Silver RM, Lesher LL et al.',
+        statEndpoints: 'Single recent loss (<20 wks) stratum live birth: 62% Aspirin vs 53% Placebo (p = 0.0446). Overall live birth: 58% vs 53% (p = 0.098).',
+        outcomeHighlight: 'Preconception low-dose aspirin (81 mg/day) significantly improves live birth rates in women with a single recent pregnancy loss (and high adherence subgroups).',
+        abstractExcerpt: 'BACKGROUND: Low-dose aspirin may improve endometrial perfusion and implantation. METHODS: Multicenter, block-randomized, double-blind, placebo-controlled trial of 1,228 women attempting pregnancy with 1–2 prior losses. RESULTS: In the stratum with a single recent loss, live birth rate was 62% with aspirin vs 53% with placebo (p=0.045). CONCLUSIONS: Preconception low-dose aspirin is associated with higher live birth rates in women with a single documented recent pregnancy loss.',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/24702835/', source: 'Landmark OB/GYN'
+      },
+      {
+        uid: 'LANDMARK-HAPO', cat: 'OB', shortName: 'HAPO (GDM Thresholds)', year: '2008',
+        level: 'Level 2 • Landmark Cohort', evidenceRank: 1.8, hasResults: true, isSignificant: true,
+        sponsorType: 'Academic / 9 Countries', cohortN: 'N = 25,505 pregnant women',
+        regimenDose: '75-g 2-Hour OGTT at 24–32 weeks gestation',
+        badges: ['NEJM Landmark', 'IADPSG / WHO Basis', '🌍 15 Centers Worldwide'],
+        title: 'HAPO Study: Hyperglycemia and Adverse Pregnancy Outcomes',
+        journal: 'New England Journal of Medicine (NEJM)', authors: 'Metzger BE, Lowe LP, Dyer AR et al. (HAPO Study Cooperative Research Group)',
+        statEndpoints: 'Continuous linear association between maternal fasting/1h/2h glucose and birth weight >90th percentile, primary cesarean, neonatal hypoglycemia, and cord C-peptide (p < 0.001).',
+        outcomeHighlight: 'Demonstrated a continuous linear link between mild maternal hyperglycemia and adverse perinatal outcomes—directly establishing modern IADPSG/WHO 75-g OGTT diagnostic cutoffs for GDM.',
+        abstractExcerpt: 'BACKGROUND: Whether maternal hyperglycemia less severe than overt diabetes increases adverse pregnancy outcomes was unclear. METHODS: 25,505 pregnant women across 9 countries underwent 75-g OGTT at 24–32 weeks. RESULTS: Strong, continuous associations were found between maternal glucose levels below overt diabetes thresholds and increased birth weight and cord-blood C-peptide levels (p<0.001). CONCLUSIONS: Mild maternal hyperglycemia carries continuous perinatal risk, forming the basis of current GDM diagnostic criteria.',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/18463375/', source: 'Landmark OB/GYN'
+      },
+      {
+        uid: 'LANDMARK-ALIFE2', cat: 'GYN', shortName: 'ALIFE2 (LMWH in RPL)', year: '2023',
+        level: 'Level 1B • Landmark RCT', evidenceRank: 1.5, hasResults: true, isSignificant: false,
+        sponsorType: 'Academic / 40 Hospitals', cohortN: 'N = 326 women with RPL + inherited thrombophilia',
+        regimenDose: 'Low-Molecular-Weight Heparin (LMWH) daily vs Standard Surveillance',
+        badges: ['The Lancet', 'Results Published', '🇪🇺 Europe & UK'],
+        title: 'ALIFE2 Trial: Heparin for Women with Recurrent Miscarriage and Inherited Thrombophilia',
+        journal: 'The Lancet', authors: 'Quenby S, Booth K, Hiller L et al.',
+        statEndpoints: 'Live birth rate: 72% LMWH vs 71% Standard Surveillance (Adjusted OR 1.08; 95% CI 0.65–1.78; p = 0.77).',
+        outcomeHighlight: 'LMWH does NOT improve live birth rates in women with recurrent miscarriage and inherited thrombophilia—advising against routine empiric LMWH or thrombophilia screening for RPL alone.',
+        abstractExcerpt: 'BACKGROUND: LMWH is frequently prescribed for women with recurrent miscarriage and inherited thrombophilia. METHODS: International open-label RCT across 40 hospitals randomizing 326 pregnant women with ≥2 miscarriages and confirmed inherited thrombophilia to daily LMWH vs standard care. RESULTS: Live birth occurred in 72% vs 71% (aOR 1.08, p=0.77). CONCLUSIONS: LMWH did not result in higher live birth rates in women with recurrent miscarriage and inherited thrombophilia.',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/37271154/', source: 'Landmark OB/GYN'
       }
     ];
 
@@ -750,6 +819,7 @@
       { label: "Hyperemesis Gravidarum", pmcQuery: 'TITLE:("hyperemesis gravidarum" OR "nausea and vomiting of pregnancy")', ctQuery: 'Hyperemesis Gravidarum', oaQuery: 'hyperemesis gravidarum pregnancy clinical trial', fallbackCt: 'Hyperemesis Gravidarum', boost: /hyperemesis|nausea and vomiting of pregnancy/i }
     ];
 
+    // UK/US SPELLINGS + CLINICAL MOLECULE ALIASES
     const CLINICAL_SYNONYMS = {
       "rif": '("Recurrent Implantation Failure" OR "Implantation Failure")',
       "dor": '("Diminished Ovarian Reserve" OR "Poor Ovarian Responder")',
@@ -763,7 +833,17 @@
       "lps": '("Luteal Phase Support" OR Progesterone)',
       "poi": '("Premature Ovarian Insufficiency" OR "Primary Ovarian Insufficiency")',
       "pph": '("Postpartum Hemorrhage" OR "Postpartum Haemorrhage")',
-      "fgr": '("Fetal Growth Restriction" OR "Intrauterine Growth Restriction")'
+      "fgr": '("Fetal Growth Restriction" OR "Intrauterine Growth Restriction")',
+      "anemia": '(anemia OR anaemia)',
+      "anaemia": '(anemia OR anaemia)',
+      "hemorrhage": '(hemorrhage OR haemorrhage)',
+      "haemorrhage": '(hemorrhage OR haemorrhage)',
+      "estrogen": '(estrogen OR oestrogen)',
+      "oestrogen": '(estrogen OR oestrogen)',
+      "fetal": '(fetal OR foetal)',
+      "cesarean": '(cesarean OR caesarean)',
+      "folic acid": '("folic acid" OR folate OR "5-MTHF" OR methylfolate)',
+      "iron": '(iron OR ferric OR ferrous OR lactoferrin)'
     };
 
     const COUNTRY_TO_ISO = {
@@ -787,7 +867,23 @@
       return OBGYN_REGEX.test(blob);
     }
 
-    // Score how directly an item matches the user's searched compound/ingredient
+    // Clean sentence-boundary truncation (never cuts mid-word)
+    function smartTruncate(text, maxLen = 250) {
+      if (!text) return '';
+      const clean = text.replace(/\s+/g, ' ').trim();
+      if (clean.length <= maxLen) return clean;
+      const sliced = clean.slice(0, maxLen);
+      const lastPeriod = sliced.lastIndexOf('.');
+      if (lastPeriod > maxLen * 0.55) return sliced.slice(0, lastPeriod + 1);
+      const lastSpace = sliced.lastIndexOf(' ');
+      return (lastSpace > 40 ? sliced.slice(0, lastSpace) : sliced) + '…';
+    }
+
+    function detectStatSignificant(text) {
+      if (!text) return false;
+      return /\bp\s*[<≤=]\s*0\.0[0-4]\d*|\bp\s*<\s*0\.05\b|\bp\s*<\s*0\.001\b/i.test(text);
+    }
+
     function getSubjectMatchScore(item, boostRegex, rawInput) {
       const title = (item.title || '').toLowerCase();
       const regimen = (item.regimenDose || '').toLowerCase();
@@ -799,6 +895,14 @@
       if (!rawInput) return 1;
       const cleanRaw = rawInput.trim().toLowerCase();
       if (title.includes(cleanRaw)) return 3;
+      // Check UK/US spelling variants
+      const altForms = [];
+      if (cleanRaw.includes('anemia')) altForms.push(cleanRaw.replace('anemia', 'anaemia'));
+      if (cleanRaw.includes('anaemia')) altForms.push(cleanRaw.replace('anaemia', 'anemia'));
+      if (cleanRaw.includes('folic acid')) altForms.push('folate', '5-mthf', 'methylfolate');
+      if (cleanRaw.includes('iron')) altForms.push('ferric', 'ferrous', 'lactoferrin');
+      if (altForms.some(f => title.includes(f))) return 3;
+
       const tokens = cleanRaw.split(/\s+/).filter(w => w.length > 2);
       if (tokens.length > 0 && tokens.every(t => title.includes(t))) return 3;
       if (tokens.length > 0 && tokens.some(t => title.includes(t))) return 2;
@@ -814,6 +918,7 @@
       mode: 'standard',
       filters: { obgyn: true, results: false, rct: false, guide: false },
       activeBriefing: null,
+      landmarkCategory: 'ALL',
       showAllBriefings: false,
       viewingSaved: false,
       syncedWorldTrials: [],
@@ -864,14 +969,27 @@
       } catch (e) {}
     });
 
+    function setLandmarkCategory(cat, btn) {
+      state.landmarkCategory = cat;
+      document.querySelectorAll('.lm-cat-btn').forEach(b => b.classList.remove('lm-tab-active'));
+      if (btn) btn.classList.add('lm-tab-active');
+      renderLandmarkStrip();
+    }
+
     function renderLandmarkStrip() {
       const box = document.getElementById('landmark-strip');
       if (!box) return;
-      box.innerHTML = LANDMARK_TRIALS.map((t, i) => `
-        <button onclick="openLandmarkTrial(${i})" class="shrink-0 bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-950 rounded-xl px-3 py-1.5 text-xs font-bold transition">
-          ⭐ ${t.shortName}
-        </button>
-      `).join('');
+      const filtered = state.landmarkCategory === 'ALL'
+        ? LANDMARK_TRIALS
+        : LANDMARK_TRIALS.filter(t => t.cat === state.landmarkCategory);
+      box.innerHTML = filtered.map(t => {
+        const origIdx = LANDMARK_TRIALS.findIndex(x => x.uid === t.uid);
+        return `
+          <button onclick="openLandmarkTrial(${origIdx})" class="shrink-0 bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-950 rounded-xl px-3 py-1.5 text-xs font-bold transition">
+            ⭐ ${t.shortName}
+          </button>
+        `;
+      }).join('');
     }
 
     function openLandmarkTrial(lIdx) {
@@ -879,7 +997,7 @@
       if (!trial) return;
       state.viewingSaved = false;
       state.currentItems = [trial, ...LANDMARK_TRIALS.filter((_, i) => i !== lIdx)];
-      document.getElementById('registry-count-label').textContent = `Landmark OB/GYN & IVF Trials • 5 Practice-Defining RCTs`;
+      document.getElementById('registry-count-label').textContent = `Landmark OB/GYN & IVF Trials • 12 Practice-Defining Studies`;
       updateEvidenceSnapshotBar(state.currentItems);
       renderEvidenceFeed(state.currentItems);
       openReadFull(0);
@@ -1007,7 +1125,14 @@
       if (!raw) return '';
       let expanded = raw;
       let notes = [];
+      const lower = raw.trim().toLowerCase();
+      if (CLINICAL_SYNONYMS[lower]) {
+        notes.push(`${raw} → alias expanded`);
+        document.getElementById('expanded-terms-label').textContent = `(${notes.join(', ')})`;
+        return CLINICAL_SYNONYMS[lower];
+      }
       Object.keys(CLINICAL_SYNONYMS).forEach(abbr => {
+        if (abbr.includes(' ')) return;
         const regex = new RegExp(`\\b${abbr}\\b`, 'gi');
         if (regex.test(expanded)) {
           expanded = expanded.replace(regex, CLINICAL_SYNONYMS[abbr]);
@@ -1063,7 +1188,8 @@
           cohortN: 'Clinical Cohort',
           regimenDose: 'Standard / Investigational Regimen',
           stats: 'Primary clinical safety & efficacy endpoints evaluated.',
-          takeaway: fallbackOutcome
+          takeaway: fallbackOutcome,
+          isSignificant: false
         };
       }
       const clean = text.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -1077,20 +1203,20 @@
 
       const statMatches = sentences.filter(s => /(p\s*[<>=]\s*0\.\d+|95%\s*CI|OR\s*=|RR\s*=|SMD\s*=|significantly|increased|reduced|improved)/i.test(s));
       const stats = statMatches.length
-        ? statMatches.slice(0, 2).join(' ').slice(0, 230)
-        : (sentences[1] ? sentences[1].slice(0, 230) : clean.slice(0, 220));
+        ? smartTruncate(statMatches.slice(0, 2).join(' '), 250)
+        : smartTruncate(sentences[1] || clean, 240);
 
       const concMatch = clean.match(/(?:Conclusions?|Findings?|Takeaway)[:\s]+(.+)/i);
       let takeaway = '';
       if (concMatch && concMatch[1].length > 25) {
-        takeaway = concMatch[1].trim().slice(0, 230);
+        takeaway = smartTruncate(concMatch[1].trim(), 260);
       } else if (sentences.length > 1) {
-        takeaway = sentences[sentences.length - 1].slice(0, 230);
+        takeaway = smartTruncate(sentences[sentences.length - 1], 260);
       } else {
         takeaway = fallbackOutcome;
       }
 
-      return { cohortN, regimenDose, stats, takeaway };
+      return { cohortN, regimenDose, stats, takeaway, isSignificant: detectStatSignificant(clean) };
     }
 
     function reconstructOpenAlexAbstract(inv) {
@@ -1121,33 +1247,18 @@
           const cleanId = pmcid || `PMID-${art.pmid || art.id}`;
 
           return {
-            uid: cleanId,
-            pmcId: pmcid,
-            pmid: art.pmid || '',
-            year: String(art.pubYear || '2026'),
-            level,
-            evidenceRank,
-            hasResults: true,
-            isRecruiting: false,
-            isIndia: /India|CTRI/i.test(regionBadge),
-            completionDate: '',
-            sponsorType: 'Peer-Reviewed Academic',
-            cohortN: snap.cohortN,
-            regimenDose: snap.regimenDose,
-            cohortDesign: snap.cohortN,
-            badges: [
-              pmcid ? 'PMC Full Text' : 'PubMed Indexed',
-              'Results Published',
-              regionBadge
-            ],
-            title: art.title,
-            journal: art.journalTitle || 'Biomedical Journal',
+            uid: cleanId, pmcId: pmcid, pmid: art.pmid || '',
+            year: String(art.pubYear || '2026'), level, evidenceRank,
+            hasResults: true, isSignificant: snap.isSignificant, isRecruiting: false,
+            isIndia: /India|CTRI/i.test(regionBadge), completionDate: '',
+            sponsorType: 'Peer-Reviewed Academic', cohortN: snap.cohortN,
+            regimenDose: snap.regimenDose, cohortDesign: snap.cohortN,
+            badges: [pmcid ? 'PMC Full Text' : 'PubMed Indexed', 'Results Published', regionBadge],
+            title: art.title, journal: art.journalTitle || 'Biomedical Journal',
             authors: art.authorString ? art.authorString.split(',').slice(0, 3).join(', ') : 'Research Group',
-            statEndpoints: snap.stats,
-            outcomeHighlight: snap.takeaway,
+            statEndpoints: snap.stats, outcomeHighlight: snap.takeaway,
             abstractExcerpt: rawAbstract || 'Full abstract available via source record.',
-            url: `https://europepmc.org/article/${art.source}/${art.id}`,
-            source: 'PubMed / PMC'
+            url: `https://europepmc.org/article/${art.source}/${art.id}`, source: 'PubMed / PMC'
           };
         });
     }
@@ -1192,34 +1303,25 @@
             hasIndia ? '🇮🇳 Active India Site' : `🌎 ${countryLabel}`,
             sponsorType
           ];
-          if (isRecruiting && completionDate) {
+          // Only show upcoming readouts (2025 or later)
+          if (isRecruiting && completionDate && completionDate >= '2025-01') {
             badges.push(`📅 Readout: ${completionDate}`);
           }
 
           return {
-            uid: nct,
-            pmcId: '',
-            pmid: '',
-            year: yr,
+            uid: nct, pmcId: '', pmid: '', year: yr,
             level: phases ? `${phases.replace(/PHASE/g, 'Phase ')} Trial` : 'Clinical Registry Trial',
-            evidenceRank,
-            hasResults,
-            isRecruiting,
-            isIndia: hasIndia,
-            completionDate,
-            sponsorType,
+            evidenceRank, hasResults, isSignificant: false, isRecruiting,
+            isIndia: hasIndia, completionDate, sponsorType,
             cohortN: enrollment ? `Target N = ${enrollment}` : status,
             regimenDose: interventions ? `Arm: ${interventions}` : 'Protocol Regimen',
             cohortDesign: enrollment ? `Target Enrollment: N = ${enrollment} • ${status}` : status,
-            badges,
-            title: p.identificationModule.briefTitle,
-            journal: `ClinicalTrials.gov • ${countryLabel}`,
-            authors: sponsor,
+            badges, title: p.identificationModule.briefTitle,
+            journal: `ClinicalTrials.gov • ${countryLabel}`, authors: sponsor,
             statEndpoints: `Primary Endpoint: ${primaryMeasure}` + (primaryObj.timeFrame ? ` (${primaryObj.timeFrame})` : ''),
-            outcomeHighlight: summary.slice(0, 230),
+            outcomeHighlight: smartTruncate(summary, 250),
             abstractExcerpt: summary,
-            url: `https://clinicaltrials.gov/study/${nct}`,
-            source: 'ClinicalTrials.gov'
+            url: `https://clinicaltrials.gov/study/${nct}`, source: 'ClinicalTrials.gov'
           };
         });
     }
@@ -1241,33 +1343,18 @@
           else if (/randomized|randomised|controlled trial/i.test(w.title)) { level = 'Level 1B • RCT'; evidenceRank = 3; }
 
           return {
-            uid: oaId,
-            pmcId: '',
-            pmid: '',
-            year: String(w.publication_year || '2026'),
-            level,
-            evidenceRank,
-            hasResults: true,
-            isRecruiting: false,
-            isIndia,
-            completionDate: '',
-            sponsorType: 'Global Academic',
-            cohortN: snap.cohortN,
-            regimenDose: snap.regimenDose,
-            cohortDesign: snap.cohortN,
-            badges: [
-              w.open_access?.is_oa ? 'Open Access' : 'Global Journal',
-              'Results Published',
-              isIndia ? '🇮🇳 India Cohort' : `🌎 ${cLabel}`
-            ],
+            uid: oaId, pmcId: '', pmid: '', year: String(w.publication_year || '2026'),
+            level, evidenceRank, hasResults: true, isSignificant: snap.isSignificant,
+            isRecruiting: false, isIndia, completionDate: '',
+            sponsorType: 'Global Academic', cohortN: snap.cohortN,
+            regimenDose: snap.regimenDose, cohortDesign: snap.cohortN,
+            badges: [w.open_access?.is_oa ? 'Open Access' : 'Global Journal', 'Results Published', isIndia ? '🇮🇳 India Cohort' : `🌎 ${cLabel}`],
             title: w.title,
             journal: w.primary_location?.source?.display_name || 'International Clinical Journal',
             authors: (w.authorships || []).slice(0, 3).map(a => a.author?.display_name).filter(Boolean).join(', ') || 'Global Research Group',
-            statEndpoints: snap.stats,
-            outcomeHighlight: snap.takeaway,
+            statEndpoints: snap.stats, outcomeHighlight: snap.takeaway,
             abstractExcerpt: abs || 'Global study indexed via OpenAlex. Click View Original Record for full manuscript.',
-            url: w.doi || w.primary_location?.landing_page_url || w.id,
-            source: 'OpenAlex Global'
+            url: w.doi || w.primary_location?.landing_page_url || w.id, source: 'OpenAlex Global'
           };
         });
     }
@@ -1293,20 +1380,13 @@
       bar.classList.remove('hidden');
     }
 
-    // EXACT-SUBJECT-FIRST PYRAMID SORTING
     function sortItems(items, boostRegex, rawInput) {
       const sortMode = document.getElementById('sort-filter')?.value || 'PYRAMID';
-
       return [...items].sort((a, b) => {
         const scoreA = getSubjectMatchScore(a, boostRegex, rawInput);
         const scoreB = getSubjectMatchScore(b, boostRegex, rawInput);
-
-        // Always keep exact Title matches above non-title background mentions
         if (scoreB !== scoreA) return scoreB - scoreA;
-
-        if (sortMode === 'NEWEST') {
-          return (parseInt(b.year) || 0) - (parseInt(a.year) || 0);
-        }
+        if (sortMode === 'NEWEST') return (parseInt(b.year) || 0) - (parseInt(a.year) || 0);
         if (sortMode === 'PYRAMID') {
           const rankDiff = (a.evidenceRank || 6) - (b.evidenceRank || 6);
           if (rankDiff !== 0) return rankDiff;
@@ -1353,17 +1433,12 @@
       const rawInput = document.getElementById('search-input').value.trim();
 
       const cacheKey = JSON.stringify({
-        tab: state.sourceTab,
-        mode: state.mode,
-        filters: state.filters,
-        brief: state.activeBriefing,
-        raw: rawInput.toLowerCase(),
+        tab: state.sourceTab, mode: state.mode, filters: state.filters,
+        brief: state.activeBriefing, raw: rawInput.toLowerCase(),
         picoA: document.getElementById('pico-a')?.value || '',
         picoB: document.getElementById('pico-b')?.value || '',
         picoC: document.getElementById('pico-cond')?.value || '',
-        region: regionVal,
-        year: yearVal,
-        phase: phaseVal
+        region: regionVal, year: yearVal, phase: phaseVal
       });
 
       const topicHeading = activeBriefObj ? `Briefing: ${activeBriefObj.label}` : (rawInput ? `Exact OB/GYN Trials: "${rawInput}"` : 'Worldwide OB/GYN & IVF Evidence');
@@ -1399,9 +1474,8 @@
         oaSearchQuery = activeBriefObj.oaQuery;
       } else if (rawInput) {
         const expanded = expandSynonyms(rawInput);
-        // LOCK PUBMED TO TITLE FOR EXACT COMPOUND/INGREDIENT PRECISION
         pmcQuery = `TITLE:(${expanded.includes('OR') ? expanded : `"${rawInput}"`})`;
-        ctTitleQuery = rawInput;
+        ctTitleQuery = expanded.includes('OR') ? expanded : rawInput;
         ctFallbackIntr = rawInput;
         oaTitleTerm = rawInput;
         oaSearchQuery = state.filters.obgyn ? 'pregnancy obstetrics gynecology fertility' : 'clinical trial';
@@ -1423,7 +1497,7 @@
         if (!isStrictlyObGyn(t)) return false;
         const score = getSubjectMatchScore(t, activeBriefObj?.boost || null, rawInput);
         if (rawInput && score < 2) return false;
-        const blob = `${t.title} ${t.abstractExcerpt} ${t.country} ${t.source}`.toLowerCase();
+        const blob = `${t.title} ${t.abstractExcerpt} ${t.country || ''} ${t.source}`.toLowerCase();
         const regOk = !regionVal || blob.includes(regionVal.toLowerCase());
         const yrOk = !yearVal || (t.year && t.year >= yearVal);
         return regOk && yrOk;
@@ -1432,7 +1506,8 @@
         return {
           ...t,
           evidenceRank: /Meta-Analysis/i.test(t.level) ? 2 : (/RCT/i.test(t.level) ? 3 : 5),
-          hasResults: true,
+          hasResults: Boolean(t.hasResults),
+          isSignificant: snap.isSignificant,
           cohortN: t.cohortDesign || snap.cohortN,
           regimenDose: snap.regimenDose,
           statEndpoints: t.statEndpoints || snap.stats
@@ -1469,7 +1544,6 @@
 
       const tasks = [];
 
-      // ENGINE 1: Europe PMC / PubMed (Title-Locked)
       if (state.sourceTab !== 'ONGOING' && state.sourceTab !== 'FUTURE' && !phaseVal) {
         let fullPmcQ = pmcQuery;
         if (state.sourceTab === 'WORLD_REG') {
@@ -1484,18 +1558,14 @@
         const pmcUrl = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(fullPmcQ)}&resultType=core${sortMode}&pageSize=22&format=json`;
 
         tasks.push(
-          cleanFetch(pmcUrl, 7500)
-            .then(r => r.json())
-            .then(d => {
-              const mapped = mapPmcArticles(d.resultList?.result);
-              pushProgressive(mapped);
-              return mapped;
-            })
-            .catch(() => [])
+          cleanFetch(pmcUrl, 7500).then(r => r.json()).then(d => {
+            const mapped = mapPmcArticles(d.resultList?.result);
+            pushProgressive(mapped);
+            return mapped;
+          }).catch(() => [])
         );
       }
 
-      // ENGINE 2: ClinicalTrials.gov v2 (Title-Locked via query.titles + OB/GYN query.cond)
       if (state.sourceTab !== 'PUBMED') {
         let ctUrl = `https://clinicaltrials.gov/api/v2/studies?query.titles=${encodeURIComponent(ctTitleQuery)}&pageSize=25`;
         if (state.filters.obgyn) {
@@ -1508,18 +1578,14 @@
         if (phaseVal) ctUrl += `&aggFilters=phase:${phaseVal.replace(/PHASE/g, '').toLowerCase()}`;
 
         tasks.push(
-          cleanFetch(ctUrl, 7500)
-            .then(r => r.json())
-            .then(d => {
-              const mapped = mapCtStudies(d.studies);
-              pushProgressive(mapped);
-              return mapped;
-            })
-            .catch(() => [])
+          cleanFetch(ctUrl, 7500).then(r => r.json()).then(d => {
+            const mapped = mapCtStudies(d.studies);
+            pushProgressive(mapped);
+            return mapped;
+          }).catch(() => [])
         );
       }
 
-      // ENGINE 3: OpenAlex Global (Title-Locked via title.search)
       if ((state.sourceTab === 'ALL' || state.sourceTab === 'PUBMED') && !phaseVal) {
         let oaFilters = [];
         if (oaTitleTerm) oaFilters.push(`title.search:${oaTitleTerm}`);
@@ -1531,21 +1597,17 @@
         const oaUrl = `https://api.openalex.org/works?search=${encodeURIComponent(oaSearchQuery)}${filterParam}&per-page=12`;
 
         tasks.push(
-          cleanFetch(oaUrl, 6500)
-            .then(r => r.json())
-            .then(d => {
-              const mapped = mapOpenAlexWorks(d.results);
-              pushProgressive(mapped);
-              return mapped;
-            })
-            .catch(() => [])
+          cleanFetch(oaUrl, 6500).then(r => r.json()).then(d => {
+            const mapped = mapOpenAlexWorks(d.results);
+            pushProgressive(mapped);
+            return mapped;
+          }).catch(() => [])
         );
       }
 
       await Promise.all(tasks);
       if (seq !== activeSearchSeq) return;
 
-      // Smart Primary-Intervention Fallback ONLY if Title-locked returned < 3 items (e.g. rare salts like "Magnesium Bisglycinate")
       if (pool.length < 3 && ctFallbackIntr) {
         try {
           let fbUrl = `https://clinicaltrials.gov/api/v2/studies?query.intr=${encodeURIComponent(ctFallbackIntr)}&pageSize=20`;
@@ -1617,6 +1679,7 @@
                   ${item.level}
                 </span>
                 ${item.hasResults ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-900">✓ Results Available</span>` : ''}
+                ${item.isSignificant ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-teal-100 text-teal-900">p &lt; 0.05 Significant</span>` : ''}
               </div>
               <button onclick="toggleCompare(${idx})"
                 class="text-[11px] font-bold px-2.5 py-1 rounded-lg border transition ${isCompared ? 'bg-teal-700 text-white border-teal-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}">
@@ -1752,6 +1815,66 @@
       return `<div class="space-y-2.5">${blocks.join('')}</div>`;
     }
 
+    // BUILD ACTUAL POSTED RESULTS & ADVERSE EVENTS HTML FROM CLINICALTRIALS.GOV resultsSection
+    function buildPostedResultsHtml(resultsSection) {
+      if (!resultsSection) return '';
+      const outcomes = resultsSection.outcomeMeasuresModule?.outcomeMeasures || [];
+      const aeMod = resultsSection.adverseEventsModule;
+
+      let outcomesHtml = outcomes.slice(0, 4).map(om => {
+        const groups = (om.groups || []).reduce((acc, g) => { acc[g.id] = g.title; return acc; }, {});
+        const firstClass = om.classes?.[0]?.categories?.[0]?.measurements || [];
+        const rows = firstClass.map(m => `
+          <tr class="border-t border-slate-200">
+            <td class="py-2 pr-3 font-bold text-slate-800">${groups[m.groupId] || m.groupId}</td>
+            <td class="py-2 font-extrabold text-emerald-900">${m.value || 'N/A'} ${om.unitOfMeasure || ''} ${m.spread ? `(± ${m.spread})` : ''}</td>
+          </tr>
+        `).join('');
+        const pVal = om.analyses?.[0]?.pValue ? `<span class="inline-block mt-1.5 text-[11px] font-extrabold px-2 py-0.5 rounded bg-teal-100 text-teal-900">p-value: ${om.analyses[0].pValue}</span>` : '';
+
+        return `
+          <div class="p-3.5 bg-white rounded-xl border border-emerald-200">
+            <div class="text-xs font-extrabold text-slate-900">${om.title} <span class="text-[10px] font-semibold text-emerald-700">(${om.type || 'OUTCOME'})</span></div>
+            <p class="text-[11px] text-slate-500 mt-0.5">${om.timeFrame || ''}</p>
+            ${rows ? `<table class="w-full text-xs mt-2 text-left"><tbody>${rows}</tbody></table>` : ''}
+            ${pVal}
+          </div>
+        `;
+      }).join('');
+
+      let safetyHtml = '';
+      if (aeMod?.eventGroups?.length) {
+        const aeRows = aeMod.eventGroups.map(g => `
+          <tr class="border-t border-rose-200/70">
+            <td class="py-2 pr-3 font-bold text-slate-800">${g.title}</td>
+            <td class="py-2 text-rose-900 font-bold">${g.seriousNumAffected ?? 0} / ${g.seriousNumAtRisk ?? 'N/A'}</td>
+            <td class="py-2 text-slate-700">${g.otherNumAffected ?? 0} / ${g.otherNumAtRisk ?? 'N/A'}</td>
+          </tr>
+        `).join('');
+        safetyHtml = `
+          <div class="mt-3 p-3.5 bg-rose-50/50 rounded-xl border border-rose-200">
+            <div class="text-xs font-extrabold text-rose-900 mb-1.5">⚠️ Posted Adverse Events Summary</div>
+            <table class="w-full text-xs text-left">
+              <thead><tr class="text-[10px] uppercase text-slate-500"><th class="pb-1">Arm</th><th class="pb-1">Serious AEs</th><th class="pb-1">Other AEs</th></tr></thead>
+              <tbody>${aeRows}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      if (!outcomesHtml && !safetyHtml) return '';
+      return `
+        <div id="sec-posted-results" class="scroll-mt-28 bg-emerald-50/70 rounded-2xl border-2 border-emerald-300 p-5 shadow-xs">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-extrabold uppercase tracking-wider text-emerald-900">✓ Posted Clinical Trial Results &amp; Safety Data</h2>
+            <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-700 text-white">NIH Verified Results</span>
+          </div>
+          <div class="space-y-2.5">${outcomesHtml}</div>
+          ${safetyHtml}
+        </div>
+      `;
+    }
+
     async function openReadFull(idx) {
       const item = state.currentItems[idx];
       if (!item) return;
@@ -1771,7 +1894,7 @@
           <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">${item.title}</h1>
           <p class="text-xs text-slate-500 mt-1.5">${item.journal} (${item.year}) • ${item.authors}</p>
           <div class="mt-4 bg-sky-50 border border-sky-200 rounded-xl p-4 text-xs font-bold text-sky-900">
-            ⏳ Loading complete start-to-end trial protocol, patient selection criteria, dosing regimen &amp; full-text data...
+            ⏳ Loading complete start-to-end trial protocol, posted outcome tables, patient selection criteria &amp; dosing regimens...
           </div>
         </div>
       `;
@@ -1781,6 +1904,7 @@
           const res = await cleanFetch(`https://clinicaltrials.gov/api/v2/studies/${item.uid}`, 7500);
           const data = await res.json();
           const p = data.protocolSection;
+          const postedResultsHtml = buildPostedResultsHtml(data.resultsSection);
 
           const officialTitle = p.identificationModule?.officialTitle || item.title;
           const status = (p.statusModule?.overallStatus || '').replace(/_/g, ' ');
@@ -1832,6 +1956,7 @@
           ).join('\n') || 'Global / Multi-center';
 
           quickBar.innerHTML = `
+            ${postedResultsHtml ? `<button onclick="jumpToReaderSection('sec-posted-results')" class="shrink-0 text-[11px] font-extrabold px-3 py-1 rounded-full bg-emerald-500 text-white">✓ Results &amp; Safety</button>` : ''}
             <button onclick="jumpToReaderSection('sec-eligibility')" class="shrink-0 text-[11px] font-bold px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white">1. Eligibility</button>
             <button onclick="jumpToReaderSection('sec-arms')" class="shrink-0 text-[11px] font-bold px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white">2. Arms &amp; Doses</button>
             <button onclick="jumpToReaderSection('sec-method')" class="shrink-0 text-[11px] font-bold px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white">3. Methodology</button>
@@ -1861,6 +1986,8 @@
                 <div><span class="text-slate-400 block text-[10px] font-bold uppercase">Patient Demographics</span><strong class="text-slate-900">${minAge}–${maxAge} (${sex})</strong></div>
               </div>
             </div>
+
+            ${postedResultsHtml}
 
             <div id="sec-eligibility" class="scroll-mt-28 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
               <div class="flex items-center justify-between mb-3">

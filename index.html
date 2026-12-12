@@ -183,7 +183,7 @@
           Clinical Trials &amp; Evidence Desk
         </h2>
         <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed max-w-2xl">
-          Interrogate worldwide &amp; Indian clinical trials across every major registry on Earth—with Evidence-Pyramid sorting, Landmark OB/GYN Trials, side-by-side dosing matrices, WhatsApp peer briefs, and instant CME graphic cards.
+          Interrogate worldwide &amp; Indian clinical trials across every major registry on Earth—with Exact Compound Precision, Evidence-Pyramid sorting, Landmark OB/GYN Trials, side-by-side dosing matrices, WhatsApp peer briefs, and instant CME graphic cards.
         </p>
 
         <div class="mt-5 pt-5 border-t border-slate-100">
@@ -287,7 +287,7 @@
             OB/GYN &amp; IVF Clinical<br class="sm:hidden" /> Evidence Desk
           </h1>
           <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-full bg-teal-950/90 text-teal-300 border border-teal-400/40 shrink-0">
-            🧠 OB/GYN &amp; PREGNANCY LOCKED
+            🎯 EXACT COMPOUND &amp; OB/GYN LOCKED
           </span>
         </div>
 
@@ -335,12 +335,12 @@
         </div>
 
         <div id="synonym-banner" class="text-[11px] font-bold text-teal-700 mb-2 flex items-center gap-1.5">
-          <span>Auto-Expands Clinical Synonyms (RIF, DOR, PIH, RPL, GDM, POI, OHSS)</span>
+          <span>Title-Locked for Exact Ingredient / Compound Matches (RIF, DOR, PIH, RPL, GDM, POI, OHSS)</span>
           <span id="expanded-terms-label" class="font-normal text-slate-500"></span>
         </div>
 
         <div id="standard-search-box" class="flex gap-2 mb-3">
-          <input type="text" id="search-input" placeholder="Search molecule, dose, Iron, IVF, PCOS, RIF, DOR, CTRI..."
+          <input type="text" id="search-input" placeholder="Search exact compound (Folic Acid, Lactoferrin, Myo-Inositol, Dydrogesterone...)"
             class="flex-1 px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-600"
             onkeydown="if(event.key==='Enter') { state.activeBriefing = null; renderBriefings(); executeEvidenceSearch(); }" />
           <button onclick="state.activeBriefing = null; renderBriefings(); executeEvidenceSearch();" class="px-5 py-2.5 bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm rounded-xl transition shrink-0">
@@ -430,8 +430,8 @@
           </select>
 
           <select id="sort-filter" onchange="applyCurrentSortAndRender()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-800 bg-slate-50">
-            <option value="PYRAMID">🏆 Sort: Evidence Pyramid (1A → 1B → Ph3)</option>
-            <option value="RELEVANCE">🎯 Sort: Exact Topic Match</option>
+            <option value="PYRAMID">🏆 Sort: Exact Match + Pyramid (1A → 1B)</option>
+            <option value="RELEVANCE">🎯 Sort: Strictest Title Match</option>
             <option value="NEWEST">📅 Sort: Newest First</option>
           </select>
 
@@ -724,40 +724,40 @@
     ];
 
     const ALL_BRIEFINGS = [
-      { label: "PCOS & Myo-Inositol", pmcQuery: '(PCOS OR "Polycystic Ovary") AND (inositol OR "myo-inositol" OR "d-chiro-inositol")', ctQuery: 'Polycystic Ovary Syndrome Inositol', oaQuery: 'PCOS myo-inositol randomized trial', fallbackCt: 'Polycystic Ovary Syndrome', boost: /myo-inositol|d-chiro-inositol|inositol/i },
-      { label: "Anemia & Lactoferrin", pmcQuery: '(lactoferrin OR "bovine lactoferrin" OR "ferric pyrophosphate" OR "liposomal iron" OR "sucrosomial iron") AND (anemia OR anaemia OR iron OR ferritin OR hemoglobin OR pregnancy)', ctQuery: 'Lactoferrin Anemia Iron', oaQuery: 'lactoferrin iron deficiency anemia pregnancy trial', fallbackCt: 'Anemia Pregnancy Iron', boost: /lactoferrin|ferric pyrophosphate|liposomal iron|sucrosomial/i },
-      { label: "Active Folate (5-MTHF)", pmcQuery: '("5-MTHF" OR "methylfolate" OR "L-methylfolate" OR "methyltetrahydrofolate" OR "Quatrefolic") AND (pregnancy OR preconception OR folate OR homocysteine)', ctQuery: 'Methylfolate OR 5-MTHF Pregnancy', oaQuery: 'methylfolate 5-MTHF pregnancy folate trial', fallbackCt: 'Folic Acid Pregnancy', boost: /5-mthf|methylfolate|methyltetrahydrofolate|quatrefolic/i },
-      { label: "DHA + Choline Brain", pmcQuery: '("docosahexaenoic" OR "DHA" OR "choline") AND (pregnancy OR fetal OR neurodevelopment OR maternal)', ctQuery: 'Choline DHA Pregnancy', oaQuery: 'DHA choline pregnancy fetal neurodevelopment trial', fallbackCt: 'Omega-3 Pregnancy', boost: /choline|docosahexaenoic|dha/i },
-      { label: "Recurrent Pregnancy Loss", pmcQuery: '("recurrent pregnancy loss" OR "recurrent miscarriage" OR "recurrent spontaneous abortion")', ctQuery: 'Recurrent Pregnancy Loss', oaQuery: 'recurrent pregnancy loss miscarriage clinical trial', fallbackCt: 'Recurrent Miscarriage', boost: /recurrent pregnancy loss|recurrent miscarriage/i },
-      { label: "Gestational Diabetes", pmcQuery: '("gestational diabetes" OR "GDM")', ctQuery: 'Gestational Diabetes Mellitus', oaQuery: 'gestational diabetes mellitus randomized trial', fallbackCt: 'Gestational Diabetes', boost: /gestational diabetes|gdm/i },
-      { label: "Preeclampsia / PIH", pmcQuery: '("preeclampsia" OR "pre-eclampsia" OR "pregnancy-induced hypertension")', ctQuery: 'Preeclampsia', oaQuery: 'preeclampsia prevention aspirin clinical trial', fallbackCt: 'Hypertension Pregnancy', boost: /preeclampsia|pre-eclampsia/i },
-      { label: "Magnesium in Pregnancy", pmcQuery: '("magnesium" OR "magnesium bisglycinate" OR "magnesium sulfate" OR "magnesium citrate") AND (pregnancy OR "leg cramps" OR preeclampsia OR preterm)', ctQuery: 'Magnesium Pregnancy', oaQuery: 'magnesium supplementation pregnancy cramps preeclampsia trial', fallbackCt: 'Magnesium Obstetrics', boost: /magnesium/i },
-      { label: "IVF Luteal Support", pmcQuery: '("luteal phase support" OR "luteal support" OR dydrogesterone OR "vaginal progesterone") AND (IVF OR "frozen embryo transfer" OR ICSI)', ctQuery: 'Luteal Phase Support IVF', oaQuery: 'luteal phase support dydrogesterone progesterone IVF trial', fallbackCt: 'Progesterone IVF', boost: /luteal|dydrogesterone|progesterone/i },
-      { label: "Endometriosis", pmcQuery: '("endometriosis")', ctQuery: 'Endometriosis', oaQuery: 'endometriosis clinical trial treatment', fallbackCt: 'Endometriosis Pain', boost: /endometriosis/i },
-      { label: "Preterm Birth", pmcQuery: '("preterm birth" OR "preterm labor" OR "cervical insufficiency")', ctQuery: 'Preterm Birth', oaQuery: 'preterm birth progesterone cerclage clinical trial', fallbackCt: 'Preterm Labor', boost: /preterm birth|preterm labor|cervical insufficiency/i },
-      { label: "Vaginal Microbiome", pmcQuery: '("vaginal microbiome" OR "vaginal microbiota" OR "Lactobacillus crispatus" OR "bacterial vaginosis")', ctQuery: 'Vaginal Microbiome Bacterial Vaginosis', oaQuery: 'vaginal microbiome lactobacillus pregnancy fertility trial', fallbackCt: 'Lactobacillus Vaginal', boost: /vaginal microbio|bacterial vaginosis|lactobacillus/i },
-      { label: "Diminished Ovarian Reserve (DOR)", pmcQuery: '("diminished ovarian reserve" OR "poor ovarian response" OR "POSEIDON")', ctQuery: 'Diminished Ovarian Reserve', oaQuery: 'diminished ovarian reserve poor responder IVF trial', fallbackCt: 'Poor Ovarian Response IVF', boost: /diminished ovarian reserve|poor ovarian|poseidon/i },
-      { label: "Recurrent Implantation Failure (RIF)", pmcQuery: '("recurrent implantation failure" OR "repeated implantation failure")', ctQuery: 'Recurrent Implantation Failure', oaQuery: 'recurrent implantation failure IVF clinical trial', fallbackCt: 'Implantation Failure IVF', boost: /implantation failure/i },
-      { label: "Male Factor & Antioxidants", pmcQuery: '("male infertility" OR "oligoasthenoteratozoospermia" OR "sperm DNA fragmentation")', ctQuery: 'Male Infertility Antioxidant', oaQuery: 'male infertility antioxidant CoQ10 carnitine trial', fallbackCt: 'Sperm DNA Fragmentation', boost: /male infertility|sperm|oligoasthenoteratozoospermia/i },
-      { label: "Uterine Fibroids & AUB", pmcQuery: '("uterine fibroids" OR "leiomyoma" OR "abnormal uterine bleeding")', ctQuery: 'Uterine Fibroids', oaQuery: 'uterine fibroids leiomyoma clinical trial', fallbackCt: 'Abnormal Uterine Bleeding', boost: /fibroid|leiomyoma|uterine bleeding/i },
-      { label: "Thyroid in Pregnancy & IVF", pmcQuery: '("subclinical hypothyroidism" OR "thyroid peroxidase" OR "levothyroxine") AND (pregnancy OR miscarriage OR IVF)', ctQuery: 'Hypothyroidism Pregnancy', oaQuery: 'subclinical hypothyroidism levothyroxine pregnancy IVF trial', fallbackCt: 'Thyroid Pregnancy', boost: /hypothyroidism|thyroid|levothyroxine/i },
-      { label: "Adenomyosis & Fertility", pmcQuery: '("adenomyosis")', ctQuery: 'Adenomyosis', oaQuery: 'adenomyosis fertility IVF clinical trial', fallbackCt: 'Adenomyosis Fertility', boost: /adenomyosis/i },
-      { label: "OHSS Prevention", pmcQuery: '("ovarian hyperstimulation syndrome" OR "OHSS")', ctQuery: 'Ovarian Hyperstimulation Syndrome', oaQuery: 'ovarian hyperstimulation syndrome OHSS prevention trial', fallbackCt: 'OHSS IVF', boost: /ovarian hyperstimulation|ohss/i },
-      { label: "Premature Ovarian Insufficiency", pmcQuery: '("premature ovarian insufficiency" OR "premature ovarian failure" OR "POI")', ctQuery: 'Premature Ovarian Insufficiency', oaQuery: 'premature ovarian insufficiency clinical trial', fallbackCt: 'Primary Ovarian Insufficiency', boost: /ovarian insufficiency|ovarian failure/i },
-      { label: "Postpartum Hemorrhage (PPH)", pmcQuery: '("postpartum hemorrhage" OR "postpartum haemorrhage")', ctQuery: 'Postpartum Hemorrhage', oaQuery: 'postpartum hemorrhage carbetocin tranexamic trial', fallbackCt: 'Obstetric Hemorrhage', boost: /postpartum hemorrhage|postpartum haemorrhage|carbetocin/i },
-      { label: "Fetal Growth Restriction (FGR)", pmcQuery: '("fetal growth restriction" OR "intrauterine growth restriction" OR "IUGR")', ctQuery: 'Fetal Growth Restriction', oaQuery: 'fetal growth restriction IUGR clinical trial', fallbackCt: 'Intrauterine Growth Restriction', boost: /growth restriction|iugr|fgr/i },
-      { label: "Menopause & GSM", pmcQuery: '("menopause" OR "genitourinary syndrome of menopause" OR "vasomotor symptoms")', ctQuery: 'Menopause Vasomotor', oaQuery: 'menopause vasomotor genitourinary syndrome trial', fallbackCt: 'Menopause', boost: /menopause|vasomotor|genitourinary syndrome/i },
-      { label: "Hyperemesis Gravidarum", pmcQuery: '("hyperemesis gravidarum" OR "nausea and vomiting of pregnancy")', ctQuery: 'Hyperemesis Gravidarum', oaQuery: 'hyperemesis gravidarum pregnancy clinical trial', fallbackCt: 'Nausea Pregnancy', boost: /hyperemesis|nausea and vomiting of pregnancy/i }
+      { label: "PCOS & Myo-Inositol", pmcQuery: 'TITLE:(PCOS OR "Polycystic Ovary") AND TITLE:(inositol OR "myo-inositol" OR "d-chiro-inositol")', ctQuery: 'Inositol', oaQuery: 'PCOS myo-inositol randomized trial', fallbackCt: 'Polycystic Ovary Syndrome Inositol', boost: /myo-inositol|d-chiro-inositol|inositol/i },
+      { label: "Anemia & Lactoferrin", pmcQuery: 'TITLE:(lactoferrin OR "ferric pyrophosphate" OR "liposomal iron" OR "sucrosomial iron") AND (anemia OR anaemia OR iron OR pregnancy)', ctQuery: 'Lactoferrin', oaQuery: 'lactoferrin iron deficiency anemia pregnancy trial', fallbackCt: 'Lactoferrin Anemia', boost: /lactoferrin|ferric pyrophosphate|liposomal iron|sucrosomial/i },
+      { label: "Active Folate (5-MTHF)", pmcQuery: 'TITLE:("5-MTHF" OR "methylfolate" OR "L-methylfolate" OR "methyltetrahydrofolate" OR "Quatrefolic" OR "folic acid") AND (pregnancy OR preconception OR folate)', ctQuery: 'Methylfolate OR 5-MTHF OR Folic Acid', oaQuery: 'methylfolate 5-MTHF folic acid pregnancy trial', fallbackCt: 'Folic Acid', boost: /5-mthf|methylfolate|methyltetrahydrofolate|quatrefolic|folic acid|folate/i },
+      { label: "DHA + Choline Brain", pmcQuery: 'TITLE:("docosahexaenoic" OR "DHA" OR "choline") AND (pregnancy OR fetal OR neurodevelopment OR maternal)', ctQuery: 'Choline OR DHA', oaQuery: 'DHA choline pregnancy fetal neurodevelopment trial', fallbackCt: 'DHA Pregnancy', boost: /choline|docosahexaenoic|dha/i },
+      { label: "Recurrent Pregnancy Loss", pmcQuery: 'TITLE:("recurrent pregnancy loss" OR "recurrent miscarriage" OR "recurrent spontaneous abortion")', ctQuery: 'Recurrent Pregnancy Loss', oaQuery: 'recurrent pregnancy loss miscarriage clinical trial', fallbackCt: 'Recurrent Miscarriage', boost: /recurrent pregnancy loss|recurrent miscarriage/i },
+      { label: "Gestational Diabetes", pmcQuery: 'TITLE:("gestational diabetes" OR "GDM")', ctQuery: 'Gestational Diabetes', oaQuery: 'gestational diabetes mellitus randomized trial', fallbackCt: 'Gestational Diabetes', boost: /gestational diabetes|gdm/i },
+      { label: "Preeclampsia / PIH", pmcQuery: 'TITLE:("preeclampsia" OR "pre-eclampsia" OR "pregnancy-induced hypertension")', ctQuery: 'Preeclampsia', oaQuery: 'preeclampsia prevention aspirin clinical trial', fallbackCt: 'Preeclampsia', boost: /preeclampsia|pre-eclampsia/i },
+      { label: "Magnesium in Pregnancy", pmcQuery: 'TITLE:("magnesium") AND (pregnancy OR "leg cramps" OR preeclampsia OR preterm)', ctQuery: 'Magnesium', oaQuery: 'magnesium supplementation pregnancy cramps preeclampsia trial', fallbackCt: 'Magnesium Pregnancy', boost: /magnesium/i },
+      { label: "IVF Luteal Support", pmcQuery: 'TITLE:("luteal phase support" OR "luteal support" OR dydrogesterone OR "vaginal progesterone") AND (IVF OR "frozen embryo transfer" OR ICSI)', ctQuery: 'Luteal Phase Support OR Dydrogesterone', oaQuery: 'luteal phase support dydrogesterone progesterone IVF trial', fallbackCt: 'Dydrogesterone IVF', boost: /luteal|dydrogesterone|progesterone/i },
+      { label: "Endometriosis", pmcQuery: 'TITLE:("endometriosis")', ctQuery: 'Endometriosis', oaQuery: 'endometriosis clinical trial treatment', fallbackCt: 'Endometriosis', boost: /endometriosis/i },
+      { label: "Preterm Birth", pmcQuery: 'TITLE:("preterm birth" OR "preterm labor" OR "cervical insufficiency")', ctQuery: 'Preterm Birth', oaQuery: 'preterm birth progesterone cerclage clinical trial', fallbackCt: 'Preterm Birth', boost: /preterm birth|preterm labor|cervical insufficiency/i },
+      { label: "Vaginal Microbiome", pmcQuery: 'TITLE:("vaginal microbiome" OR "vaginal microbiota" OR "Lactobacillus crispatus" OR "bacterial vaginosis")', ctQuery: 'Vaginal Microbiome OR Bacterial Vaginosis', oaQuery: 'vaginal microbiome lactobacillus pregnancy fertility trial', fallbackCt: 'Vaginal Microbiome', boost: /vaginal microbio|bacterial vaginosis|lactobacillus/i },
+      { label: "Diminished Ovarian Reserve (DOR)", pmcQuery: 'TITLE:("diminished ovarian reserve" OR "poor ovarian response" OR "POSEIDON")', ctQuery: 'Diminished Ovarian Reserve', oaQuery: 'diminished ovarian reserve poor responder IVF trial', fallbackCt: 'Diminished Ovarian Reserve', boost: /diminished ovarian reserve|poor ovarian|poseidon/i },
+      { label: "Recurrent Implantation Failure (RIF)", pmcQuery: 'TITLE:("recurrent implantation failure" OR "repeated implantation failure")', ctQuery: 'Recurrent Implantation Failure', oaQuery: 'recurrent implantation failure IVF clinical trial', fallbackCt: 'Implantation Failure', boost: /implantation failure/i },
+      { label: "Male Factor & Antioxidants", pmcQuery: 'TITLE:("male infertility" OR "oligoasthenoteratozoospermia" OR "sperm DNA fragmentation")', ctQuery: 'Male Infertility', oaQuery: 'male infertility antioxidant CoQ10 carnitine trial', fallbackCt: 'Male Infertility', boost: /male infertility|sperm|oligoasthenoteratozoospermia/i },
+      { label: "Uterine Fibroids & AUB", pmcQuery: 'TITLE:("uterine fibroids" OR "leiomyoma" OR "abnormal uterine bleeding")', ctQuery: 'Uterine Fibroids', oaQuery: 'uterine fibroids leiomyoma clinical trial', fallbackCt: 'Uterine Fibroids', boost: /fibroid|leiomyoma|uterine bleeding/i },
+      { label: "Thyroid in Pregnancy & IVF", pmcQuery: 'TITLE:("hypothyroidism" OR "thyroid" OR "levothyroxine") AND (pregnancy OR miscarriage OR IVF)', ctQuery: 'Hypothyroidism OR Levothyroxine', oaQuery: 'subclinical hypothyroidism levothyroxine pregnancy IVF trial', fallbackCt: 'Thyroid Pregnancy', boost: /hypothyroidism|thyroid|levothyroxine/i },
+      { label: "Adenomyosis & Fertility", pmcQuery: 'TITLE:("adenomyosis")', ctQuery: 'Adenomyosis', oaQuery: 'adenomyosis fertility IVF clinical trial', fallbackCt: 'Adenomyosis', boost: /adenomyosis/i },
+      { label: "OHSS Prevention", pmcQuery: 'TITLE:("ovarian hyperstimulation syndrome" OR "OHSS")', ctQuery: 'Ovarian Hyperstimulation Syndrome', oaQuery: 'ovarian hyperstimulation syndrome OHSS prevention trial', fallbackCt: 'OHSS', boost: /ovarian hyperstimulation|ohss/i },
+      { label: "Premature Ovarian Insufficiency", pmcQuery: 'TITLE:("premature ovarian insufficiency" OR "premature ovarian failure" OR "POI")', ctQuery: 'Premature Ovarian Insufficiency', oaQuery: 'premature ovarian insufficiency clinical trial', fallbackCt: 'Ovarian Insufficiency', boost: /ovarian insufficiency|ovarian failure/i },
+      { label: "Postpartum Hemorrhage (PPH)", pmcQuery: 'TITLE:("postpartum hemorrhage" OR "postpartum haemorrhage")', ctQuery: 'Postpartum Hemorrhage', oaQuery: 'postpartum hemorrhage carbetocin tranexamic trial', fallbackCt: 'Postpartum Hemorrhage', boost: /postpartum hemorrhage|postpartum haemorrhage|carbetocin/i },
+      { label: "Fetal Growth Restriction (FGR)", pmcQuery: 'TITLE:("fetal growth restriction" OR "intrauterine growth restriction" OR "IUGR")', ctQuery: 'Fetal Growth Restriction', oaQuery: 'fetal growth restriction IUGR clinical trial', fallbackCt: 'Fetal Growth Restriction', boost: /growth restriction|iugr|fgr/i },
+      { label: "Menopause & GSM", pmcQuery: 'TITLE:("menopause" OR "genitourinary syndrome of menopause" OR "vasomotor symptoms")', ctQuery: 'Menopause', oaQuery: 'menopause vasomotor genitourinary syndrome trial', fallbackCt: 'Menopause', boost: /menopause|vasomotor|genitourinary syndrome/i },
+      { label: "Hyperemesis Gravidarum", pmcQuery: 'TITLE:("hyperemesis gravidarum" OR "nausea and vomiting of pregnancy")', ctQuery: 'Hyperemesis Gravidarum', oaQuery: 'hyperemesis gravidarum pregnancy clinical trial', fallbackCt: 'Hyperemesis Gravidarum', boost: /hyperemesis|nausea and vomiting of pregnancy/i }
     ];
 
     const CLINICAL_SYNONYMS = {
       "rif": '("Recurrent Implantation Failure" OR "Implantation Failure")',
-      "dor": '("Diminished Ovarian Reserve" OR "Poor Ovarian Responder" OR AMH)',
+      "dor": '("Diminished Ovarian Reserve" OR "Poor Ovarian Responder")',
       "pih": '("Pregnancy Induced Hypertension" OR Preeclampsia)',
       "rpl": '("Recurrent Pregnancy Loss" OR "Recurrent Miscarriage")',
       "gdm": '("Gestational Diabetes Mellitus" OR "Gestational Diabetes")',
       "pcos": '("Polycystic Ovary Syndrome" OR PCOS)',
-      "ivf": '("In Vitro Fertilization" OR IVF OR ICSI OR ART)',
+      "ivf": '("In Vitro Fertilization" OR IVF OR ICSI)',
       "fet": '("Frozen Embryo Transfer" OR FET)',
       "ohss": '("Ovarian Hyperstimulation Syndrome" OR OHSS)',
       "lps": '("Luteal Phase Support" OR Progesterone)',
@@ -776,7 +776,6 @@
       "South Africa":"ZA","Nigeria":"NG","Kenya":"KE","Ethiopia":"ET","Ghana":"GH","Uganda":"UG"
     };
 
-    // STRICT OB/GYN, PREGNANCY, MATERNAL-FETAL & IVF GATEKEEPER
     const OBGYN_REGEX = /\b(pregnan\w*|gestation\w*|maternal|fetal|foetal|obstetric\w*|gynecolog\w*|gynaecolog\w*|pcos|polycystic ovar\w*|infertilit\w*|subfertilit\w*|ivf|icsi|embryo\w*|oocyte\w*|ovarian|endometri\w*|uterin\w*|cervic\w*|placenta\w*|preeclampsia|pre-eclampsia|eclampsia|miscarriage\w*|abortion|preterm|postpartum|puerper\w*|lactation|breastfeed\w*|luteal|follicl\w*|ovulat\w*|menstrua\w*|menopaus\w*|fibroid\w*|leiomyoma|adenomyosis|vaginal|vulv\w*|amh|sperm|azoospermia|dydrogesterone|progesterone|letrozole|clomiphene|gonadotropin|myo-inositol|hyperemesis|ectopic|cesarean|caesarean|antenatal|prenatal|perinatal|trimester|labour|labor)\b/i;
 
     const NON_OBGYN_EXCLUDE_REGEX = /\b(dairy cows?|heifers?|calves|piglets?|murine|mouse|mice|rats?|porcine|ovine|ewes?|canine|equine|mares?|rabbits?|zebrafish|restenosis|myocardial|coronary|percutaneous coronary|stent|heart failure|cardiovascular|atrial fibrillation|alzheimer|parkinson|breast cancer|lung cancer|prostate cancer|colorectal|leukemia|lymphoma|melanoma|glioblastoma|hepatocellular|renal cell|chemotherapy)\b/i;
@@ -786,6 +785,25 @@
       const blob = `${item.title || ''} ${item.abstractExcerpt || ''} ${item.journal || ''}`;
       if (NON_OBGYN_EXCLUDE_REGEX.test(blob)) return false;
       return OBGYN_REGEX.test(blob);
+    }
+
+    // Score how directly an item matches the user's searched compound/ingredient
+    function getSubjectMatchScore(item, boostRegex, rawInput) {
+      const title = (item.title || '').toLowerCase();
+      const regimen = (item.regimenDose || '').toLowerCase();
+      if (boostRegex) {
+        if (boostRegex.test(title)) return 3;
+        if (boostRegex.test(regimen)) return 1;
+        return 0;
+      }
+      if (!rawInput) return 1;
+      const cleanRaw = rawInput.trim().toLowerCase();
+      if (title.includes(cleanRaw)) return 3;
+      const tokens = cleanRaw.split(/\s+/).filter(w => w.length > 2);
+      if (tokens.length > 0 && tokens.every(t => title.includes(t))) return 3;
+      if (tokens.length > 0 && tokens.some(t => title.includes(t))) return 2;
+      if (regimen.includes(cleanRaw)) return 1;
+      return 0;
     }
 
     const searchCache = new Map();
@@ -1275,11 +1293,17 @@
       bar.classList.remove('hidden');
     }
 
+    // EXACT-SUBJECT-FIRST PYRAMID SORTING
     function sortItems(items, boostRegex, rawInput) {
       const sortMode = document.getElementById('sort-filter')?.value || 'PYRAMID';
-      const kwRegex = boostRegex || (rawInput ? new RegExp(rawInput.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i') : null);
 
       return [...items].sort((a, b) => {
+        const scoreA = getSubjectMatchScore(a, boostRegex, rawInput);
+        const scoreB = getSubjectMatchScore(b, boostRegex, rawInput);
+
+        // Always keep exact Title matches above non-title background mentions
+        if (scoreB !== scoreA) return scoreB - scoreA;
+
         if (sortMode === 'NEWEST') {
           return (parseInt(b.year) || 0) - (parseInt(a.year) || 0);
         }
@@ -1287,11 +1311,6 @@
           const rankDiff = (a.evidenceRank || 6) - (b.evidenceRank || 6);
           if (rankDiff !== 0) return rankDiff;
           return (parseInt(b.year) || 0) - (parseInt(a.year) || 0);
-        }
-        if (kwRegex) {
-          const aScore = (kwRegex.test(a.title) ? 4 : 0) + (kwRegex.test(a.abstractExcerpt) ? 1 : 0) + (a.hasResults ? 1 : 0);
-          const bScore = (kwRegex.test(b.title) ? 4 : 0) + (kwRegex.test(b.abstractExcerpt) ? 1 : 0) + (b.hasResults ? 1 : 0);
-          if (bScore !== aScore) return bScore - aScore;
         }
         return (a.evidenceRank || 6) - (b.evidenceRank || 6);
       });
@@ -1347,45 +1366,50 @@
         phase: phaseVal
       });
 
-      const topicHeading = activeBriefObj ? `Briefing: ${activeBriefObj.label}` : (rawInput ? `OB/GYN Search: "${rawInput}"` : 'Worldwide OB/GYN & IVF Evidence');
+      const topicHeading = activeBriefObj ? `Briefing: ${activeBriefObj.label}` : (rawInput ? `Exact OB/GYN Trials: "${rawInput}"` : 'Worldwide OB/GYN & IVF Evidence');
 
       if (searchCache.has(cacheKey)) {
         const cached = sortItems(searchCache.get(cacheKey), activeBriefObj?.boost || null, rawInput);
         state.currentItems = cached;
         statusPill.textContent = '⚡ Instant Cache';
-        countLabel.textContent = `${topicHeading} • ${cached.length} OB/GYN studies & trials`;
+        countLabel.textContent = `${topicHeading} • ${cached.length} exact OB/GYN studies`;
         updateEvidenceSnapshotBar(cached);
         renderEvidenceFeed(cached);
         return;
       }
 
       let pmcQuery = '';
-      let ctQuery = '';
-      let oaQuery = '';
-      let fallbackCtQuery = 'Pregnancy OR PCOS OR IVF OR Anemia';
+      let ctTitleQuery = '';
+      let ctFallbackIntr = '';
+      let oaTitleTerm = '';
+      let oaSearchQuery = '';
 
       if (state.mode === 'pico') {
         const a = document.getElementById('pico-a').value.trim();
         const b = document.getElementById('pico-b').value.trim();
         const c = document.getElementById('pico-cond').value.trim() || 'Pregnancy OR IVF';
-        pmcQuery = [a, b, c].filter(Boolean).join(' AND ');
-        ctQuery = [a, b, c].filter(Boolean).join(' ');
-        oaQuery = [a, b, c].filter(Boolean).join(' ');
-        fallbackCtQuery = a || b || c;
+        pmcQuery = [a ? `TITLE:(${a})` : '', b ? `TITLE:(${b})` : '', c].filter(Boolean).join(' AND ');
+        ctTitleQuery = [a, b].filter(Boolean).join(' ');
+        ctFallbackIntr = [a, b].filter(Boolean).join(' ');
+        oaSearchQuery = [a, b, c].filter(Boolean).join(' ');
       } else if (activeBriefObj) {
         pmcQuery = activeBriefObj.pmcQuery;
-        ctQuery = activeBriefObj.ctQuery;
-        oaQuery = activeBriefObj.oaQuery;
-        fallbackCtQuery = activeBriefObj.fallbackCt;
+        ctTitleQuery = activeBriefObj.ctQuery;
+        ctFallbackIntr = activeBriefObj.fallbackCt;
+        oaSearchQuery = activeBriefObj.oaQuery;
       } else if (rawInput) {
-        pmcQuery = expandSynonyms(rawInput);
-        ctQuery = rawInput;
-        oaQuery = state.filters.obgyn ? `${rawInput} pregnancy obstetrics gynecology fertility` : `${rawInput} clinical trial`;
-        fallbackCtQuery = rawInput;
+        const expanded = expandSynonyms(rawInput);
+        // LOCK PUBMED TO TITLE FOR EXACT COMPOUND/INGREDIENT PRECISION
+        pmcQuery = `TITLE:(${expanded.includes('OR') ? expanded : `"${rawInput}"`})`;
+        ctTitleQuery = rawInput;
+        ctFallbackIntr = rawInput;
+        oaTitleTerm = rawInput;
+        oaSearchQuery = state.filters.obgyn ? 'pregnancy obstetrics gynecology fertility' : 'clinical trial';
       } else {
-        pmcQuery = '(PCOS OR pregnancy OR IVF OR endometriosis OR infertility OR preeclampsia)';
-        ctQuery = 'Pregnancy OR PCOS OR IVF OR Endometriosis';
-        oaQuery = 'gynecology obstetrics IVF PCOS clinical trial';
+        pmcQuery = 'TITLE:(PCOS OR pregnancy OR IVF OR endometriosis OR infertility OR preeclampsia)';
+        ctTitleQuery = 'Pregnancy OR PCOS OR IVF OR Endometriosis';
+        ctFallbackIntr = 'Pregnancy';
+        oaSearchQuery = 'gynecology obstetrics IVF PCOS clinical trial';
       }
 
       if (state.filters.obgyn && !activeBriefObj) {
@@ -1397,13 +1421,12 @@
 
       let pool = state.syncedWorldTrials.filter(t => {
         if (!isStrictlyObGyn(t)) return false;
+        const score = getSubjectMatchScore(t, activeBriefObj?.boost || null, rawInput);
+        if (rawInput && score < 2) return false;
         const blob = `${t.title} ${t.abstractExcerpt} ${t.country} ${t.source}`.toLowerCase();
-        const topicOk = activeBriefObj
-          ? activeBriefObj.boost.test(blob)
-          : (!rawInput || blob.includes(rawInput.toLowerCase()));
         const regOk = !regionVal || blob.includes(regionVal.toLowerCase());
         const yrOk = !yearVal || (t.year && t.year >= yearVal);
-        return topicOk && regOk && yrOk;
+        return regOk && yrOk;
       }).map(t => {
         const snap = extractClinicianSnapshot(t.abstractExcerpt, t.outcomeHighlight);
         return {
@@ -1423,27 +1446,30 @@
         renderEvidenceFeed(state.currentItems);
       } else {
         document.getElementById('evidence-snapshot-bar').classList.add('hidden');
-        feed.innerHTML = `<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-600 text-xs sm:text-sm font-semibold">🌍 Searching OB/GYN &amp; Pregnancy trials across ClinicalTrials.gov, PubMed/WHO ICTRP &amp; OpenAlex for <strong>${activeBriefObj ? activeBriefObj.label : (rawInput || 'OB/GYN trials')}</strong>...</div>`;
+        feed.innerHTML = `<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-600 text-xs sm:text-sm font-semibold">🎯 Searching exact OB/GYN &amp; Pregnancy trials for <strong>${activeBriefObj ? activeBriefObj.label : (rawInput || 'OB/GYN trials')}</strong>...</div>`;
       }
 
-      statusPill.textContent = '🔄 Streaming OB/GYN...';
+      statusPill.textContent = '🔄 Streaming Exact...';
       const boostRegex = activeBriefObj ? activeBriefObj.boost : null;
 
-      const pushProgressive = (newItems) => {
+      const pushProgressive = (newItems, allowWeakMatch = false) => {
         if (seq !== activeSearchSeq || !newItems.length) return;
         let filteredNew = newItems.filter(isStrictlyObGyn);
+        if (rawInput && !activeBriefObj && !allowWeakMatch) {
+          filteredNew = filteredNew.filter(i => getSubjectMatchScore(i, null, rawInput) >= 2);
+        }
         if (state.filters.results) filteredNew = filteredNew.filter(i => i.hasResults);
         if (!filteredNew.length) return;
         pool = sortItems(mergeDedupe([...pool, ...filteredNew]), boostRegex, rawInput);
         state.currentItems = pool;
-        countLabel.textContent = `${topicHeading} • ${pool.length} OB/GYN studies & trials`;
+        countLabel.textContent = `${topicHeading} • ${pool.length} exact OB/GYN studies`;
         updateEvidenceSnapshotBar(pool);
         renderEvidenceFeed(pool);
       };
 
       const tasks = [];
 
-      // ENGINE 1: Europe PMC / PubMed
+      // ENGINE 1: Europe PMC / PubMed (Title-Locked)
       if (state.sourceTab !== 'ONGOING' && state.sourceTab !== 'FUTURE' && !phaseVal) {
         let fullPmcQ = pmcQuery;
         if (state.sourceTab === 'WORLD_REG') {
@@ -1469,9 +1495,9 @@
         );
       }
 
-      // ENGINE 2: ClinicalTrials.gov v2 (Strictly locked via query.cond for OB/GYN & Pregnancy)
+      // ENGINE 2: ClinicalTrials.gov v2 (Title-Locked via query.titles + OB/GYN query.cond)
       if (state.sourceTab !== 'PUBMED') {
-        let ctUrl = `https://clinicaltrials.gov/api/v2/studies?query.term=${encodeURIComponent(ctQuery)}&pageSize=25`;
+        let ctUrl = `https://clinicaltrials.gov/api/v2/studies?query.titles=${encodeURIComponent(ctTitleQuery)}&pageSize=25`;
         if (state.filters.obgyn) {
           ctUrl += `&query.cond=${encodeURIComponent('Pregnancy OR Gynecology OR Obstetrics OR Infertility OR PCOS OR IVF OR Endometriosis OR Menopause')}`;
         }
@@ -1493,15 +1519,16 @@
         );
       }
 
-      // ENGINE 3: OpenAlex Global
+      // ENGINE 3: OpenAlex Global (Title-Locked via title.search)
       if ((state.sourceTab === 'ALL' || state.sourceTab === 'PUBMED') && !phaseVal) {
         let oaFilters = [];
+        if (oaTitleTerm) oaFilters.push(`title.search:${oaTitleTerm}`);
         if (regionVal && COUNTRY_TO_ISO[regionVal]) oaFilters.push(`authorships.countries:${COUNTRY_TO_ISO[regionVal]}`);
         if (yearVal === '2026') oaFilters.push('publication_year:2026');
         else if (yearVal === '2025') oaFilters.push('publication_year:2025-2026');
 
         const filterParam = oaFilters.length ? `&filter=${encodeURIComponent(oaFilters.join(','))}` : '';
-        const oaUrl = `https://api.openalex.org/works?search=${encodeURIComponent(oaQuery)}${filterParam}&per-page=12`;
+        const oaUrl = `https://api.openalex.org/works?search=${encodeURIComponent(oaSearchQuery)}${filterParam}&per-page=12`;
 
         tasks.push(
           cleanFetch(oaUrl, 6500)
@@ -1518,23 +1545,23 @@
       await Promise.all(tasks);
       if (seq !== activeSearchSeq) return;
 
-      // OB/GYN-Locked Fallback if strict filters returned < 3 items
-      if (pool.length < 3) {
+      // Smart Primary-Intervention Fallback ONLY if Title-locked returned < 3 items (e.g. rare salts like "Magnesium Bisglycinate")
+      if (pool.length < 3 && ctFallbackIntr) {
         try {
-          let fbUrl = `https://clinicaltrials.gov/api/v2/studies?query.term=${encodeURIComponent(fallbackCtQuery)}&pageSize=20`;
+          let fbUrl = `https://clinicaltrials.gov/api/v2/studies?query.intr=${encodeURIComponent(ctFallbackIntr)}&pageSize=20`;
           if (state.filters.obgyn) {
             fbUrl += `&query.cond=${encodeURIComponent('Pregnancy OR Gynecology OR Obstetrics OR Infertility OR PCOS OR IVF')}`;
           }
           const fbRes = await cleanFetch(fbUrl, 6000);
           const fbData = await fbRes.json();
-          pushProgressive(mapCtStudies(fbData.studies));
+          pushProgressive(mapCtStudies(fbData.studies), true);
         } catch (e) {}
       }
 
       if (seq !== activeSearchSeq) return;
       searchCache.set(cacheKey, pool);
-      statusPill.textContent = '⚡ Verified OB/GYN';
-      countLabel.textContent = `${topicHeading} • ${pool.length} OB/GYN studies & trials`;
+      statusPill.textContent = '⚡ Exact OB/GYN Match';
+      countLabel.textContent = `${topicHeading} • ${pool.length} exact OB/GYN studies`;
       updateEvidenceSnapshotBar(pool);
       if (pool.length === 0) renderEvidenceFeed([]);
     }
@@ -1569,7 +1596,7 @@
     function renderEvidenceFeed(items) {
       const feed = document.getElementById('evidence-feed');
       if (items.length === 0) {
-        feed.innerHTML = `<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-600 text-xs sm:text-sm">No matching OB/GYN or Pregnancy records for this filter combination. Try switching Country to "All Countries on Earth" or turning off "With Results Only".</div>`;
+        feed.innerHTML = `<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-600 text-xs sm:text-sm">No exact OB/GYN or Pregnancy trials found for this specific compound/filter. Try switching Country to "All Countries on Earth" or simplifying the compound name.</div>`;
         return;
       }
 
@@ -1677,7 +1704,7 @@
     }
 
     function findNewerRelatedTrials(title) {
-      const keywords = (title || '').replace(/[^a-zA-Z0-9\s-]/g, ' ').split(/\s+/).filter(w => w.length > 4).slice(0, 4).join(' ');
+      const keywords = (title || '').replace(/[^a-zA-Z0-9\s-]/g, ' ').split(/\s+/).filter(w => w.length > 4).slice(0, 3).join(' ');
       closeFullReader();
       state.activeBriefing = null;
       renderBriefings();

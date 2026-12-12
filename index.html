@@ -287,7 +287,7 @@
             OB/GYN &amp; IVF Clinical<br class="sm:hidden" /> Evidence Desk
           </h1>
           <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-full bg-teal-950/90 text-teal-300 border border-teal-400/40 shrink-0">
-            🧠 3-ENGINE GLOBAL SEARCH
+            🧠 OB/GYN &amp; PREGNANCY LOCKED
           </span>
         </div>
 
@@ -359,7 +359,6 @@
           </button>
         </div>
 
-        <!-- Global Country Filter + Sort + Direct National Registry Portals -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-3">
           <select id="region-filter" onchange="executeEvidenceSearch()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-800 bg-slate-50">
             <option value="">🌎 All Countries on Earth (Global)</option>
@@ -453,10 +452,9 @@
           </select>
         </div>
 
-        <!-- Competitor-Grade Clinical Filters -->
         <div class="flex flex-wrap items-center gap-2 mb-3">
           <button id="tog-obgyn" onclick="toggleQuickFilter('obgyn')" class="filter-active text-xs px-3 py-1.5 rounded-full border border-slate-200 transition">
-            OB/GYN Human Only
+            OB/GYN &amp; Pregnancy Only
           </button>
           <button id="tog-results" onclick="toggleQuickFilter('results')" class="text-xs font-semibold text-slate-700 px-3 py-1.5 rounded-full border border-slate-200 hover:bg-slate-50 transition">
             ✓ With Results Only
@@ -480,7 +478,6 @@
           </select>
         </div>
 
-        <!-- LANDMARK OB/GYN & IVF TRIALS SHELF -->
         <div class="pt-3 pb-3 border-t border-slate-100">
           <div class="flex items-center justify-between mb-2">
             <span class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-amber-800">
@@ -501,10 +498,9 @@
         </div>
       </div>
 
-      <!-- EVIDENCE SNAPSHOT BAR + COMPARE TRAY -->
       <div id="results-anchor" class="mb-3 px-1 space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div id="registry-count-label" class="text-xs sm:text-sm font-extrabold text-slate-800">Live Worldwide Evidence Feed</div>
+          <div id="registry-count-label" class="text-xs sm:text-sm font-extrabold text-slate-800">Live Worldwide OB/GYN Evidence Feed</div>
           <button onclick="openCompareDrawer()" id="compare-tray-btn" class="hidden text-xs font-bold bg-[#071326] text-white px-3.5 py-1.5 rounded-full shadow-xs">
             ⇄ Protocol Matrix (<span id="compare-count">0</span>)
           </button>
@@ -604,7 +600,6 @@
     </div>
   </div>
 
-  <!-- UPGRADED SIDE-BY-SIDE DOSING & PROTOCOL MATRIX MODAL -->
   <div id="compare-modal" class="fixed inset-0 bg-slate-900/70 z-50 hidden flex items-center justify-center p-3 sm:p-4">
     <div class="bg-white rounded-2xl max-w-5xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-[#071326] text-white">
@@ -618,7 +613,6 @@
     </div>
   </div>
 
-  <!-- TOAST NOTIFICATION -->
   <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-[#071326] text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl z-50 hidden"></div>
 
   <footer class="bg-white border-t border-slate-200 py-5 text-center text-[11px] text-slate-500">
@@ -626,7 +620,6 @@
   </footer>
 
   <script>
-    // ==================== LANDMARK OB/GYN & IVF TRIALS ====================
     const LANDMARK_TRIALS = [
       {
         uid: 'LANDMARK-ASPRE',
@@ -783,8 +776,17 @@
       "South Africa":"ZA","Nigeria":"NG","Kenya":"KE","Ethiopia":"ET","Ghana":"GH","Uganda":"UG"
     };
 
-    const OBGYN_REGEX = /(gynecolog|obstetric|pregnan|pcos|polycystic ovary|endometrios|infertilit|ivf|icsi|preeclampsia|gestational|placenta|ovarian|uterin|cervical|endometri|luteal|miscarriage|preterm|fetal|maternal|folate|lactoferrin|myo-inositol|dydrogesterone|progesterone|menopaus|fibroid|anemia|anaemia|iron|sperm|thyroid|adenomyosis|hyperemesis|women)/i;
-    const VETERINARY_EXCLUDE_REGEX = /\b(dairy cows?|heifers?|calves|piglets?|murine|mouse|mice|rats?|porcine|ovine|ewes?|canine|equine|mares?|rabbits?|zebrafish)\b/i;
+    // STRICT OB/GYN, PREGNANCY, MATERNAL-FETAL & IVF GATEKEEPER
+    const OBGYN_REGEX = /\b(pregnan\w*|gestation\w*|maternal|fetal|foetal|obstetric\w*|gynecolog\w*|gynaecolog\w*|pcos|polycystic ovar\w*|infertilit\w*|subfertilit\w*|ivf|icsi|embryo\w*|oocyte\w*|ovarian|endometri\w*|uterin\w*|cervic\w*|placenta\w*|preeclampsia|pre-eclampsia|eclampsia|miscarriage\w*|abortion|preterm|postpartum|puerper\w*|lactation|breastfeed\w*|luteal|follicl\w*|ovulat\w*|menstrua\w*|menopaus\w*|fibroid\w*|leiomyoma|adenomyosis|vaginal|vulv\w*|amh|sperm|azoospermia|dydrogesterone|progesterone|letrozole|clomiphene|gonadotropin|myo-inositol|hyperemesis|ectopic|cesarean|caesarean|antenatal|prenatal|perinatal|trimester|labour|labor)\b/i;
+
+    const NON_OBGYN_EXCLUDE_REGEX = /\b(dairy cows?|heifers?|calves|piglets?|murine|mouse|mice|rats?|porcine|ovine|ewes?|canine|equine|mares?|rabbits?|zebrafish|restenosis|myocardial|coronary|percutaneous coronary|stent|heart failure|cardiovascular|atrial fibrillation|alzheimer|parkinson|breast cancer|lung cancer|prostate cancer|colorectal|leukemia|lymphoma|melanoma|glioblastoma|hepatocellular|renal cell|chemotherapy)\b/i;
+
+    function isStrictlyObGyn(item) {
+      if (!state.filters.obgyn) return true;
+      const blob = `${item.title || ''} ${item.abstractExcerpt || ''} ${item.journal || ''}`;
+      if (NON_OBGYN_EXCLUDE_REGEX.test(blob)) return false;
+      return OBGYN_REGEX.test(blob);
+    }
 
     const searchCache = new Map();
     let activeSearchSeq = 0;
@@ -840,10 +842,7 @@
       try {
         const res = await cleanFetch('./data/global_trials.json', 3500);
         const data = await res.json();
-        state.syncedWorldTrials = (data.trials || []).filter(t => {
-          const blob = `${t.title} ${t.abstractExcerpt}`;
-          return OBGYN_REGEX.test(blob) && !VETERINARY_EXCLUDE_REGEX.test(blob);
-        });
+        state.syncedWorldTrials = (data.trials || []).filter(t => isStrictlyObGyn(t));
       } catch (e) {}
     });
 
@@ -1087,7 +1086,7 @@
 
     function mapPmcArticles(articles) {
       return (articles || [])
-        .filter(art => !VETERINARY_EXCLUDE_REGEX.test(`${art.title || ''} ${art.abstractText || ''}`))
+        .filter(art => !NON_OBGYN_EXCLUDE_REGEX.test(`${art.title || ''} ${art.abstractText || ''}`))
         .map(art => {
           const pubTypes = (art.pubTypeList?.pubType || []).join(' ');
           let level = 'Level 2 • Clinical Study';
@@ -1140,7 +1139,7 @@
         .filter(s => {
           const p = s.protocolSection;
           const blob = `${p.identificationModule?.briefTitle || ''} ${p.descriptionModule?.briefSummary || ''}`;
-          return !VETERINARY_EXCLUDE_REGEX.test(blob);
+          return !NON_OBGYN_EXCLUDE_REGEX.test(blob);
         })
         .map(s => {
           const p = s.protocolSection;
@@ -1209,7 +1208,7 @@
 
     function mapOpenAlexWorks(works) {
       return (works || [])
-        .filter(w => w.title && !VETERINARY_EXCLUDE_REGEX.test(w.title))
+        .filter(w => w.title && !NON_OBGYN_EXCLUDE_REGEX.test(w.title))
         .map(w => {
           const abs = reconstructOpenAlexAbstract(w.abstract_inverted_index);
           const snap = extractClinicianSnapshot(abs, 'Global peer-reviewed clinical publication indexed via OpenAlex.');
@@ -1348,13 +1347,13 @@
         phase: phaseVal
       });
 
-      const topicHeading = activeBriefObj ? `Briefing: ${activeBriefObj.label}` : (rawInput ? `Search: "${rawInput}"` : 'Worldwide OB/GYN & IVF Evidence');
+      const topicHeading = activeBriefObj ? `Briefing: ${activeBriefObj.label}` : (rawInput ? `OB/GYN Search: "${rawInput}"` : 'Worldwide OB/GYN & IVF Evidence');
 
       if (searchCache.has(cacheKey)) {
         const cached = sortItems(searchCache.get(cacheKey), activeBriefObj?.boost || null, rawInput);
         state.currentItems = cached;
         statusPill.textContent = '⚡ Instant Cache';
-        countLabel.textContent = `${topicHeading} • ${cached.length} global studies & trials`;
+        countLabel.textContent = `${topicHeading} • ${cached.length} OB/GYN studies & trials`;
         updateEvidenceSnapshotBar(cached);
         renderEvidenceFeed(cached);
         return;
@@ -1380,8 +1379,8 @@
         fallbackCtQuery = activeBriefObj.fallbackCt;
       } else if (rawInput) {
         pmcQuery = expandSynonyms(rawInput);
-        ctQuery = state.filters.obgyn ? `${rawInput} pregnancy OR gynecology OR women` : rawInput;
-        oaQuery = state.filters.obgyn ? `${rawInput} pregnancy gynecology trial` : `${rawInput} clinical trial`;
+        ctQuery = rawInput;
+        oaQuery = state.filters.obgyn ? `${rawInput} pregnancy obstetrics gynecology fertility` : `${rawInput} clinical trial`;
         fallbackCtQuery = rawInput;
       } else {
         pmcQuery = '(PCOS OR pregnancy OR IVF OR endometriosis OR infertility OR preeclampsia)';
@@ -1390,13 +1389,14 @@
       }
 
       if (state.filters.obgyn && !activeBriefObj) {
-        pmcQuery = `(${pmcQuery}) AND (pregnancy OR pregnant OR maternal OR obstetric OR gynecology OR fertility OR PCOS OR anemia OR anaemia)`;
+        pmcQuery = `(${pmcQuery}) AND (pregnancy OR pregnant OR maternal OR obstetric OR gynecology OR fertility OR PCOS OR IVF OR endometriosis)`;
       }
       if (state.filters.guide) {
         pmcQuery += ' AND (Guideline OR ACOG OR ESHRE OR FOGSI OR Consensus)';
       }
 
       let pool = state.syncedWorldTrials.filter(t => {
+        if (!isStrictlyObGyn(t)) return false;
         const blob = `${t.title} ${t.abstractExcerpt} ${t.country} ${t.source}`.toLowerCase();
         const topicOk = activeBriefObj
           ? activeBriefObj.boost.test(blob)
@@ -1423,25 +1423,27 @@
         renderEvidenceFeed(state.currentItems);
       } else {
         document.getElementById('evidence-snapshot-bar').classList.add('hidden');
-        feed.innerHTML = `<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-600 text-xs sm:text-sm font-semibold">🌍 Searching ClinicalTrials.gov, PubMed/WHO ICTRP &amp; OpenAlex across 220+ countries for <strong>${activeBriefObj ? activeBriefObj.label : (rawInput || 'OB/GYN trials')}</strong>...</div>`;
+        feed.innerHTML = `<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-600 text-xs sm:text-sm font-semibold">🌍 Searching OB/GYN &amp; Pregnancy trials across ClinicalTrials.gov, PubMed/WHO ICTRP &amp; OpenAlex for <strong>${activeBriefObj ? activeBriefObj.label : (rawInput || 'OB/GYN trials')}</strong>...</div>`;
       }
 
-      statusPill.textContent = '🔄 Streaming Worldwide...';
+      statusPill.textContent = '🔄 Streaming OB/GYN...';
       const boostRegex = activeBriefObj ? activeBriefObj.boost : null;
 
       const pushProgressive = (newItems) => {
         if (seq !== activeSearchSeq || !newItems.length) return;
-        const filteredNew = state.filters.results ? newItems.filter(i => i.hasResults) : newItems;
+        let filteredNew = newItems.filter(isStrictlyObGyn);
+        if (state.filters.results) filteredNew = filteredNew.filter(i => i.hasResults);
         if (!filteredNew.length) return;
         pool = sortItems(mergeDedupe([...pool, ...filteredNew]), boostRegex, rawInput);
         state.currentItems = pool;
-        countLabel.textContent = `${topicHeading} • ${pool.length} global studies & trials`;
+        countLabel.textContent = `${topicHeading} • ${pool.length} OB/GYN studies & trials`;
         updateEvidenceSnapshotBar(pool);
         renderEvidenceFeed(pool);
       };
 
       const tasks = [];
 
+      // ENGINE 1: Europe PMC / PubMed
       if (state.sourceTab !== 'ONGOING' && state.sourceTab !== 'FUTURE' && !phaseVal) {
         let fullPmcQ = pmcQuery;
         if (state.sourceTab === 'WORLD_REG') {
@@ -1453,7 +1455,7 @@
         else if (yearVal === '2025') fullPmcQ += ' AND (PUB_YEAR:2025 OR PUB_YEAR:2026)';
 
         const sortMode = (activeBriefObj || rawInput || state.mode === 'pico') ? '' : '&sort=FIRST_PDATE_D%20desc';
-        const pmcUrl = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(fullPmcQ)}&resultType=core${sortMode}&pageSize=18&format=json`;
+        const pmcUrl = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(fullPmcQ)}&resultType=core${sortMode}&pageSize=22&format=json`;
 
         tasks.push(
           cleanFetch(pmcUrl, 7500)
@@ -1467,8 +1469,12 @@
         );
       }
 
+      // ENGINE 2: ClinicalTrials.gov v2 (Strictly locked via query.cond for OB/GYN & Pregnancy)
       if (state.sourceTab !== 'PUBMED') {
-        let ctUrl = `https://clinicaltrials.gov/api/v2/studies?query.term=${encodeURIComponent(ctQuery)}&pageSize=18`;
+        let ctUrl = `https://clinicaltrials.gov/api/v2/studies?query.term=${encodeURIComponent(ctQuery)}&pageSize=25`;
+        if (state.filters.obgyn) {
+          ctUrl += `&query.cond=${encodeURIComponent('Pregnancy OR Gynecology OR Obstetrics OR Infertility OR PCOS OR IVF OR Endometriosis OR Menopause')}`;
+        }
         if (state.sourceTab === 'ONGOING') ctUrl += '&filter.overallStatus=RECRUITING,ACTIVE_NOT_RECRUITING';
         else if (state.sourceTab === 'FUTURE') ctUrl += '&filter.overallStatus=NOT_YET_RECRUITING';
         if (regionVal) ctUrl += `&query.locn=${encodeURIComponent(regionVal)}`;
@@ -1487,6 +1493,7 @@
         );
       }
 
+      // ENGINE 3: OpenAlex Global
       if ((state.sourceTab === 'ALL' || state.sourceTab === 'PUBMED') && !phaseVal) {
         let oaFilters = [];
         if (regionVal && COUNTRY_TO_ISO[regionVal]) oaFilters.push(`authorships.countries:${COUNTRY_TO_ISO[regionVal]}`);
@@ -1494,7 +1501,7 @@
         else if (yearVal === '2025') oaFilters.push('publication_year:2025-2026');
 
         const filterParam = oaFilters.length ? `&filter=${encodeURIComponent(oaFilters.join(','))}` : '';
-        const oaUrl = `https://api.openalex.org/works?search=${encodeURIComponent(oaQuery)}${filterParam}&per-page=10`;
+        const oaUrl = `https://api.openalex.org/works?search=${encodeURIComponent(oaQuery)}${filterParam}&per-page=12`;
 
         tasks.push(
           cleanFetch(oaUrl, 6500)
@@ -1511,9 +1518,13 @@
       await Promise.all(tasks);
       if (seq !== activeSearchSeq) return;
 
+      // OB/GYN-Locked Fallback if strict filters returned < 3 items
       if (pool.length < 3) {
         try {
-          const fbUrl = `https://clinicaltrials.gov/api/v2/studies?query.term=${encodeURIComponent(fallbackCtQuery)}&pageSize=15`;
+          let fbUrl = `https://clinicaltrials.gov/api/v2/studies?query.term=${encodeURIComponent(fallbackCtQuery)}&pageSize=20`;
+          if (state.filters.obgyn) {
+            fbUrl += `&query.cond=${encodeURIComponent('Pregnancy OR Gynecology OR Obstetrics OR Infertility OR PCOS OR IVF')}`;
+          }
           const fbRes = await cleanFetch(fbUrl, 6000);
           const fbData = await fbRes.json();
           pushProgressive(mapCtStudies(fbData.studies));
@@ -1522,13 +1533,12 @@
 
       if (seq !== activeSearchSeq) return;
       searchCache.set(cacheKey, pool);
-      statusPill.textContent = '⚡ Verified Worldwide';
-      countLabel.textContent = `${topicHeading} • ${pool.length} global studies & trials`;
+      statusPill.textContent = '⚡ Verified OB/GYN';
+      countLabel.textContent = `${topicHeading} • ${pool.length} OB/GYN studies & trials`;
       updateEvidenceSnapshotBar(pool);
       if (pool.length === 0) renderEvidenceFeed([]);
     }
 
-    // ==================== VANCOUVER CITATION & WHATSAPP PEER BRIEF ====================
     function copyVancouverCitation(idx) {
       const item = state.currentItems[idx];
       if (!item) return;
@@ -1559,7 +1569,7 @@
     function renderEvidenceFeed(items) {
       const feed = document.getElementById('evidence-feed');
       if (items.length === 0) {
-        feed.innerHTML = `<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-600 text-xs sm:text-sm">No matching records for this filter combination. Try switching Country to "All Countries on Earth" or turning off "With Results Only".</div>`;
+        feed.innerHTML = `<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-600 text-xs sm:text-sm">No matching OB/GYN or Pregnancy records for this filter combination. Try switching Country to "All Countries on Earth" or turning off "With Results Only".</div>`;
         return;
       }
 
@@ -1655,7 +1665,6 @@
       }).join('');
     }
 
-    // ==================== FULL-PAGE START-TO-END READER + QUICK-JUMP BAR ====================
     function closeFullReader() {
       document.getElementById('full-reader-page').classList.add('hidden');
       document.getElementById('evidence-desk').classList.remove('hidden');
@@ -2264,7 +2273,6 @@
       document.getElementById('btn-download-cme').click();
     }
 
-    // ==================== UPGRADED SIDE-BY-SIDE DOSING & PROTOCOL MATRIX ====================
     function toggleCompare(idx) {
       const item = state.currentItems[idx];
       const existing = state.compareList.findIndex(c => c.uid === item.uid);

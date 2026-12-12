@@ -142,7 +142,7 @@
           <div class="glass-stat rounded-2xl p-3 sm:p-4">
             <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-300 mb-0.5">Chamber Export</div>
             <div class="text-sm sm:text-base font-extrabold text-white">1-Tap CME</div>
-            <div class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">PNG Cards &amp; .RIS</div>
+            <div class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">PNG • WA • Citations</div>
           </div>
         </div>
       </div>
@@ -183,7 +183,7 @@
           Clinical Trials &amp; Evidence Desk
         </h2>
         <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed max-w-2xl">
-          Interrogate worldwide &amp; Indian clinical trials across every major registry on Earth—with Evidence-Pyramid sorting, results-posted filtering, quick-jump protocol dossiers, PICO A vs B comparison, and instant CME graphic cards.
+          Interrogate worldwide &amp; Indian clinical trials across every major registry on Earth—with Evidence-Pyramid sorting, Landmark OB/GYN Trials, side-by-side dosing matrices, WhatsApp peer briefs, and instant CME graphic cards.
         </p>
 
         <div class="mt-5 pt-5 border-t border-slate-100">
@@ -303,7 +303,7 @@
             PubMed / OpenAlex
           </button>
           <button onclick="setSourceTab(this, 'ONGOING')" class="src-pill shrink-0 text-xs font-bold px-3.5 py-1.5 rounded-full bg-white/10 text-slate-200 border border-white/15 transition">
-            Recruiting / Ongoing
+            Recruiting / Readouts Radar
           </button>
           <button onclick="setSourceTab(this, 'FUTURE')" class="src-pill shrink-0 text-xs font-bold px-3.5 py-1.5 rounded-full bg-white/10 text-slate-200 border border-white/15 transition">
             Upcoming
@@ -359,7 +359,7 @@
           </button>
         </div>
 
-        <!-- Global Country Filter + Direct National Registry Portals -->
+        <!-- Global Country Filter + Sort + Direct National Registry Portals -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-3">
           <select id="region-filter" onchange="executeEvidenceSearch()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-800 bg-slate-50">
             <option value="">🌎 All Countries on Earth (Global)</option>
@@ -480,6 +480,16 @@
           </select>
         </div>
 
+        <!-- LANDMARK OB/GYN & IVF TRIALS SHELF -->
+        <div class="pt-3 pb-3 border-t border-slate-100">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-amber-800">
+              ⭐ Landmark OB/GYN &amp; IVF Trials (1-Tap Instant Dossier)
+            </span>
+          </div>
+          <div id="landmark-strip" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+
         <div class="pt-3 border-t border-slate-100">
           <div class="flex items-center justify-between mb-2.5">
             <button onclick="toggleBriefingsLayout()" id="briefings-toggle-btn" class="text-xs font-extrabold text-teal-800 hover:text-teal-900 flex items-center gap-1">
@@ -491,13 +501,15 @@
         </div>
       </div>
 
-      <div id="results-anchor" class="mb-3 px-1">
+      <!-- EVIDENCE SNAPSHOT BAR + COMPARE TRAY -->
+      <div id="results-anchor" class="mb-3 px-1 space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div id="registry-count-label" class="text-xs sm:text-sm font-extrabold text-slate-800">Live Worldwide Evidence Feed</div>
-          <button onclick="openCompareDrawer()" id="compare-tray-btn" class="hidden text-xs font-bold bg-[#071326] text-white px-3 py-1 rounded-full">
-            Compare Selected (<span id="compare-count">0</span>)
+          <button onclick="openCompareDrawer()" id="compare-tray-btn" class="hidden text-xs font-bold bg-[#071326] text-white px-3.5 py-1.5 rounded-full shadow-xs">
+            ⇄ Protocol Matrix (<span id="compare-count">0</span>)
           </button>
         </div>
+        <div id="evidence-snapshot-bar" class="hidden flex flex-wrap items-center gap-1.5 text-[11px] font-bold"></div>
       </div>
 
       <div id="evidence-feed" class="space-y-4"></div>
@@ -518,7 +530,6 @@
           📋 Copy Dossier
         </button>
       </div>
-      <!-- Sticky Quick-Jump Protocol Bar -->
       <div id="reader-quick-jump" class="max-w-4xl mx-auto flex items-center gap-2 overflow-x-auto no-scrollbar pt-2.5 mt-2.5 border-t border-white/10"></div>
     </header>
 
@@ -593,21 +604,132 @@
     </div>
   </div>
 
-  <div id="compare-modal" class="fixed inset-0 bg-slate-900/65 z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+  <!-- UPGRADED SIDE-BY-SIDE DOSING & PROTOCOL MATRIX MODAL -->
+  <div id="compare-modal" class="fixed inset-0 bg-slate-900/70 z-50 hidden flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-5xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-[#071326] text-white">
-        <span class="font-bold text-sm">⇄ Head-to-Head Evidence Comparison</span>
-        <button onclick="document.getElementById('compare-modal').classList.add('hidden')" class="text-slate-300 hover:text-white text-2xl leading-none">&times;</button>
+        <span class="font-extrabold text-sm">⇄ Side-by-Side Dosing &amp; Protocol Matrix</span>
+        <div class="flex items-center gap-2">
+          <button onclick="clearCompare()" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200">Clear All</button>
+          <button onclick="document.getElementById('compare-modal').classList.add('hidden')" class="text-slate-300 hover:text-white text-2xl leading-none">&times;</button>
+        </div>
       </div>
-      <div id="compare-body" class="p-5 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-4 text-xs"></div>
+      <div id="compare-body" class="p-4 sm:p-5 overflow-auto text-xs"></div>
     </div>
   </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-[#071326] text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl z-50 hidden"></div>
 
   <footer class="bg-white border-t border-slate-200 py-5 text-center text-[11px] text-slate-500">
     <span class="font-bold text-slate-700">Meditrue 360™</span> • By Meditrue Pharmaceuticals • Executive OB/GYN &amp; IVF Clinical Evidence Workstation.
   </footer>
 
   <script>
+    // ==================== LANDMARK OB/GYN & IVF TRIALS ====================
+    const LANDMARK_TRIALS = [
+      {
+        uid: 'LANDMARK-ASPRE',
+        shortName: 'ASPRE (Preeclampsia)',
+        year: '2017',
+        level: 'Level 1B • Landmark RCT',
+        evidenceRank: 1.5,
+        hasResults: true,
+        sponsorType: 'Academic / Multi-Center',
+        cohortN: 'N = 1,776 high-risk singleton pregnancies',
+        regimenDose: 'Aspirin 150 mg/day at bedtime (11–14 wks to 36 wks) vs Placebo',
+        badges: ['NEJM Landmark', 'Results Published', '🇪🇺 Europe Multi-Center'],
+        title: 'ASPRE Trial: Aspirin versus Placebo in Pregnancies at High Risk for Preterm Preeclampsia',
+        journal: 'New England Journal of Medicine (NEJM)',
+        authors: 'Rolnik DL, Wright D, Poon LC, Nicolaides KH et al.',
+        statEndpoints: 'Preterm preeclampsia (<37 wks): 1.6% Aspirin vs 4.3% Placebo (Adjusted OR 0.38; 95% CI 0.20–0.74; p = 0.004). 62% relative risk reduction.',
+        outcomeHighlight: 'Low-dose aspirin 150 mg nightly started before 16 weeks reduces preterm preeclampsia by 62% in high-risk women screened via first-trimester combined algorithm.',
+        abstractExcerpt: 'BACKGROUND: Preterm preeclampsia is a major cause of maternal and perinatal morbidity. METHODS: Double-blind, placebo-controlled trial across 13 maternity hospitals randomizing 1,776 women at high risk for preterm preeclampsia to aspirin 150 mg/day or placebo from 11–14 weeks until 36 weeks of gestation. RESULTS: Preterm preeclampsia occurred in 13 of 798 participants (1.6%) in the aspirin group vs 35 of 822 (4.3%) in the placebo group (OR 0.38; p=0.004). CONCLUSIONS: Treatment with low-dose aspirin in women at high risk for preterm preeclampsia resulted in a significantly lower incidence of this diagnosis than placebo.',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/28657417/',
+        source: 'Landmark OB/GYN'
+      },
+      {
+        uid: 'LANDMARK-LOTUS',
+        shortName: 'LOTUS I & II (IVF Luteal)',
+        year: '2018',
+        level: 'Level 1B • Phase 3 RCT',
+        evidenceRank: 1.5,
+        hasResults: true,
+        sponsorType: 'Global Multi-Center Phase 3',
+        cohortN: 'N = 2,065 IVF patients (LOTUS I + II)',
+        regimenDose: 'Oral Dydrogesterone 10 mg TID (30 mg/day) vs Micronized Vaginal Progesterone',
+        badges: ['Human Reproduction', 'Results Published', '🌎 Global + India Sites'],
+        title: 'LOTUS I & II Trials: Oral Dydrogesterone versus Micronized Vaginal Progesterone for Luteal Phase Support in IVF',
+        journal: 'Human Reproduction',
+        authors: 'Tournaye H, Sukhikh GT, Kahler E, Griesinger G et al.',
+        statEndpoints: 'Ongoing pregnancy at 12 wks: 37.6%–38.7% Oral Dydrogesterone vs 33.1%–35.0% Vaginal Progesterone (Non-inferiority met; pooled live birth rate OR 1.24, p < 0.05).',
+        outcomeHighlight: 'Oral dydrogesterone 10 mg three times daily is non-inferior (and numerically superior in pooled analysis) to vaginal progesterone capsules/gel for luteal support in fresh IVF cycles, with superior patient convenience.',
+        abstractExcerpt: 'BACKGROUND: Luteal phase support is essential in IVF. METHODS: Two Phase III randomized trials (LOTUS I double-blind, LOTUS II open-label) enrolling >2,000 women across Europe, Asia, and India comparing oral dydrogesterone 30 mg daily vs micronized vaginal progesterone 600 mg/day or 8% gel 90 mg/day. RESULTS: Oral dydrogesterone achieved non-inferiority for ongoing pregnancy at 12 weeks and live birth rates with comparable maternal and fetal safety. CONCLUSIONS: Oral dydrogesterone is a well-tolerated, effective oral alternative to vaginal progesterone for IVF luteal support.',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/28333339/',
+        source: 'Landmark OB/GYN'
+      },
+      {
+        uid: 'LANDMARK-PRISM',
+        shortName: 'PRISM (Early Bleeding)',
+        year: '2019',
+        level: 'Level 1B • Landmark RCT',
+        evidenceRank: 1.5,
+        hasResults: true,
+        sponsorType: 'Academic / NIHR UK',
+        cohortN: 'N = 4,153 women with early pregnancy bleeding',
+        regimenDose: 'Micronized Vaginal Progesterone 400 mg BID up to 16 weeks vs Placebo',
+        badges: ['NEJM Landmark', 'Results Published', '🇬🇧 UK Multi-Center'],
+        title: 'PRISM Trial: A Randomized Trial of Progesterone in Women with Bleeding in Early Pregnancy',
+        journal: 'New England Journal of Medicine (NEJM)',
+        authors: 'Coomarasamy A, Devall AJ, Cheed V et al.',
+        statEndpoints: 'Overall live birth ≥34 wks: 75% vs 72% (RR 1.03, p=0.08). Subgroup with ≥3 prior miscarriages: 72% vs 57% (RR 1.28; 95% CI 1.08–1.51; p=0.004).',
+        outcomeHighlight: 'Vaginal progesterone 400 mg BID significantly increases live birth rates in women presenting with early pregnancy bleeding who have a history of previous miscarriage(s)—especially ≥3 prior losses (+15% absolute gain).',
+        abstractExcerpt: 'BACKGROUND: Bleeding in early pregnancy is strongly associated with pregnancy loss. METHODS: Multicenter, randomized, double-blind, placebo-controlled trial across 48 UK hospitals assigning 4,153 women with early pregnancy bleeding to vaginal micronized progesterone 400 mg twice daily or placebo until 16 weeks. RESULTS: While overall live birth difference was modest (75% vs 72%), prespecified subgroup analysis showed substantial benefit in women with ≥1 prior miscarriage, and a 15% absolute increase in live birth for those with ≥3 prior miscarriages (72% vs 57%). CONCLUSIONS: Progesterone therapy benefits women with early pregnancy bleeding and prior miscarriage history.',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/31067371/',
+        source: 'Landmark OB/GYN'
+      },
+      {
+        uid: 'LANDMARK-WOMAN',
+        shortName: 'WOMAN (TXA in PPH)',
+        year: '2017',
+        level: 'Level 1B • Landmark RCT',
+        evidenceRank: 1.5,
+        hasResults: true,
+        sponsorType: 'Academic / Global',
+        cohortN: 'N = 20,060 women with Postpartum Hemorrhage',
+        regimenDose: 'Tranexamic Acid 1 g IV immediately (+ 2nd 1 g dose if bleeding continues)',
+        badges: ['The Lancet', 'Results Published', '🌍 21 Countries (Inc. India)'],
+        title: 'WOMAN Trial: Effect of Early Tranexamic Acid Administration on Mortality, Hysterectomy, and Morbidity in Women with Postpartum Haemorrhage',
+        journal: 'The Lancet',
+        authors: 'WOMAN Trial Collaborators (Shakur H, Roberts I et al.)',
+        statEndpoints: 'Death due to bleeding within 3 hrs of birth: 1.2% TXA vs 1.7% Placebo (RR 0.69; 95% CI 0.52–0.91; p = 0.008). No increase in thromboembolic events.',
+        outcomeHighlight: 'Administering 1 g IV Tranexamic Acid within 3 hours of delivery reduces death from postpartum hemorrhage by 31% without increasing VTE risk—now a global WHO & FOGSI standard of care.',
+        abstractExcerpt: 'BACKGROUND: Postpartum haemorrhage is the leading cause of maternal death worldwide. METHODS: International, randomized, double-blind, placebo-controlled trial across 193 hospitals in 21 countries enrolling 20,060 women aged ≥16 with clinical PPH. RESULTS: Death due to bleeding was significantly reduced in women given tranexamic acid (1.5% vs 1.9%, p=0.045), especially when administered within 3 hours of birth (1.2% vs 1.7%, RR 0.69, p=0.008). CONCLUSIONS: Tranexamic acid reduces death due to bleeding in women with postpartum haemorrhage with no adverse effects and should be given as soon as possible after bleeding onset.',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/28456509/',
+        source: 'Landmark OB/GYN'
+      },
+      {
+        uid: 'LANDMARK-PROMISE',
+        shortName: 'PROMISE (RPL)',
+        year: '2015',
+        level: 'Level 1B • Landmark RCT',
+        evidenceRank: 1.5,
+        hasResults: true,
+        sponsorType: 'Academic / UK & Netherlands',
+        cohortN: 'N = 836 women with unexplained RPL',
+        regimenDose: 'Vaginal Micronized Progesterone 400 mg BID from positive test to 12 wks',
+        badges: ['NEJM Landmark', 'Results Published', '🇪🇺 UK & Netherlands'],
+        title: 'PROMISE Trial: A Randomized Trial of Progesterone in Women with Recurrent Miscarriages',
+        journal: 'New England Journal of Medicine (NEJM)',
+        authors: 'Coomarasamy A, Williams H, Truchanowicz E et al.',
+        statEndpoints: 'Live birth ≥24 weeks: 65.8% Progesterone vs 63.3% Placebo (RR 1.04; 95% CI 0.94–1.15; p = 0.45). No difference in congenital anomalies.',
+        outcomeHighlight: 'In unexplained recurrent miscarriage WITHOUT early bleeding, empiric first-trimester vaginal progesterone did not significantly raise live birth rates—guiding targeted use primarily when bleeding occurs (PRISM).',
+        abstractExcerpt: 'BACKGROUND: Progesterone is essential for maintaining pregnancy, yet its empiric benefit in unexplained recurrent miscarriage was uncertain. METHODS: Multicenter, double-blind, placebo-controlled trial assigning 836 women with unexplained recurrent miscarriages to vaginal suppositories containing 400 mg micronized progesterone or placebo twice daily from positive pregnancy test through 12 weeks. RESULTS: Live birth rate was 65.8% in the progesterone group vs 63.3% in the placebo group (RR 1.04, p=0.45). CONCLUSIONS: First-trimester progesterone therapy did not result in a significantly higher rate of live births among women with a history of unexplained recurrent miscarriages.',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/26605928/',
+        source: 'Landmark OB/GYN'
+      }
+    ];
+
     const ALL_BRIEFINGS = [
       { label: "PCOS & Myo-Inositol", pmcQuery: '(PCOS OR "Polycystic Ovary") AND (inositol OR "myo-inositol" OR "d-chiro-inositol")', ctQuery: 'Polycystic Ovary Syndrome Inositol', oaQuery: 'PCOS myo-inositol randomized trial', fallbackCt: 'Polycystic Ovary Syndrome', boost: /myo-inositol|d-chiro-inositol|inositol/i },
       { label: "Anemia & Lactoferrin", pmcQuery: '(lactoferrin OR "bovine lactoferrin" OR "ferric pyrophosphate" OR "liposomal iron" OR "sucrosomial iron") AND (anemia OR anaemia OR iron OR ferritin OR hemoglobin OR pregnancy)', ctQuery: 'Lactoferrin Anemia Iron', oaQuery: 'lactoferrin iron deficiency anemia pregnancy trial', fallbackCt: 'Anemia Pregnancy Iron', boost: /lactoferrin|ferric pyrophosphate|liposomal iron|sucrosomial/i },
@@ -651,7 +773,6 @@
       "fgr": '("Fetal Growth Restriction" OR "Intrauterine Growth Restriction")'
     };
 
-    // ISO-2 country map for OpenAlex country filtering
     const COUNTRY_TO_ISO = {
       "India":"IN","Pakistan":"PK","Bangladesh":"BD","Sri Lanka":"LK","Nepal":"NP",
       "China":"CN","Japan":"JP","South Korea":"KR","Taiwan":"TW","Singapore":"SG","Thailand":"TH","Malaysia":"MY","Indonesia":"ID","Vietnam":"VN",
@@ -674,9 +795,11 @@
       filters: { obgyn: true, results: false, rct: false, guide: false },
       activeBriefing: null,
       showAllBriefings: false,
+      viewingSaved: false,
       syncedWorldTrials: [],
       currentItems: [],
       savedList: JSON.parse(localStorage.getItem('meditrue_saved_evidence') || '[]'),
+      savedNotes: JSON.parse(localStorage.getItem('meditrue_saved_notes') || '{}'),
       compareList: [],
       activeModalCopyText: '',
       activeDossierCopyText: '',
@@ -684,7 +807,14 @@
       savedScrollY: 0
     };
 
-    // CLEAN CORS-SAFE FETCH
+    function showToast(msg) {
+      const el = document.getElementById('toast-box');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
     async function cleanFetch(url, timeoutMs = 8000) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -705,6 +835,7 @@
     window.addEventListener('DOMContentLoaded', async () => {
       loadDoctorProfile();
       updateSavedCount();
+      renderLandmarkStrip();
       renderBriefings();
       try {
         const res = await cleanFetch('./data/global_trials.json', 3500);
@@ -715,6 +846,27 @@
         });
       } catch (e) {}
     });
+
+    function renderLandmarkStrip() {
+      const box = document.getElementById('landmark-strip');
+      if (!box) return;
+      box.innerHTML = LANDMARK_TRIALS.map((t, i) => `
+        <button onclick="openLandmarkTrial(${i})" class="shrink-0 bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-950 rounded-xl px-3 py-1.5 text-xs font-bold transition">
+          ⭐ ${t.shortName}
+        </button>
+      `).join('');
+    }
+
+    function openLandmarkTrial(lIdx) {
+      const trial = LANDMARK_TRIALS[lIdx];
+      if (!trial) return;
+      state.viewingSaved = false;
+      state.currentItems = [trial, ...LANDMARK_TRIALS.filter((_, i) => i !== lIdx)];
+      document.getElementById('registry-count-label').textContent = `Landmark OB/GYN & IVF Trials • 5 Practice-Defining RCTs`;
+      updateEvidenceSnapshotBar(state.currentItems);
+      renderEvidenceFeed(state.currentItems);
+      openReadFull(0);
+    }
 
     function loadDoctorProfile() {
       const saved = JSON.parse(localStorage.getItem('meditrue_doc_profile') || 'null');
@@ -786,6 +938,7 @@
     }
 
     function selectBriefing(index) {
+      state.viewingSaved = false;
       if (state.activeBriefing === index) {
         state.activeBriefing = null;
         document.getElementById('search-input').value = '';
@@ -800,6 +953,7 @@
     }
 
     function setSourceTab(btn, tab) {
+      state.viewingSaved = false;
       state.sourceTab = tab;
       document.querySelectorAll('.src-pill').forEach(p => p.classList.remove('pill-active'));
       btn.classList.add('pill-active');
@@ -824,6 +978,7 @@
     }
 
     function toggleQuickFilter(key) {
+      state.viewingSaved = false;
       state.filters[key] = !state.filters[key];
       const el = document.getElementById(`tog-${key}`);
       if (state.filters[key]) el.classList.add('filter-active');
@@ -846,7 +1001,6 @@
       return expanded;
     }
 
-    // Direct jump to ANY of the world's official national/WHO primary registries
     function jumpOfficialRegistry(selectEl) {
       const target = selectEl.value;
       if (!target) return;
@@ -957,6 +1111,9 @@
             level,
             evidenceRank,
             hasResults: true,
+            isRecruiting: false,
+            isIndia: /India|CTRI/i.test(regionBadge),
+            completionDate: '',
             sponsorType: 'Peer-Reviewed Academic',
             cohortN: snap.cohortN,
             regimenDose: snap.regimenDose,
@@ -988,7 +1145,10 @@
         .map(s => {
           const p = s.protocolSection;
           const nct = p.identificationModule.nctId;
-          const status = p.statusModule.overallStatus.replace(/_/g, ' ');
+          const rawStatus = p.statusModule.overallStatus || '';
+          const status = rawStatus.replace(/_/g, ' ');
+          const isRecruiting = /RECRUITING|ACTIVE/i.test(rawStatus);
+          const completionDate = p.statusModule?.primaryCompletionDateStruct?.date || '';
           const phasesArr = p.designModule?.phases || [];
           const phases = phasesArr.join(', ');
           const enrollment = p.designModule?.enrollmentInfo?.count || '';
@@ -997,6 +1157,7 @@
           const sponsorType = sponsorClass === 'INDUSTRY' ? 'Industry Sponsored' : 'Academic / Hospital';
           const locs = p.contactsLocationsModule?.locations || [];
           const countries = [...new Set(locs.map(l => l.country).filter(Boolean))];
+          const hasIndia = countries.includes('India');
           const countryLabel = countries.length ? countries.slice(0, 2).join(', ') : 'Global';
           const yr = (p.statusModule.lastUpdatePostDateStruct?.date || '2026').slice(0, 4);
           const primaryObj = p.outcomesModule?.primaryOutcomes?.[0] || {};
@@ -1011,9 +1172,12 @@
           const badges = [
             nct,
             hasResults ? '✓ Results Posted' : status,
-            countries.includes('India') ? '🇮🇳 India Site' : `🌎 ${countryLabel}`,
+            hasIndia ? '🇮🇳 Active India Site' : `🌎 ${countryLabel}`,
             sponsorType
           ];
+          if (isRecruiting && completionDate) {
+            badges.push(`📅 Readout: ${completionDate}`);
+          }
 
           return {
             uid: nct,
@@ -1023,6 +1187,9 @@
             level: phases ? `${phases.replace(/PHASE/g, 'Phase ')} Trial` : 'Clinical Registry Trial',
             evidenceRank,
             hasResults,
+            isRecruiting,
+            isIndia: hasIndia,
+            completionDate,
             sponsorType,
             cohortN: enrollment ? `Target N = ${enrollment}` : status,
             regimenDose: interventions ? `Arm: ${interventions}` : 'Protocol Regimen',
@@ -1047,6 +1214,7 @@
           const abs = reconstructOpenAlexAbstract(w.abstract_inverted_index);
           const snap = extractClinicianSnapshot(abs, 'Global peer-reviewed clinical publication indexed via OpenAlex.');
           const countries = [...new Set((w.authorships || []).flatMap(a => a.countries || []))];
+          const isIndia = countries.includes('IN');
           const cLabel = countries.length ? countries.slice(0, 2).join(', ') : 'Global';
           const oaId = (w.id || '').split('/').pop() || `OA-${Math.random().toString(36).slice(2, 8)}`;
 
@@ -1063,6 +1231,9 @@
             level,
             evidenceRank,
             hasResults: true,
+            isRecruiting: false,
+            isIndia,
+            completionDate: '',
             sponsorType: 'Global Academic',
             cohortN: snap.cohortN,
             regimenDose: snap.regimenDose,
@@ -1070,7 +1241,7 @@
             badges: [
               w.open_access?.is_oa ? 'Open Access' : 'Global Journal',
               'Results Published',
-              countries.includes('IN') ? '🇮🇳 India Cohort' : `🌎 ${cLabel}`
+              isIndia ? '🇮🇳 India Cohort' : `🌎 ${cLabel}`
             ],
             title: w.title,
             journal: w.primary_location?.source?.display_name || 'International Clinical Journal',
@@ -1082,6 +1253,27 @@
             source: 'OpenAlex Global'
           };
         });
+    }
+
+    function updateEvidenceSnapshotBar(items) {
+      const bar = document.getElementById('evidence-snapshot-bar');
+      if (!bar) return;
+      if (!items || !items.length) {
+        bar.classList.add('hidden');
+        return;
+      }
+      const metaCnt = items.filter(i => /Meta-Analysis/i.test(i.level)).length;
+      const rctCnt = items.filter(i => /RCT/i.test(i.level)).length;
+      const recCnt = items.filter(i => i.isRecruiting).length;
+      const indCnt = items.filter(i => i.isIndia || /India|CTRI/i.test((i.badges || []).join(' '))).length;
+
+      bar.innerHTML = `
+        <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">📊 ${metaCnt} Meta-Analyses</span>
+        <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900">🧪 ${rctCnt} RCTs</span>
+        <span class="px-2.5 py-1 rounded-full bg-sky-100 text-sky-900">🔄 ${recCnt} Recruiting</span>
+        <span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-900">🇮🇳 ${indCnt} Indian Data</span>
+      `;
+      bar.classList.remove('hidden');
     }
 
     function sortItems(items, boostRegex, rawInput) {
@@ -1097,7 +1289,6 @@
           if (rankDiff !== 0) return rankDiff;
           return (parseInt(b.year) || 0) - (parseInt(a.year) || 0);
         }
-        // RELEVANCE
         if (kwRegex) {
           const aScore = (kwRegex.test(a.title) ? 4 : 0) + (kwRegex.test(a.abstractExcerpt) ? 1 : 0) + (a.hasResults ? 1 : 0);
           const bScore = (kwRegex.test(b.title) ? 4 : 0) + (kwRegex.test(b.abstractExcerpt) ? 1 : 0) + (b.hasResults ? 1 : 0);
@@ -1111,6 +1302,7 @@
       const activeBriefObj = (state.activeBriefing !== null) ? ALL_BRIEFINGS[state.activeBriefing] : null;
       const rawInput = document.getElementById('search-input').value.trim();
       state.currentItems = sortItems(state.currentItems, activeBriefObj?.boost || null, rawInput);
+      updateEvidenceSnapshotBar(state.currentItems);
       renderEvidenceFeed(state.currentItems);
     }
 
@@ -1130,6 +1322,7 @@
     }
 
     async function executeEvidenceSearch() {
+      state.viewingSaved = false;
       const seq = ++activeSearchSeq;
       const countLabel = document.getElementById('registry-count-label');
       const statusPill = document.getElementById('live-status-pill');
@@ -1162,6 +1355,7 @@
         state.currentItems = cached;
         statusPill.textContent = '⚡ Instant Cache';
         countLabel.textContent = `${topicHeading} • ${cached.length} global studies & trials`;
+        updateEvidenceSnapshotBar(cached);
         renderEvidenceFeed(cached);
         return;
       }
@@ -1225,8 +1419,10 @@
       if (pool.length > 0) {
         state.currentItems = sortItems(pool, activeBriefObj?.boost || null, rawInput);
         countLabel.textContent = `${topicHeading} • ${pool.length} studies (streaming worldwide...)`;
+        updateEvidenceSnapshotBar(state.currentItems);
         renderEvidenceFeed(state.currentItems);
       } else {
+        document.getElementById('evidence-snapshot-bar').classList.add('hidden');
         feed.innerHTML = `<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-600 text-xs sm:text-sm font-semibold">🌍 Searching ClinicalTrials.gov, PubMed/WHO ICTRP &amp; OpenAlex across 220+ countries for <strong>${activeBriefObj ? activeBriefObj.label : (rawInput || 'OB/GYN trials')}</strong>...</div>`;
       }
 
@@ -1240,12 +1436,12 @@
         pool = sortItems(mergeDedupe([...pool, ...filteredNew]), boostRegex, rawInput);
         state.currentItems = pool;
         countLabel.textContent = `${topicHeading} • ${pool.length} global studies & trials`;
+        updateEvidenceSnapshotBar(pool);
         renderEvidenceFeed(pool);
       };
 
       const tasks = [];
 
-      // ENGINE 1: Europe PMC / PubMed (Covers all 18 WHO ICTRP Primary Registries)
       if (state.sourceTab !== 'ONGOING' && state.sourceTab !== 'FUTURE' && !phaseVal) {
         let fullPmcQ = pmcQuery;
         if (state.sourceTab === 'WORLD_REG') {
@@ -1271,7 +1467,6 @@
         );
       }
 
-      // ENGINE 2: ClinicalTrials.gov v2 (220+ Countries, Phases & Results-Posted)
       if (state.sourceTab !== 'PUBMED') {
         let ctUrl = `https://clinicaltrials.gov/api/v2/studies?query.term=${encodeURIComponent(ctQuery)}&pageSize=18`;
         if (state.sourceTab === 'ONGOING') ctUrl += '&filter.overallStatus=RECRUITING,ACTIVE_NOT_RECRUITING';
@@ -1292,7 +1487,6 @@
         );
       }
 
-      // ENGINE 3: OpenAlex Global (Regional journals across Africa, Asia, LatAm, Europe & Middle East)
       if ((state.sourceTab === 'ALL' || state.sourceTab === 'PUBMED') && !phaseVal) {
         let oaFilters = [];
         if (regionVal && COUNTRY_TO_ISO[regionVal]) oaFilters.push(`authorships.countries:${COUNTRY_TO_ISO[regionVal]}`);
@@ -1317,7 +1511,6 @@
       await Promise.all(tasks);
       if (seq !== activeSearchSeq) return;
 
-      // Zero-Dead-End Worldwide Fallback
       if (pool.length < 3) {
         try {
           const fbUrl = `https://clinicaltrials.gov/api/v2/studies?query.term=${encodeURIComponent(fallbackCtQuery)}&pageSize=15`;
@@ -1331,7 +1524,36 @@
       searchCache.set(cacheKey, pool);
       statusPill.textContent = '⚡ Verified Worldwide';
       countLabel.textContent = `${topicHeading} • ${pool.length} global studies & trials`;
+      updateEvidenceSnapshotBar(pool);
       if (pool.length === 0) renderEvidenceFeed([]);
+    }
+
+    // ==================== VANCOUVER CITATION & WHATSAPP PEER BRIEF ====================
+    function copyVancouverCitation(idx) {
+      const item = state.currentItems[idx];
+      if (!item) return;
+      const cite = `${item.authors}. ${item.title}. ${item.journal}. ${item.year}. Available from: ${item.url}`;
+      navigator.clipboard.writeText(cite);
+      showToast('✓ Vancouver Citation Copied!');
+    }
+
+    function shareWhatsAppBrief(idx) {
+      const item = state.currentItems[idx];
+      if (!item) return;
+      const text = `🩺 *Meditrue 360™ Clinical Brief*\n\n*${item.title}*\n• *Evidence:* ${item.level} (${item.year}) — ${item.journal}\n• *Cohort & Dose:* ${item.cohortN} | ${item.regimenDose}\n• *Key Takeaway:* ${item.outcomeHighlight}\n\n🔗 ${item.url}`;
+      if (navigator.share) {
+        navigator.share({ text }).catch(() => {
+          window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+        });
+      } else {
+        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+      }
+    }
+
+    function savePersonalNote(uid, val) {
+      state.savedNotes[uid] = val;
+      localStorage.setItem('meditrue_saved_notes', JSON.stringify(state.savedNotes));
+      showToast('✓ Clinical note saved on device');
     }
 
     function renderEvidenceFeed(items) {
@@ -1344,6 +1566,9 @@
       feed.innerHTML = items.map((item, idx) => {
         const isCompared = state.compareList.some(c => c.uid === item.uid);
         const isSaved = state.savedList.some(s => s.uid === item.uid);
+        const savedNote = state.savedNotes[item.uid] || '';
+        const safeUid = item.uid.replace(/'/g, "\\'");
+
         return `
           <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs hover:shadow-md transition">
             <div class="flex items-center justify-between gap-2 mb-2.5">
@@ -1358,7 +1583,7 @@
               </div>
               <button onclick="toggleCompare(${idx})"
                 class="text-[11px] font-bold px-2.5 py-1 rounded-lg border transition ${isCompared ? 'bg-teal-700 text-white border-teal-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}">
-                ${isCompared ? '✓ Added' : '+ Compare'}
+                ${isCompared ? '✓ Matrix' : '+ Compare'}
               </button>
             </div>
 
@@ -1367,6 +1592,7 @@
                 let cls = 'bg-sky-50 text-sky-700';
                 if (/India|China|ANZCTR|Japan|Korea|Iran|Africa|Brazil|Europe|UK/i.test(b)) cls = 'bg-rose-50 text-rose-700';
                 else if (/Full Text|RECRUITING|Published|Posted|Open Access/i.test(b)) cls = 'bg-emerald-50 text-emerald-700';
+                else if (/Readout/i.test(b)) cls = 'bg-indigo-50 text-indigo-800';
                 else if (/Academic|Industry/i.test(b)) cls = 'bg-slate-100 text-slate-700';
                 return `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md ${cls}">${b}</span>`;
               }).join('')}
@@ -1395,20 +1621,32 @@
               </p>
             </div>
 
+            ${state.viewingSaved ? `
+              <div class="mb-3 bg-amber-50/60 border border-amber-200 rounded-xl p-2.5">
+                <label class="block text-[10px] font-extrabold uppercase tracking-wider text-amber-900 mb-1">My Personal Clinical Note (Saved Privately)</label>
+                <input type="text" value="${savedNote.replace(/"/g, '&quot;')}" onchange="savePersonalNote('${safeUid}', this.value)"
+                  placeholder="e.g., Use 300 mg BID protocol for RIF patients..."
+                  class="w-full px-2.5 py-1.5 text-xs bg-white border border-amber-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-amber-500" />
+              </div>
+            ` : ''}
+
             <div class="grid grid-cols-3 gap-2">
               <button onclick="openReadFull(${idx})" class="py-2 px-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 font-bold text-xs text-center transition">
                 Read Full
               </button>
+              <button onclick="copyVancouverCitation(${idx})" class="py-2 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs text-center transition">
+                ❝ Cite
+              </button>
+              <button onclick="shareWhatsAppBrief(${idx})" class="py-2 px-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 font-bold text-xs text-center transition">
+                💬 WA Brief
+              </button>
               <button onclick="openSlideBullets(${idx})" class="py-2 px-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-900 font-bold text-xs text-center transition">
                 Slide Bullets
-              </button>
-              <button onclick="downloadRis(${idx})" class="py-2 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs text-center transition">
-                .RIS Export
               </button>
               <button onclick="toggleSaveEvidence(${idx})" class="py-2 px-2 rounded-xl border ${isSaved ? 'bg-amber-50 border-amber-300 text-amber-800' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'} font-bold text-xs text-center transition">
                 ${isSaved ? '★ Saved' : '☆ Save'}
               </button>
-              <button onclick="generateVisualCmeCard(${idx})" class="col-span-2 py-2 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-2xs transition">
+              <button onclick="generateVisualCmeCard(${idx})" class="py-2 px-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs flex items-center justify-center gap-1 shadow-2xs transition">
                 <span>🖼️</span> <span>CME Card</span>
               </button>
             </div>
@@ -1502,7 +1740,6 @@
         </div>
       `;
 
-      // PATH 1: ClinicalTrials.gov Protocol (NCT...)
       if (item.uid.startsWith('NCT')) {
         try {
           const res = await cleanFetch(`https://clinicaltrials.gov/api/v2/studies/${item.uid}`, 7500);
@@ -1640,7 +1877,6 @@
         } catch (e) {}
       }
 
-      // PATH 2: Published Paper (PubMed / Europe PMC / OpenAlex)
       let fullAbstract = item.abstractExcerpt;
       let fullTextSectionsHtml = '';
       let meshTerms = '';
@@ -1784,9 +2020,14 @@
         ` : relatedOpenAccessHtml}
 
         <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-2">
-          <button onclick="findNewerRelatedTrials('${safeTitleArg}')" class="px-4 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-200 font-bold text-xs">
-            🔄 Find Newer 2025–2026 Related Trials
-          </button>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="findNewerRelatedTrials('${safeTitleArg}')" class="px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-200 font-bold text-xs">
+              🔄 Find Newer 2025–2026 Trials
+            </button>
+            <button onclick="copyVancouverCitation(${idx})" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs">
+              ❝ Copy Citation
+            </button>
+          </div>
           <a href="${item.url}" target="_blank" class="px-4 py-2 rounded-xl bg-[#071326] text-white font-bold text-xs">
             Open Original Publisher / Journal Page ↗
           </a>
@@ -1831,22 +2072,16 @@
       document.getElementById('detail-modal').classList.add('hidden');
     }
 
-    function downloadRis(idx) {
-      const item = state.currentItems[idx];
-      if (!item) return;
-      const risContent = `TY  - JOUR\nTI  - ${item.title}\nAU  - ${item.authors}\nJO  - ${item.journal}\nPY  - ${item.year}\nUR  - ${item.url}\nER  -`;
-      const blob = new Blob([risContent], { type: "application/x-research-info-systems" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `${item.uid}.ris`;
-      a.click();
-    }
-
     function toggleSaveEvidence(idx) {
       const item = state.currentItems[idx];
       const existing = state.savedList.findIndex(s => s.uid === item.uid);
-      if (existing > -1) state.savedList.splice(existing, 1);
-      else state.savedList.push(item);
+      if (existing > -1) {
+        state.savedList.splice(existing, 1);
+        showToast('Removed from Saved');
+      } else {
+        state.savedList.push(item);
+        showToast('★ Saved to Your Chamber');
+      }
       localStorage.setItem('meditrue_saved_evidence', JSON.stringify(state.savedList));
       updateSavedCount();
       renderEvidenceFeed(state.currentItems);
@@ -1855,8 +2090,10 @@
       document.getElementById('saved-count').textContent = state.savedList.length;
     }
     function showSavedItems() {
+      state.viewingSaved = true;
       state.currentItems = [...state.savedList];
-      document.getElementById('registry-count-label').textContent = `Saved Evidence (${state.savedList.length})`;
+      document.getElementById('registry-count-label').textContent = `★ Saved Evidence & Personal Clinical Notes (${state.savedList.length})`;
+      updateEvidenceSnapshotBar(state.currentItems);
       renderEvidenceFeed(state.currentItems);
     }
 
@@ -2027,11 +2264,13 @@
       document.getElementById('btn-download-cme').click();
     }
 
+    // ==================== UPGRADED SIDE-BY-SIDE DOSING & PROTOCOL MATRIX ====================
     function toggleCompare(idx) {
       const item = state.currentItems[idx];
       const existing = state.compareList.findIndex(c => c.uid === item.uid);
       if (existing > -1) state.compareList.splice(existing, 1);
       else if (state.compareList.length < 4) state.compareList.push(item);
+      else showToast('Max 4 studies in Protocol Matrix');
 
       const trayBtn = document.getElementById('compare-tray-btn');
       document.getElementById('compare-count').textContent = state.compareList.length;
@@ -2041,18 +2280,54 @@
       renderEvidenceFeed(state.currentItems);
     }
 
+    function clearCompare() {
+      state.compareList = [];
+      document.getElementById('compare-tray-btn').classList.add('hidden');
+      document.getElementById('compare-modal').classList.add('hidden');
+      renderEvidenceFeed(state.currentItems);
+    }
+
     function openCompareDrawer() {
       const body = document.getElementById('compare-body');
-      body.innerHTML = state.compareList.map(c => `
-        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50">
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">${c.level} • ${c.year}</span>
-          <h4 class="font-extrabold text-slate-900 text-sm mt-2">${c.title}</h4>
-          <p class="text-slate-500 mt-1">${c.journal} • ${c.authors}</p>
-          <p class="text-slate-700 font-bold mt-1.5">👥 ${c.cohortN} | 💊 ${c.regimenDose}</p>
-          <p class="text-amber-800 font-medium mt-2">${c.statEndpoints}</p>
-          <p class="text-emerald-800 font-semibold mt-1.5">${c.outcomeHighlight}</p>
-        </div>
-      `).join('');
+      const cols = state.compareList;
+      if (!cols.length) return;
+
+      body.innerHTML = `
+        <table class="w-full border-collapse text-left">
+          <thead>
+            <tr class="bg-slate-100 border-b border-slate-200">
+              <th class="p-3 font-extrabold text-slate-700 w-32">Parameter</th>
+              ${cols.map(c => `<th class="p-3 font-extrabold text-slate-900 min-w-[200px]">${c.title}</th>`).join('')}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            <tr>
+              <td class="p-3 font-bold text-slate-500 bg-slate-50">Evidence Grade</td>
+              ${cols.map(c => `<td class="p-3"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">${c.level} (${c.year})</span></td>`).join('')}
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-slate-500 bg-slate-50">Journal / Registry</td>
+              ${cols.map(c => `<td class="p-3 text-slate-700">${c.journal}</td>`).join('')}
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-slate-500 bg-slate-50">Sample Size (N)</td>
+              ${cols.map(c => `<td class="p-3 font-bold text-slate-900">${c.cohortN || 'N/A'}</td>`).join('')}
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-slate-500 bg-slate-50">Molecule &amp; Dose</td>
+              ${cols.map(c => `<td class="p-3 font-bold text-blue-900">${c.regimenDose || 'Protocol Regimen'}</td>`).join('')}
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-slate-500 bg-slate-50">Key Endpoints</td>
+              ${cols.map(c => `<td class="p-3 text-amber-900 bg-amber-50/40">${c.statEndpoints}</td>`).join('')}
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-slate-500 bg-slate-50">Clinical Takeaway</td>
+              ${cols.map(c => `<td class="p-3 font-semibold text-emerald-900 bg-emerald-50/40">${c.outcomeHighlight}</td>`).join('')}
+            </tr>
+          </tbody>
+        </table>
+      `;
       document.getElementById('compare-modal').classList.remove('hidden');
     }
   </script>

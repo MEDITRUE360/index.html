@@ -6,26 +6,54 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>Meditrue 360™ | Executive OB/GYN & IVF Clinical Evidence Workstation</title>
+  <title>Meditrue 360™ | Executive OB/GYN & IVF Clinical Intelligence Platform</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      background-color: #f1f5f9;
-      color: #0f172a;
+      background-color: #f4f6f9;
+      color: #0b1324;
       -webkit-font-smoothing: antialiased;
     }
-    .obsidian-hero {
-      background: radial-gradient(circle at 85% 15%, rgba(14, 165, 233, 0.18) 0%, transparent 45%),
-                  radial-gradient(circle at 15% 85%, rgba(16, 185, 129, 0.14) 0%, transparent 45%),
-                  linear-gradient(155deg, #040d1a 0%, #091e36 52%, #0d2d4d 100%);
+    .font-editorial {
+      font-family: 'Instrument Serif', Georgia, serif;
     }
-    .gold-badge {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16) 0%, rgba(217, 119, 6, 0.08) 100%);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      color: #fcd34d;
+    .ultra-obsidian {
+      background:
+        radial-gradient(ellipse 80% 60% at 85% -10%, rgba(56, 189, 248, 0.22) 0%, transparent 60%),
+        radial-gradient(ellipse 65% 55% at 10% 95%, rgba(16, 185, 129, 0.16) 0%, transparent 55%),
+        radial-gradient(circle at 50% 40%, rgba(251, 191, 36, 0.06) 0%, transparent 50%),
+        linear-gradient(165deg, #020611 0%, #071326 48%, #0b223d 100%);
+    }
+    .subtle-grid {
+      background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    .champagne-pill {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.14) 0%, rgba(217, 119, 6, 0.06) 100%);
+      border: 1px solid rgba(252, 211, 77, 0.38);
+      color: #fde68a;
+      box-shadow: 0 2px 12px rgba(245, 158, 11, 0.12);
+    }
+    .glass-stat {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .hero-card-glow {
+      box-shadow: 0 24px 60px -15px rgba(7, 19, 38, 0.12), 0 4px 16px -2px rgba(7, 19, 38, 0.04);
+    }
+    .cta-luxury {
+      background: linear-gradient(135deg, #061326 0%, #0d2b4e 52%, #0f766e 100%);
+      box-shadow: 0 12px 28px -6px rgba(13, 43, 78, 0.42);
+    }
+    .cta-luxury:hover {
+      box-shadow: 0 16px 34px -6px rgba(15, 118, 110, 0.48);
+      transform: translateY(-1px);
     }
     .pill-active {
       background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%) !important;
@@ -40,10 +68,10 @@
       font-weight: 700;
     }
     .brief-active {
-      background: linear-gradient(135deg, #091e36 0%, #133b66 100%) !important;
+      background: linear-gradient(135deg, #071326 0%, #123661 100%) !important;
       color: #ffffff !important;
-      border-color: #091e36 !important;
-      box-shadow: 0 4px 10px rgba(9, 30, 54, 0.2);
+      border-color: #071326 !important;
+      box-shadow: 0 4px 10px rgba(7, 19, 38, 0.22);
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -51,177 +79,204 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- ==================== 1. LUXURY EXECUTIVE LANDING PAGE ==================== -->
+  <!-- ==================== 1. ULTRA-PREMIUM EXECUTIVE LANDING PAGE ==================== -->
   <div id="home-view" class="flex-1 flex flex-col">
-    <header class="obsidian-hero text-white pt-6 pb-20 px-4 sm:px-6 relative overflow-hidden">
+    <header class="ultra-obsidian text-white pt-6 pb-24 px-4 sm:px-6 relative overflow-hidden">
+      <div class="subtle-grid absolute inset-0 pointer-events-none"></div>
+
       <div class="max-w-4xl mx-auto relative z-10">
-        <!-- Top Brand & Credential Bar -->
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
-          <div class="flex items-center gap-2">
-            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-teal-500 p-[1.5px] shadow-lg">
-              <div class="w-full h-full bg-[#061426] rounded-[10px] flex items-center justify-center font-extrabold text-sky-300 text-sm">
+        <!-- Top Brand & Physician Credential Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+          <div class="flex items-center gap-3">
+            <!-- Bespoke Monogram Crest -->
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-300 via-sky-400 to-teal-400 p-[1.5px] shadow-lg shadow-sky-950/50">
+              <div class="w-full h-full bg-[#040b18] rounded-[10px] flex items-center justify-center font-extrabold tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-amber-200 to-sky-300 text-sm">
                 M3
               </div>
             </div>
-            <div class="flex items-center gap-1.5">
-              <span class="text-2xl font-extrabold tracking-tight text-white">Meditrue</span>
-              <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full border border-sky-400/60 bg-sky-400/10 text-sky-300 font-extrabold text-base italic">
-                360
-              </span>
-              <sup class="text-[10px] text-slate-400 font-semibold -ml-1">TM</sup>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-2xl font-extrabold tracking-tight text-white">Meditrue</span>
+                <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full border border-sky-400/50 bg-sky-400/10 text-sky-300 font-extrabold text-sm italic">
+                  360
+                </span>
+                <sup class="text-[10px] text-slate-400 font-semibold -ml-1">TM</sup>
+              </div>
+              <div class="text-[10px] font-semibold tracking-[0.18em] uppercase text-slate-400 -mt-0.5">
+                By Meditrue Pharmaceuticals
+              </div>
             </div>
           </div>
 
-          <span class="gold-badge inline-flex items-center gap-1.5 text-[10px] font-extrabold tracking-widest uppercase px-3 py-1.5 rounded-full">
-            ✦ PHYSICIAN EDITION • ZERO LOGIN
+          <span class="champagne-pill inline-flex items-center gap-1.5 text-[10px] font-extrabold tracking-[0.16em] uppercase px-3.5 py-1.5 rounded-full">
+            <span>✦</span> <span>PHYSICIAN EDITION • ZERO LOGIN</span>
           </span>
         </div>
 
-        <!-- Executive Headline -->
+        <!-- Editorial Executive Hero Typography -->
         <div class="max-w-2xl">
-          <div class="text-[11px] font-bold uppercase tracking-[0.2em] text-teal-300 mb-2">
-            REPRODUCTIVE MEDICINE &amp; MATERNAL-FETAL INTELLIGENCE
+          <div class="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-teal-300 mb-3">
+            <span class="w-6 h-[1px] bg-teal-400/60"></span>
+            <span>REPRODUCTIVE MEDICINE &amp; MATERNAL-FETAL INTELLIGENCE</span>
           </div>
-          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.12]">
             Evidence-Based Decisions.<br />
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-teal-200 to-emerald-300">
+            <span class="font-editorial italic font-normal text-4xl sm:text-6xl text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-sky-200 to-teal-300">
               In Seconds, Not Hours.
             </span>
           </h1>
-          <p class="text-slate-300 text-xs sm:text-sm mt-3 leading-relaxed">
-            Built for Practicing Gynecologists &amp; IVF Specialists—synthesizing live global trials (ClinicalTrials.gov, CTRI India, ChiCTR, ANZCTR, EU-CTR) and Level-1 PubMed meta-analyses into instant bedside protocols.
+
+          <p class="text-slate-300/90 text-xs sm:text-sm mt-4 leading-relaxed max-w-xl font-normal">
+            An executive clinical intelligence terminal curated exclusively for Gynecologists &amp; IVF Specialists—synthesizing global trial registries and Level-1 PubMed evidence into instant bedside protocols.
           </p>
         </div>
 
-        <!-- Live Registry Coverage Strip -->
-        <div class="grid grid-cols-3 gap-2 sm:gap-4 mt-6 pt-5 border-t border-white/10 text-left">
-          <div>
-            <div class="text-xs sm:text-sm font-extrabold text-white">18+ Registries</div>
-            <div class="text-[11px] text-slate-400">NIH • CTRI • WHO ICTRP</div>
+        <!-- Glassmorphic Registry Architecture Strip -->
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-4 mt-8">
+          <div class="glass-stat rounded-2xl p-3 sm:p-4">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-sky-300 mb-0.5">Global Reach</div>
+            <div class="text-sm sm:text-base font-extrabold text-white">18+ Registries</div>
+            <div class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">NIH • CTRI • WHO ICTRP</div>
           </div>
-          <div>
-            <div class="text-xs sm:text-sm font-extrabold text-emerald-300">Level 1A / 1B</div>
-            <div class="text-[11px] text-slate-400">RCT &amp; Meta-Analysis Filter</div>
+          <div class="glass-stat rounded-2xl p-3 sm:p-4">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-amber-300 mb-0.5">Evidence Grade</div>
+            <div class="text-sm sm:text-base font-extrabold text-white">Level 1A / 1B</div>
+            <div class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">RCT &amp; Meta-Analysis</div>
           </div>
-          <div>
-            <div class="text-xs sm:text-sm font-extrabold text-sky-300">1-Tap CME Cards</div>
-            <div class="text-[11px] text-slate-400">Instant PNG &amp; Slide Export</div>
+          <div class="glass-stat rounded-2xl p-3 sm:p-4">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-300 mb-0.5">Chamber Export</div>
+            <div class="text-sm sm:text-base font-extrabold text-white">1-Tap CME</div>
+            <div class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">PNG Cards &amp; .RIS</div>
           </div>
         </div>
       </div>
     </header>
 
-    <main class="max-w-4xl w-full mx-auto px-4 sm:px-6 -mt-12 pb-14 flex-1 relative z-20">
-      
-      <!-- Doctor Chamber Personalization Bar -->
-      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-lg shadow-slate-900/5 border border-slate-200/90 flex items-center justify-between gap-3 mb-5">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-slate-900 text-amber-300 flex items-center justify-center font-extrabold text-sm shrink-0">
-            Dr
+    <!-- Overlapping Elevated Workspace -->
+    <main class="max-w-4xl w-full mx-auto px-4 sm:px-6 -mt-14 pb-16 flex-1 relative z-20">
+
+      <!-- Luxury Chamber Personalization Bar -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-lg shadow-slate-900/5 border border-slate-200/80 flex items-center justify-between gap-3 mb-6">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#061326] to-[#12335c] text-amber-200 border border-amber-300/30 flex items-center justify-center font-editorial italic text-xl shadow-xs shrink-0">
+            Dr.
           </div>
           <div>
-            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Your Clinical Chamber</div>
+            <div class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-400">Your Clinical Chamber</div>
             <div id="doctor-display" class="text-xs sm:text-sm font-bold text-slate-900 mt-0.5">
               Consultant OB/GYN &amp; IVF Specialist • <span class="text-teal-700 font-semibold">Live Global &amp; Indian Feed</span>
             </div>
           </div>
         </div>
-        <button onclick="openPersonalizeModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800 transition shrink-0">
-          ✎ Personalize
+        <button onclick="openPersonalizeModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-xs transition shrink-0">
+          <span>✎</span> <span>Personalize</span>
         </button>
       </div>
 
-      <!-- Featured Hero Module: Clinical Trials & Evidence Engine -->
-      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-7 shadow-xl shadow-slate-900/5 mb-6 relative overflow-hidden">
-        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-blue-700 via-teal-500 to-emerald-500"></div>
+      <!-- Flagship Module 1 Card (Active & Unlocked) -->
+      <div class="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 hero-card-glow mb-8 relative overflow-hidden">
+        <!-- Subtle top metallic accent -->
+        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 via-sky-500 to-teal-500"></div>
 
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold tracking-wider uppercase px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            LIVE &amp; ACTIVE MODULE
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="inline-flex items-center gap-2 text-[10px] font-extrabold tracking-[0.14em] uppercase px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/90">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+            MODULE 01 • LIVE &amp; ACTIVE
           </span>
-          <span class="text-xs font-bold text-slate-400">PubMed • ClinicalTrials.gov • CTRI</span>
+          <span class="text-[11px] font-bold text-slate-400 tracking-wide">
+            PubMed • ClinicalTrials.gov • CTRI • ChiCTR • ANZCTR
+          </span>
         </div>
 
-        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
-          OB/GYN &amp; IVF Clinical Trials &amp; Evidence Desk
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
+          Clinical Trials &amp; Evidence Desk
         </h2>
-        <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed max-w-2xl">
-          Search any molecule, dose, or clinical dilemma—or open 24 curated specialty briefings with patient selection criteria, dosing arms, p-value endpoints, PICO A vs B comparison, and instant PNG CME cards.
+        <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed max-w-2xl">
+          Interrogate global &amp; Indian clinical studies by molecule, dose, or clinical dilemma—with start-to-end patient selection criteria, dosing arms, p-value endpoints, PICO A vs B comparison, and instant CME graphic cards.
         </p>
 
-        <!-- One-Tap OPD Dilemma Launchers -->
-        <div class="mt-4 pt-4 border-t border-slate-100">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">
-            Instant OPD Evidence Launchers:
+        <!-- Curated 1-Tap OPD Dilemma Launchers -->
+        <div class="mt-5 pt-5 border-t border-slate-100">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-400">
+              1-Tap Clinical Briefings (24 Specialties Available Inside)
+            </span>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button onclick="launchBriefingFromHome('PCOS & Myo-Inositol')" class="bg-slate-50 hover:bg-sky-50 border border-slate-200 hover:border-sky-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 transition">
+            <button onclick="launchBriefingFromHome('PCOS & Myo-Inositol')" class="group bg-slate-50 hover:bg-[#071326] border border-slate-200/90 hover:border-[#071326] rounded-xl px-3.5 py-2 text-xs font-bold text-slate-800 hover:text-white transition">
               🧬 PCOS &amp; Myo-Inositol
             </button>
-            <button onclick="launchBriefingFromHome('Anemia & Lactoferrin')" class="bg-slate-50 hover:bg-sky-50 border border-slate-200 hover:border-sky-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 transition">
+            <button onclick="launchBriefingFromHome('Anemia & Lactoferrin')" class="group bg-slate-50 hover:bg-[#071326] border border-slate-200/90 hover:border-[#071326] rounded-xl px-3.5 py-2 text-xs font-bold text-slate-800 hover:text-white transition">
               🩸 Anemia &amp; Lactoferrin
             </button>
-            <button onclick="launchBriefingFromHome('IVF Luteal Support')" class="bg-slate-50 hover:bg-sky-50 border border-slate-200 hover:border-sky-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 transition">
+            <button onclick="launchBriefingFromHome('IVF Luteal Support')" class="group bg-slate-50 hover:bg-[#071326] border border-slate-200/90 hover:border-[#071326] rounded-xl px-3.5 py-2 text-xs font-bold text-slate-800 hover:text-white transition">
               🔬 IVF Luteal Support
             </button>
-            <button onclick="launchBriefingFromHome('Diminished Ovarian Reserve (DOR)')" class="bg-slate-50 hover:bg-sky-50 border border-slate-200 hover:border-sky-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 transition">
+            <button onclick="launchBriefingFromHome('Diminished Ovarian Reserve (DOR)')" class="group bg-slate-50 hover:bg-[#071326] border border-slate-200/90 hover:border-[#071326] rounded-xl px-3.5 py-2 text-xs font-bold text-slate-800 hover:text-white transition">
               🥚 DOR &amp; POSEIDON
             </button>
-            <button onclick="launchBriefingFromHome('Recurrent Implantation Failure (RIF)')" class="bg-slate-50 hover:bg-sky-50 border border-slate-200 hover:border-sky-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 transition">
+            <button onclick="launchBriefingFromHome('Recurrent Implantation Failure (RIF)')" class="group bg-slate-50 hover:bg-[#071326] border border-slate-200/90 hover:border-[#071326] rounded-xl px-3.5 py-2 text-xs font-bold text-slate-800 hover:text-white transition">
               🎯 RIF Endometrium
             </button>
           </div>
         </div>
 
-        <button onclick="openEvidenceDesk()" class="mt-6 w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-[#091e36] via-[#0e345e] to-teal-700 hover:opacity-95 text-white font-extrabold text-sm sm:text-base flex items-center justify-between shadow-md transition">
-          <span>Enter Clinical Evidence Desk</span>
-          <span class="bg-white/15 px-3 py-1 rounded-lg text-xs font-bold">Open Trials →</span>
+        <!-- Primary Luxury Action Bar -->
+        <button onclick="openEvidenceDesk()" class="cta-luxury mt-7 w-full py-4 px-6 rounded-2xl text-white font-extrabold text-sm sm:text-base flex items-center justify-between transition duration-200">
+          <div class="flex items-center gap-2.5">
+            <span>Enter Clinical Evidence Desk</span>
+          </div>
+          <span class="bg-white/15 border border-white/20 px-3.5 py-1.5 rounded-xl text-xs font-bold tracking-wide">
+            Open Trials →
+          </span>
         </button>
       </div>
 
-      <!-- Upcoming Workstation Suite (Clean Roadmap Cards) -->
-      <div class="mb-2 px-1 flex items-center justify-between">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Upcoming Clinical Suite Modules</span>
-        <span class="text-[11px] text-slate-400">Phase 2 Rollout</span>
+      <!-- Upcoming Suite Roadmap (Modules 2, 3, 4 Locked as Coming Soon) -->
+      <div class="mb-3 px-1 flex items-center justify-between">
+        <span class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-slate-500">
+          Meditrue 360™ Suite Roadmap
+        </span>
+        <span class="text-[11px] font-semibold text-slate-400">Releasing in Upcoming Phases</span>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-        <div class="bg-white/90 rounded-2xl border border-slate-200/90 p-4 flex flex-col justify-between">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white/85 rounded-2xl border border-slate-200/90 p-5 flex flex-col justify-between shadow-2xs">
           <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-sky-50 text-sky-700">Module 2</span>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Coming Soon</span>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600">Module 02</span>
+              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Coming Soon</span>
             </div>
-            <h3 class="text-sm font-extrabold text-slate-900">IVF &amp; OB/GYN Calculators</h3>
-            <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-              POSEIDON, Gardner blastocyst, β-hCG doubling, WHO 6th semen, CRL/EDD &amp; Ganzoni iron deficit.
+            <h3 class="text-base font-extrabold text-slate-900">IVF &amp; OB/GYN Calculators</h3>
+            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+              POSEIDON stratification, Gardner blastocyst grading, β-hCG doubling, WHO 6th semen, CRL/EDD &amp; Ganzoni deficit.
             </p>
           </div>
         </div>
 
-        <div class="bg-white/90 rounded-2xl border border-slate-200/90 p-4 flex flex-col justify-between">
+        <div class="bg-white/85 rounded-2xl border border-slate-200/90 p-5 flex flex-col justify-between shadow-2xs">
           <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">Module 3</span>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Coming Soon</span>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600">Module 03</span>
+              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Coming Soon</span>
             </div>
-            <h3 class="text-sm font-extrabold text-slate-900">Multilingual Diet Portal</h3>
-            <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-              Trimester-wise pregnancy, PCOS, GDM &amp; anemia Indian meal plans in English, Marathi &amp; Hindi.
+            <h3 class="text-base font-extrabold text-slate-900">Multilingual Diet Portal</h3>
+            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+              Trimester-specific pregnancy, PCOS, GDM &amp; low-Hb Indian meal plans in English, Marathi &amp; Hindi.
             </p>
           </div>
         </div>
 
-        <div class="bg-white/90 rounded-2xl border border-slate-200/90 p-4 flex flex-col justify-between">
+        <div class="bg-white/85 rounded-2xl border border-slate-200/90 p-5 flex flex-col justify-between shadow-2xs">
           <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">Module 4</span>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Coming Soon</span>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600">Module 04</span>
+              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Coming Soon</span>
             </div>
-            <h3 class="text-sm font-extrabold text-slate-900">ANC &amp; Clinic Manager</h3>
-            <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-              Antenatal scan &amp; vaccine timelines, EDD tracker, and clinic-branded patient handouts.
+            <h3 class="text-base font-extrabold text-slate-900">ANC &amp; Clinic Manager</h3>
+            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+              Antenatal scan &amp; vaccine schedules, EDD tracking, and clinic-branded patient education handouts.
             </p>
           </div>
         </div>
@@ -232,13 +287,13 @@
 
   <!-- ==================== 2. OB/GYN & IVF CLINICAL EVIDENCE DESK ==================== -->
   <div id="evidence-desk" class="hidden flex-1 flex flex-col">
-    <header class="obsidian-hero text-white pt-3.5 pb-6 px-4 sm:px-6 shadow-md">
+    <header class="ultra-obsidian text-white pt-3.5 pb-6 px-4 sm:px-6 shadow-md">
       <div class="max-w-4xl mx-auto">
         <div class="flex items-center justify-between text-xs pb-3 mb-3 border-b border-white/10">
           <button onclick="backToHome()" class="text-emerald-300 hover:text-emerald-200 font-bold flex items-center gap-1">
             ← Meditrue 360™ Home
           </button>
-          <span class="gold-badge text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">⚡ PRECISION CLINICAL SEARCH</span>
+          <span class="champagne-pill text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">⚡ PRECISION CLINICAL SEARCH</span>
         </div>
 
         <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
@@ -282,7 +337,7 @@
         
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div class="flex gap-2">
-            <button id="btn-mode-std" onclick="setSearchMode('standard')" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#091e36] text-white transition">
+            <button id="btn-mode-std" onclick="setSearchMode('standard')" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#071326] text-white transition">
               Standard Search
             </button>
             <button id="btn-mode-pico" onclick="setSearchMode('pico')" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100 transition">
@@ -314,7 +369,7 @@
             <input type="text" id="pico-b" placeholder="Arm B (e.g., Ferrous Sulfate)" class="px-3 py-2 border border-slate-300 rounded-lg text-xs bg-white" />
             <input type="text" id="pico-cond" placeholder="Condition (e.g., Pregnancy Anemia)" class="px-3 py-2 border border-slate-300 rounded-lg text-xs bg-white" />
           </div>
-          <button onclick="state.activeBriefing = null; executeEvidenceSearch();" class="w-full py-2 bg-[#091e36] text-white font-bold text-xs rounded-lg">
+          <button onclick="state.activeBriefing = null; executeEvidenceSearch();" class="w-full py-2 bg-[#071326] text-white font-bold text-xs rounded-lg">
             Run Head-to-Head A vs B Evidence Search
           </button>
         </div>
@@ -370,7 +425,7 @@
       <div id="results-anchor" class="mb-3 px-1">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div id="registry-count-label" class="text-xs sm:text-sm font-extrabold text-slate-800">Live Global &amp; Indian Evidence Feed</div>
-          <button onclick="openCompareDrawer()" id="compare-tray-btn" class="hidden text-xs font-bold bg-[#091e36] text-white px-3 py-1 rounded-full">
+          <button onclick="openCompareDrawer()" id="compare-tray-btn" class="hidden text-xs font-bold bg-[#071326] text-white px-3 py-1 rounded-full">
             Compare Selected (<span id="compare-count">0</span>)
           </button>
         </div>
@@ -382,7 +437,7 @@
 
   <!-- ==================== 3. FULL-PAGE CLINICAL TRIAL & MANUSCRIPT READER ==================== -->
   <div id="full-reader-page" class="hidden flex-1 flex flex-col bg-slate-100">
-    <header class="obsidian-hero text-white px-4 py-3.5 sticky top-0 z-40 shadow-md">
+    <header class="ultra-obsidian text-white px-4 py-3.5 sticky top-0 z-40 shadow-md">
       <div class="max-w-4xl mx-auto flex items-center justify-between gap-2">
         <button onclick="closeFullReader()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs transition">
           ← Back to Trials
@@ -402,7 +457,7 @@
   <!-- ==================== MODALS ==================== -->
   <div id="personalize-modal" class="fixed inset-0 bg-slate-900/60 z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
-      <h3 class="text-lg font-extrabold text-slate-900">Personalize Your Workstation</h3>
+      <h3 class="text-lg font-extrabold text-slate-900">Personalize Your Clinical Chamber</h3>
       <p class="text-xs text-slate-500 mt-1 mb-4">Your name appears on your chamber header and generated CME Visual Cards (saved locally on your device).</p>
       <div class="space-y-3 text-sm">
         <div>
@@ -416,14 +471,14 @@
       </div>
       <div class="mt-5 flex justify-end gap-2">
         <button onclick="closePersonalizeModal()" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">Cancel</button>
-        <button onclick="saveDoctorProfile()" class="px-4 py-2 text-xs font-bold bg-[#091e36] text-white rounded-xl">Save</button>
+        <button onclick="saveDoctorProfile()" class="px-4 py-2 text-xs font-bold bg-[#071326] text-white rounded-xl">Save</button>
       </div>
     </div>
   </div>
 
   <div id="detail-modal" class="fixed inset-0 bg-slate-900/70 z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-[#091e36] text-white">
+      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-[#071326] text-white">
         <div id="detail-badges" class="flex flex-wrap items-center gap-1.5"></div>
         <button onclick="closeDetailModal()" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold text-white">
           ✕ Close
@@ -443,7 +498,7 @@
 
   <div id="cme-image-modal" class="fixed inset-0 bg-slate-900/80 z-50 hidden flex items-center justify-center p-3 sm:p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full flex flex-col shadow-2xl overflow-hidden">
-      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-[#091e36] text-white">
+      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-[#071326] text-white">
         <span class="font-extrabold text-sm">Visual CME Evidence Card</span>
         <button onclick="document.getElementById('cme-image-modal').classList.add('hidden')" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold text-white">
           ✕ Close
@@ -469,7 +524,7 @@
 
   <div id="compare-modal" class="fixed inset-0 bg-slate-900/65 z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-[#091e36] text-white">
+      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-[#071326] text-white">
         <span class="font-bold text-sm">⇄ Head-to-Head Evidence Comparison</span>
         <button onclick="document.getElementById('compare-modal').classList.add('hidden')" class="text-slate-300 hover:text-white text-2xl leading-none">&times;</button>
       </div>
@@ -477,8 +532,8 @@
     </div>
   </div>
 
-  <footer class="bg-white border-t border-slate-200 py-4 text-center text-[11px] text-slate-500">
-    Meditrue 360™ • Scientific Evidence Desk • OB/GYN, IVF &amp; Infertility Clinical Intelligence.
+  <footer class="bg-white border-t border-slate-200 py-5 text-center text-[11px] text-slate-500">
+    <span class="font-bold text-slate-700">Meditrue 360™</span> • By Meditrue Pharmaceuticals • Executive OB/GYN &amp; IVF Clinical Evidence Workstation.
   </footer>
 
   <script>
@@ -817,12 +872,12 @@
       const stdBtn = document.getElementById('btn-mode-std');
       const picoBtn = document.getElementById('btn-mode-pico');
       if (mode === 'standard') {
-        stdBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#091e36] text-white transition';
+        stdBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#071326] text-white transition';
         picoBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-50 text-slate-700 border border-slate-200 transition';
         document.getElementById('standard-search-box').classList.remove('hidden');
         document.getElementById('pico-search-box').classList.add('hidden');
       } else {
-        picoBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#091e36] text-white transition';
+        picoBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#071326] text-white transition';
         stdBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-50 text-slate-700 border border-slate-200 transition';
         document.getElementById('pico-search-box').classList.remove('hidden');
         document.getElementById('standard-search-box').classList.add('hidden');
@@ -1142,7 +1197,7 @@
           <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs hover:shadow-md transition">
             <div class="flex items-center justify-between gap-2 mb-2.5">
               <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-md bg-[#091e36] text-white">
+                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-md bg-[#071326] text-white">
                   ${item.year}
                 </span>
                 <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200">
@@ -1246,7 +1301,7 @@
 
           blocks.push(`
             <div class="p-3.5 rounded-xl border ${accent}">
-              <div class="text-[11px] font-extrabold tracking-wider text-[#091e36] mb-1">${heading}</div>
+              <div class="text-[11px] font-extrabold tracking-wider text-[#071326] mb-1">${heading}</div>
               <p class="text-xs sm:text-sm leading-relaxed text-slate-800">${content}</p>
             </div>
           `);
@@ -1299,7 +1354,7 @@
 
           const armsHtml = (p.armsInterventionsModule?.armGroups || []).map(a => `
             <div class="p-4 bg-blue-50/50 rounded-xl border border-blue-200">
-              <div class="font-extrabold text-[#091e36] text-xs sm:text-sm">${a.label} <span class="text-[11px] font-semibold text-blue-700">(${a.type || 'Study Arm'})</span></div>
+              <div class="font-extrabold text-[#071326] text-xs sm:text-sm">${a.label} <span class="text-[11px] font-semibold text-blue-700">(${a.type || 'Study Arm'})</span></div>
               <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">${a.description || 'Intervention arm details as per protocol.'}</p>
             </div>
           `).join('') || '<p class="text-xs text-slate-500">Observational / Single-group cohort.</p>';
@@ -1337,7 +1392,7 @@
           body.innerHTML = `
             <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
               <div class="flex flex-wrap items-center gap-2 mb-2.5">
-                <span class="text-xs font-extrabold px-2.5 py-1 rounded-md bg-[#091e36] text-white">${item.uid}</span>
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-md bg-[#071326] text-white">${item.uid}</span>
                 <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-900">${status}</span>
                 <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-amber-100 text-amber-900">${item.level}</span>
               </div>
@@ -1361,7 +1416,7 @@
             </div>
 
             <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-              <h2 class="text-sm font-extrabold uppercase tracking-wider text-[#091e36] mb-3">2. What This Trial Did: Study Arms &amp; Dosing Regimens</h2>
+              <h2 class="text-sm font-extrabold uppercase tracking-wider text-[#071326] mb-3">2. What This Trial Did: Study Arms &amp; Dosing Regimens</h2>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">${armsHtml}</div>
               <div class="space-y-2">${interventionsHtml}</div>
             </div>
@@ -1389,7 +1444,7 @@
             <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
               <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-700 mb-2">5. Study Sites &amp; Official Registry Verification</h2>
               <pre class="whitespace-pre-wrap font-sans text-xs bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-slate-700 max-h-56 overflow-y-auto mb-3">${locations}</pre>
-              <a href="${item.url}" target="_blank" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#091e36] text-white font-bold text-xs">
+              <a href="${item.url}" target="_blank" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#071326] text-white font-bold text-xs">
                 Open Official ClinicalTrials.gov Record ↗
               </a>
             </div>
@@ -1434,7 +1489,7 @@
                     if (!paras) return '';
                     return `
                       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-                        <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#091e36] mb-2.5 pb-2 border-b border-slate-100">
+                        <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#071326] mb-2.5 pb-2 border-b border-slate-100">
                           ${heading}
                         </h3>
                         <p class="text-xs sm:text-sm leading-relaxed whitespace-pre-line text-slate-800">${paras}</p>
@@ -1488,7 +1543,7 @@
       body.innerHTML = `
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
           <div class="flex flex-wrap items-center gap-2 mb-2.5">
-            <span class="text-xs font-extrabold px-2.5 py-1 rounded-md bg-[#091e36] text-white">${item.uid}</span>
+            <span class="text-xs font-extrabold px-2.5 py-1 rounded-md bg-[#071326] text-white">${item.uid}</span>
             <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-amber-100 text-amber-900">${item.level} • ${item.year}</span>
             <span class="text-xs font-bold px-2.5 py-1 rounded-md ${fullTextSectionsHtml ? 'bg-emerald-100 text-emerald-900' : 'bg-slate-100 text-slate-700'}">
               ${fullTextSectionsHtml ? '✓ Full-Text Manuscript Loaded' : 'Structured Abstract Record'}
@@ -1516,7 +1571,7 @@
         </div>
 
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-          <h2 class="text-sm font-extrabold uppercase tracking-wider text-[#091e36] mb-3">
+          <h2 class="text-sm font-extrabold uppercase tracking-wider text-[#071326] mb-3">
             Start-to-End Study Breakdown (Background • Selection &amp; Methods • Results • Conclusion)
           </h2>
           ${parseStructuredAbstractSections(fullAbstract)}
@@ -1534,7 +1589,7 @@
 
         <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-2">
           <span class="text-xs text-slate-600">Want to view figures, tables, or PDF on the publisher portal?</span>
-          <a href="${item.url}" target="_blank" class="px-4 py-2 rounded-xl bg-[#091e36] text-white font-bold text-xs">
+          <a href="${item.url}" target="_blank" class="px-4 py-2 rounded-xl bg-[#071326] text-white font-bold text-xs">
             Open Original Publisher / PubMed Page ↗
           </a>
         </div>
@@ -1644,8 +1699,8 @@
       ctx.fillRect(0, 0, 1080, 1280);
 
       const grad = ctx.createLinearGradient(0, 0, 1080, 235);
-      grad.addColorStop(0, '#040d1a');
-      grad.addColorStop(1, '#0d2d4d');
+      grad.addColorStop(0, '#020611');
+      grad.addColorStop(1, '#0b223d');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, 1080, 235);
 

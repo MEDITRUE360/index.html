@@ -1,6 +1,6 @@
 {
-  "last_updated": "2026-12-12 13:49 UTC",
-  "total_indexed": 86,
+  "last_updated": "2026-12-12 16:31 UTC",
+  "total_indexed": 83,
   "trials": [
     {
       "uid": "PMID-43109901",
@@ -108,6 +108,27 @@
       "source": "PACTR (Pan-African)"
     },
     {
+      "uid": "PMID-43161962",
+      "pmid": "43161962",
+      "year": "2026",
+      "level": "Clinical Study",
+      "cohortDesign": "Clinical Trial Cohort",
+      "badges": [
+        "PubMed / PMC",
+        "Global",
+        "Published"
+      ],
+      "title": "Early intervention in endometriosis: Established benefits and potential for disease modification-A state-of-the-art review.",
+      "journal": "PubMed / PMC",
+      "authors": "Stuart A et al.",
+      "statEndpoints": "Despite this, diagnostic delays of 4-11 years are common, during which time patients may experience disease progression, pain chronification, fertility compromise, and accumulation of systemic comorbidities.",
+      "outcomeHighlight": "While direct, high-quality evidence demonstrating that early treatment prevents progression from superficial to deep infiltrating disease remains limited, the convergence of cross-sectional epidemiologic data, neuroscience, molecu",
+      "abstractExcerpt": "Endometriosis affects approximately 10% of reproductive-age women and is a chronic condition with heterogeneous trajectories, including progression in some patients and symptom onset frequently in adolescence. Despite this, diagnostic delays of 4-11 years are common, during which time patients may experience disease progression, pain chronification, fertility compromise, and accumulation of systemic comorbidities. This state-of-the-art review evaluates natural history, pain chronification, medical and surgical management, fertility, surgical complexity, and the consequences of diagnostic delay. While direct, high-quality evidence demonstratin",
+      "url": "https://europepmc.org/article/MED/43161962",
+      "country": "Global",
+      "source": "PubMed / PMC"
+    },
+    {
       "uid": "PMID-PPR1388222",
       "pmid": "",
       "year": "2026",
@@ -125,6 +146,27 @@
       "outcomeHighlight": "EACPP cannot be explained solely by lesion extent. An integrated neuroimmune–central sensitization–myofascial framework may support individualized multidisciplinary care. Longitudinal studies and adequately powered trials using st",
       "abstractExcerpt": "Background: /Objectives: Endometriosis-associated chronic pelvic pain (EACPP) is heterogeneous, and symptom severity is not reliably predicted by lesion extent. Pain may involve peripheral neuroinflammation, altered central nociceptive processing, and pelvic floor myofascial dysfunction. This narrative review summarizes evidence on these mechanisms and clinical implications. Materials and Methods: PubMed/MEDLINE, Scopus, Web of Science Core Collection, and Google Scholar were searched for 1 January 2010–1 December 2026. Search terms addressed endometriosis, chronic pelvic pain, neuroinflammation, sensitization, neuroangiogenesis, nerve growth",
       "url": "https://europepmc.org/article/PPR/PPR1388222",
+      "country": "Global",
+      "source": "PubMed / PMC"
+    },
+    {
+      "uid": "PMID-43161838",
+      "pmid": "43161838",
+      "year": "2026",
+      "level": "Clinical Study",
+      "cohortDesign": "Clinical Trial Cohort",
+      "badges": [
+        "PubMed / PMC",
+        "Global",
+        "Published"
+      ],
+      "title": "Cardiometabolic phenotypes of gestational diabetes and associations with fetal growth and pregnancy outcomes: a two-cohort study.",
+      "journal": "PubMed / PMC",
+      "authors": "Wang Y et al.",
+      "statEndpoints": "Phenotype 2 was associated with higher odds of large-for-gestational-age (LGA) birth (adjusted odds ratio [aOR] 3.31, 95% CI: 1.25-8.72) and cesarean delivery (aOR 1.72, 95% CI: 1.15-2.56). Phenotype 3 was associated with higher o",
+      "outcomeHighlight": "Routinely available glycemic and cardiometabolic markers identified reproducible GDM phenotypes associated with distinct fetal growth patterns and pregnancy risks. These findings support phenotype-based characterisation as a frame",
+      "abstractExcerpt": "Background Gestational diabetes mellitus (GDM) is characterized by substantial cardiometabolic heterogeneity that may not be fully captured by oral glucose tolerance test (OGTT) thresholds alone. We aimed to identify reproducible GDM phenotypes using routinely available glycemic and cardiometabolic markers and examine their associations with fetal growth and pregnancy outcomes. Methods We included 860 women with singleton pregnancies and GDM in a retrospective discovery cohort in Chongqing and 897 women in a prospective external validation cohort in Shanghai. K-medoids clustering incorporated fasting, 1-h, and 2-h OGTT glucose, maternal age, ",
+      "url": "https://europepmc.org/article/MED/43161838",
       "country": "Global",
       "source": "PubMed / PMC"
     },
@@ -251,6 +293,27 @@
       "outcomeHighlight": "Pregnancy and live-birth rates after niche repair are reported consistently across this literature, but study-level rates span 33.3-100%, and only three of the 22 studies included a non-operated comparison group; the figures descr",
       "abstractExcerpt": "Background/Objectives: Post-cesarean uterine niches (isthmoceles) are linked to secondary infertility, and surgical repair is increasingly offered, but the evidence is heterogeneous. This scoping review maps the available evidence on reproductive outcomes after niche repair in infertile women. Methods: Following PRISMA-ScR, PubMed/MEDLINE, Scopus, and CENTRAL were searched for English-language articles published 2000-September 2026, supplemented by reference-list screening. Twenty-two studies were included. Outcomes were charted for the infertile subgroup of each study and are reported as crude counts, with the median and range of the study-l",
       "url": "https://europepmc.org/article/MED/43175555",
+      "country": "Global",
+      "source": "PubMed / PMC"
+    },
+    {
+      "uid": "PMID-43169747",
+      "pmid": "43169747",
+      "year": "2026",
+      "level": "Clinical Study",
+      "cohortDesign": "Clinical Trial Cohort",
+      "badges": [
+        "PubMed / PMC",
+        "Global",
+        "Published"
+      ],
+      "title": "Proximal Renal Tubulopathy Associated With Tenofovir Disoproxil Fumarate in Pregnancy: A Case of Fanconi Syndrome in a Woman Living With HIV.",
+      "journal": "PubMed / PMC",
+      "authors": "Bridglal RM et al.",
+      "statEndpoints": "We present the case of a 32-year-old primigravida with perinatally acquired HIV, maintained on long-term TDF, emtricitabine (FTC), and efavirenz (EFZ) therapy with sustained viral suppression, who presented in the early third trimester with reduced fetal movements, generalized muscle weakness, polyuria, polydipsia and long-bone pain.",
+      "outcomeHighlight": "This case highlights the importance of recognizing antiretroviral-associated proximal tubular toxicity during pregnancy and demonstrates the value of early diagnosis, multidisciplinary management, and continued renal surveillance ",
+      "abstractExcerpt": "Tenofovir disoproxil fumarate (TDF) is a widely prescribed antiretroviral agent for the management of human immunodeficiency virus (HIV) infection; however, its association with proximal renal tubular dysfunction and Fanconi syndrome represents a potentially serious complication. We present the case of a 32-year-old primigravida with perinatally acquired HIV, maintained on long-term TDF, emtricitabine (FTC), and efavirenz (EFZ) therapy with sustained viral suppression, who presented in the early third trimester with reduced fetal movements, generalized muscle weakness, polyuria, polydipsia and long-bone pain. Biochemical investigations demons",
+      "url": "https://europepmc.org/article/MED/43169747",
       "country": "Global",
       "source": "PubMed / PMC"
     },
@@ -612,6 +675,27 @@
       "source": "PubMed / PMC"
     },
     {
+      "uid": "PMID-43162528",
+      "pmid": "43162528",
+      "year": "2026",
+      "level": "Clinical Study",
+      "cohortDesign": "Clinical Trial Cohort",
+      "badges": [
+        "PubMed / PMC",
+        "Global",
+        "Published"
+      ],
+      "title": "Maternal docosahexaenoic acid-containing phospholipid synthesis during pregnancy influences anxiety-related behavior.",
+      "journal": "PubMed / PMC",
+      "authors": "Kanatani A et al.",
+      "statEndpoints": "Maternal DHA supply at distinct developmental stages may differentially influence long-term brain function.",
+      "outcomeHighlight": "These findings highlight the importance of maternal DHA-PL synthesis during fetal development for long-term behavioral outcomes and suggest that maternal DHA-PL metabolism during pregnancy may be relevant to strategies supporting ",
+      "abstractExcerpt": "Mothers provide essential nutrients, including docosahexaenoic acid (DHA), to their offspring during the perinatal period. Maternal DHA supply at distinct developmental stages may differentially influence long-term brain function. Using mice lacking 1-acyl- sn -glycerol-3-phosphate acyltransferase 3 ( Agpat3 ), which encodes an enzyme involved in the synthesis of DHA-containing phospholipids (DHA-PLs), we found that maternal DHA-PL synthesis contributes to offspring DHA supply during fetal development but not infancy. Manipulating DHA-PL supply during fetal and postnatal periods revealed that fetal, but not postnatal, DHA-PL insufficiency alt",
+      "url": "https://europepmc.org/article/MED/43162528",
+      "country": "Global",
+      "source": "PubMed / PMC"
+    },
+    {
       "uid": "PMID-43159771",
       "pmid": "43159771",
       "year": "2026",
@@ -864,6 +948,27 @@
       "source": "PubMed / PMC"
     },
     {
+      "uid": "PMID-43164034",
+      "pmid": "43164034",
+      "year": "2026",
+      "level": "Clinical Study",
+      "cohortDesign": "Clinical Trial Cohort",
+      "badges": [
+        "PubMed / PMC",
+        "Global",
+        "Published"
+      ],
+      "title": "Pregnancy-associated descending necrotizing mediastinitis: a scoping review with an illustrative institutional case.",
+      "journal": "PubMed / PMC",
+      "authors": "Ionescu C et al.",
+      "statEndpoints": "During pregnancy, maternal critical illness, urgent surgical decision-making, antimicrobial selection, and fetal considerations converge in a time-sensitive setting.",
+      "outcomeHighlight": "The evidence base is too sparse for quantitative synthesis. The mapped literature and the illustrative case support early CT-based diagnosis, anatomically tailored source control, serial reassessment, and sustained multidisciplina",
+      "abstractExcerpt": "Background Descending necrotizing mediastinitis (DNM) is a rare but life-threatening complication of deep neck infection that spreads along the cervical fascial planes into the mediastinum. During pregnancy, maternal critical illness, urgent surgical decision-making, antimicrobial selection, and fetal considerations converge in a time-sensitive setting. We aimed to map the published evidence on pregnancy-associated DNM and to contextualize it through an illustrative institutional case. Methods We performed a preferred reporting items for systematic reviews and meta-analyses extension for scoping reviews-informed scoping review of PubMed/MEDLI",
+      "url": "https://europepmc.org/article/MED/43164034",
+      "country": "Global",
+      "source": "PubMed / PMC"
+    },
+    {
       "uid": "PMID-43141927",
       "pmid": "43141927",
       "year": "2026",
@@ -1028,174 +1133,6 @@
       "outcomeHighlight": "APRI may be a useful adjunct in the assessment of ICP, but current evidence is insufficient to support its routine clinical use. Serum bile acid measurement remains essential, and prospective multicenter studies are needed to vali",
       "abstractExcerpt": "Background Intrahepatic cholestasis of pregnancy (ICP) carries risks, but bile acid testing may be delayed or unavailable. The aspartate aminotransferase-to-platelet ratio index (APRI), derived from routine blood tests, may support ICP assessment. Objective To assess APRI's diagnostic and predictive performance for ICP and its ability to distinguish severity during pregnancy. Methods We conducted a PRISMA-DTA-guided systematic review and diagnostic test accuracy meta-analysis. PubMed, Embase, Web of Science, and Scopus were searched from inception to 6 June 2026. Studies evaluating APRI in pregnant women with suspected or confirmed ICP were i",
       "url": "https://europepmc.org/article/MED/43126029",
-      "country": "Global",
-      "source": "PubMed / PMC"
-    },
-    {
-      "uid": "PMID-43122266",
-      "pmid": "43122266",
-      "year": "2026",
-      "level": "Clinical Study",
-      "cohortDesign": "Clinical Trial Cohort",
-      "badges": [
-        "PubMed / PMC",
-        "Global",
-        "Published"
-      ],
-      "title": "Association of a Composite Metabolic-Inflammatory Index with Preeclampsia and Its Clinical Subtypes: A Retrospective Cohort Study.",
-      "journal": "PubMed / PMC",
-      "authors": "Yin S et al.",
-      "statEndpoints": "In the fully adjusted binary logistic regression model, each 1-SD increase in MII was associated with greater odds of overall PE (OR = 2.018, 95% CI: 1.802-2.261). Multinomial logistic regression yielded corresponding ORs of 1.888",
-      "outcomeHighlight": "Higher mid-pregnancy MII was associated with greater odds of PE and both severity subtypes. Integrating metabolic and inflammatory information may provide additional insight into the heterogeneity of PE.",
-      "abstractExcerpt": "Objective To examine the association of a composite metabolic-inflammatory index (MII), derived from the standardized values of the atherogenic index of plasma (AIP) and systemic inflammation response index (SIRI), with preeclampsia (PE) and its clinical severity subtypes. Methods This retrospective cohort study included 4186 singleton pregnancies, including 389 PE cases (296 PE without severe features [PE-NSF] and 93 PE with severe features [PE-SF]). MII was assessed at 20-24 weeks of gestation. Multivariable binary and multinomial logistic regression, sensitivity and subgroup analyses, restricted cubic splines, component-specific analyses, ",
-      "url": "https://europepmc.org/article/MED/43122266",
-      "country": "Global",
-      "source": "PubMed / PMC"
-    },
-    {
-      "uid": "PMID-43122252",
-      "pmid": "43122252",
-      "year": "2026",
-      "level": "Clinical Study",
-      "cohortDesign": "Clinical Trial Cohort",
-      "badges": [
-        "PubMed / PMC",
-        "Global",
-        "Published"
-      ],
-      "title": "Data-Driven Subtypes and Candidate Endotypes of Polycystic Ovary Syndrome: Implications for Infertility, Pregnancy, and Metabolic Risk.",
-      "journal": "PubMed / PMC",
-      "authors": "Liu Y et al.",
-      "statEndpoints": "Rotterdam phenotypes describe diagnostic features but do not establish biologically distinct patient groups or reliably predict individual outcomes.",
-      "outcomeHighlight": "Current PCOS classifications are best regarded as data-driven subtypes, with preliminary biological findings supporting candidate-endotype hypotheses in selected studies. None has yet achieved validated mechanistic endotype status",
-      "abstractExcerpt": "Background Polycystic ovary syndrome (PCOS) exhibits substantial reproductive and metabolic heterogeneity. Rotterdam phenotypes describe diagnostic features but do not establish biologically distinct patient groups or reliably predict individual outcomes. Objective To critically evaluate data-driven PCOS subtypes, their biological support, and their implications for infertility, pregnancy, and metabolic risk. Methods This structured narrative review searched PubMed/MEDLINE, Embase, Web of Science Core Collection, and Scopus through October 31, 2026. Eight principal studies employing patient-level unsupervised classification, with clustering s",
-      "url": "https://europepmc.org/article/MED/43122252",
-      "country": "Global",
-      "source": "PubMed / PMC"
-    },
-    {
-      "uid": "PMID-43103492",
-      "pmid": "43103492",
-      "year": "2026",
-      "level": "Level 1A • Meta-Analysis",
-      "cohortDesign": "Published Systematic Cohort",
-      "badges": [
-        "PubMed / PMC",
-        "Global",
-        "Published"
-      ],
-      "title": "Maternal mid upper arm circumference during pregnancy and neonatal outcomes in low- and middle-income countries: a systematic review and meta-analysis.",
-      "journal": "PubMed / PMC",
-      "authors": "Zeid BA et al.",
-      "statEndpoints": "However, the optimal MUAC threshold associated with the lowest risk of adverse neonatal outcomes remains unclear.",
-      "outcomeHighlight": "MUAC cut-offs, neonatal outcomes, and measures of association varied substantially across studies, though MUAC Statement of significance This systematic review and meta-analysis provides an up-to-date comprehensive synthesis of ma",
-      "abstractExcerpt": "Background Mid-upper arm circumference (MUAC) is a simple, low-cost measure widely used in low- and middle-income countries (LMICs) to detect maternal undernutrition, a major risk factor for adverse birth outcomes. However, the optimal MUAC threshold associated with the lowest risk of adverse neonatal outcomes remains unclear. Objective This study aims to synthesize the evidence on the association between maternal MUAC during pregnancy and adverse neonatal outcomes. Methods We systematically searched seven databases through August 2025 for longitudinal studies from LMICs reporting associations between maternal MUAC in pregnancy and at least o",
-      "url": "https://europepmc.org/article/MED/43103492",
-      "country": "Global",
-      "source": "PubMed / PMC"
-    },
-    {
-      "uid": "PMID-43102370",
-      "pmid": "43102370",
-      "year": "2026",
-      "level": "Clinical Study",
-      "cohortDesign": "Clinical Trial Cohort",
-      "badges": [
-        "PubMed / PMC",
-        "Global",
-        "Published"
-      ],
-      "title": "Is there a need for diabetes screening after overt diabetes in pregnancy? A retrospective cohort analysis.",
-      "journal": "PubMed / PMC",
-      "authors": "Panaro PDC et al.",
-      "statEndpoints": "Subjects and methods This retrospective cohort study evaluated pregnant women with hyperglycemia who attended a public hospital from 2015 to 2021.",
-      "outcomeHighlight": "Approximately 30% of women with OD who were evaluated up to two years postpartum did not develop diabetes mellitus, demonstrating that OD during pregnancy does not necessarily indicate persistent diabetes outside the gestational p",
-      "abstractExcerpt": "Objective To evaluate the practical application of the International Association of Diabetes and Pregnancy Study Group criteria for overt diabetes (OD) in pregnancy and its association with postpartum glycemic status. Subjects and methods This retrospective cohort study evaluated pregnant women with hyperglycemia who attended a public hospital from 2015 to 2021. Of these, 111 patients had OD and 116 had GDM. Women with OD were followed for up to two years postpartum, with data collected on age, education, weight, family and obstetric history, and postpartum 75-g oral glucose load results. These were compared to women with GDM, matched for car",
-      "url": "https://europepmc.org/article/MED/43102370",
-      "country": "Global",
-      "source": "PubMed / PMC"
-    },
-    {
-      "uid": "PMID-43102022",
-      "pmid": "43102022",
-      "year": "2026",
-      "level": "Level 1A • Meta-Analysis",
-      "cohortDesign": "Published Systematic Cohort",
-      "badges": [
-        "PubMed / PMC",
-        "Global",
-        "Published"
-      ],
-      "title": "Pregnancy Outcomes in Women With Turner Syndrome: A Systematic Review.",
-      "journal": "PubMed / PMC",
-      "authors": "Torosyan N et al.",
-      "statEndpoints": "A comprehensive understanding of maternal cardiovascular and fetal outcomes in this population is critical for informing clinical decision-making across the preconception, pregnancy, and postpartum periods.",
-      "outcomeHighlight": "Pregnancy was generally well tolerated in women with Turner syndrome with a low incidence of heart failure, arrhythmias, and mortality. Preconception cardiac screening was suboptimal, and there was an increased incidence of pregna",
-      "abstractExcerpt": "Background Turner syndrome poses unique challenges during pregnancy due to its associated cardiovascular conditions. A comprehensive understanding of maternal cardiovascular and fetal outcomes in this population is critical for informing clinical decision-making across the preconception, pregnancy, and postpartum periods. Methods A systematic review of studies published between January 1990 and August 2025 was conducted in accordance with the Preferred Reporting Items for Systematic Reviews and Meta-Analysis guidelines. Searches were performed in MEDLINE, Embase, and CINAHL Complete using keywords and subject headings related to Turner syndro",
-      "url": "https://europepmc.org/article/MED/43102022",
-      "country": "Global",
-      "source": "PubMed / PMC"
-    },
-    {
-      "uid": "PMID-43153960",
-      "pmid": "43153960",
-      "year": "2026",
-      "level": "Level 1A • Meta-Analysis",
-      "cohortDesign": "Published Systematic Cohort",
-      "badges": [
-        "PubMed / PMC",
-        "Global",
-        "Published"
-      ],
-      "title": "Early life adversity and hair cortisol concentration across pregnancy: A meta-analysis.",
-      "journal": "PubMed / PMC",
-      "authors": "Hutson LM et al.",
-      "statEndpoints": "ELA threat-deprivation dimensionality significantly moderated associations with HCC. HCC assay methodology also significantly moderated the ELA-HCC relationship.",
-      "outcomeHighlight": "Results reinforce the importance of distinguishing heterogeneous ELA exposures and considering the dynamic physiological context of pregnancy when interpreting maternal HCC.",
-      "abstractExcerpt": "Early life adversity (ELA) has been associated with long-term alterations in hypothalamic-pituitary-adrenal (HPA) axis functioning, and these alterations can be indexed using hair cortisol concentration (HCC). Stress-response dysregulation may be amplified when contextualized by dramatic HPA axis changes that naturally occur during pregnancy; however, findings specifically relating ELA and HCC during pregnancy have been mixed. The present meta-analysis examined associations between ELA and HCC in pregnant populations and evaluated potential moderators related to adversity operationalization, pregnancy characteristics, and HCC measurement and ",
-      "url": "https://europepmc.org/article/MED/43153960",
-      "country": "Global",
-      "source": "PubMed / PMC"
-    },
-    {
-      "uid": "PMID-43142849",
-      "pmid": "43142849",
-      "year": "2026",
-      "level": "Level 1A • Meta-Analysis",
-      "cohortDesign": "Published Systematic Cohort",
-      "badges": [
-        "PubMed / PMC",
-        "Global",
-        "Published"
-      ],
-      "title": "Is placental weight associated with adverse pregnancy outcomes and placental pathology? A systematic review and meta-analysis.",
-      "journal": "PubMed / PMC",
-      "authors": "Monaghan G et al.",
-      "statEndpoints": "for PE mean difference [95%CI] = -113g [-129g, -97g]).",
-      "outcomeHighlight": "Discussion These findings show that PW is lower in pregnancies complicated by APOs, even after accounting for GA.",
-      "abstractExcerpt": "Introduction The placenta is a vital part of pregnancy and placental weight (PW) is an easily obtained placental measure. Here we describe the associations of adverse pregnancy outcomes (APOs; e.g. stillbirth, hypertensive disorders of pregnancy [HDP], preterm birth [PTB], fetal growth restriction [FGR], small for gestational age [SGA], and low birth weight [LBW]) and placental pathologies (maternal vascular malperfusion [MVM], fetal vascular malperfusion [FVM], acute inflammation [AI], and chronic inflammation [CI]) with PW to determine if PW might be a useful biomarker for pregnancy outcomes. Methods Three databases were searched for studie",
-      "url": "https://europepmc.org/article/MED/43142849",
-      "country": "Global",
-      "source": "PubMed / PMC"
-    },
-    {
-      "uid": "PMID-43140406",
-      "pmid": "43140406",
-      "year": "2026",
-      "level": "Clinical Study",
-      "cohortDesign": "Clinical Trial Cohort",
-      "badges": [
-        "PubMed / PMC",
-        "Global",
-        "Published"
-      ],
-      "title": "Accurate gestational age estimation with a deep learning model using ultrasound images to enhance detection of fetal growth restriction and small-for-gestational-age fetuses in late pregnancy: a prospective cohort study.",
-      "journal": "PubMed / PMC",
-      "authors": "Mishra D et al.",
-      "statEndpoints": "GAUGE had a mean absolute error (MAE) of 3.5 days [95% CI, 3.41-3.61] on the internal test dataset, 37.2% lower than Hadlock and 25.4% lower than INTERGROWTH-21st. The external test set MAE was 5.89 days [95% CI, 5.08-6.77].",
-      "outcomeHighlight": "of India (BT/PR9983/MED/97/194/2013).",
-      "abstractExcerpt": "Background Gestational age (GA) estimation is essential for antenatal care. In the second and third trimesters, ultrasound (US)-based GA estimation is based on a questionable assumption that fetal size corresponds to GA. We tested whether GA can be estimated from US images using deep learning. Methods This was a retrospective analysis of data from two prospective studies, namely the GARBH-Ini cohort (between May 2015 and October 2024) and the WINGS trial (between July 2017 and December 2019). We developed the GARBH-Ini Ultrasound image-based Gestational age Estimator (GAUGE), a multi-task deep learning model that segments the fetal head and e",
-      "url": "https://europepmc.org/article/MED/43140406",
       "country": "Global",
       "source": "PubMed / PMC"
     },

@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>Meditrue 360™ | Worldwide OB/GYN & IVF Clinical Evidence Desk</title>
+  <title>Meditrue 360™ | OB/GYN, IVF & Infertility Clinical Evidence Workstation</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background-color: #eef3f7; color: #0f172a; }
@@ -33,7 +33,7 @@
             <sup class="text-[10px] text-slate-300 font-semibold -ml-1">TM</sup>
           </div>
           <span class="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider uppercase px-3 py-1.5 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-500/40">
-            ✓ ZERO LOGIN • NO-CACHE LIVE
+            ✓ ZERO LOGIN • LIVE EVIDENCE
           </span>
         </div>
 
@@ -41,17 +41,18 @@
           Explore • Learn • Apply
         </h1>
         <p class="text-slate-300 text-sm sm:text-base mt-1.5 leading-snug">
-          Worldwide OB/GYN, IVF &amp; Infertility Clinical Workstation &amp; Patient Education Suite
+          OB/GYN, IVF &amp; Infertility Clinical Workstation &amp; Patient Education Suite
         </p>
       </div>
     </header>
 
     <main class="max-w-3xl w-full mx-auto px-4 sm:px-6 -mt-10 pb-12 flex-1">
+      <!-- Doctor Personalization Card -->
       <div class="bg-white rounded-2xl p-4 shadow-md border border-slate-200/80 flex items-center justify-between gap-3 mb-4">
         <div>
           <div class="text-sm font-bold text-slate-900">Your healthcare</div>
           <div id="doctor-display" class="text-xs sm:text-sm text-slate-500 mt-0.5">
-            OB/GYN &amp; Fertility Specialist • <span id="home-sync-badge" class="text-teal-700 font-semibold">Global Registries Ready</span>
+            OB/GYN &amp; Fertility Specialist • <span id="home-sync-badge" class="text-teal-700 font-semibold">Live PubMed • ClinicalTrials.gov • CTRI India</span>
           </div>
         </div>
         <button onclick="openPersonalizeModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-slate-700 transition shrink-0">
@@ -59,6 +60,7 @@
         </button>
       </div>
 
+      <!-- Quick Clinical Topic Pills -->
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-3">
         <button onclick="launchBriefingFromHome('PCOS & Myo-Inositol')" class="shrink-0 bg-white hover:bg-sky-50 border border-slate-200 rounded-full px-3.5 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs transition">
           🧬 PCOS &amp; Myo-Inositol
@@ -74,7 +76,9 @@
         </button>
       </div>
 
+      <!-- 2x2 Workstation Card Grid -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- CARD 1: ACTIVE -->
         <div class="bg-white rounded-2xl border-t-4 border-t-blue-700 border border-slate-200 p-5 shadow-sm flex flex-col justify-between hover:shadow-md transition">
           <div>
             <div class="flex items-center justify-between mb-3">
@@ -82,17 +86,17 @@
                 1 • EVIDENCE
               </span>
               <span class="w-8 h-8 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-600 text-sm">
-                🌎
+                📖
               </span>
             </div>
             <h2 class="text-lg font-extrabold text-slate-900 leading-snug">
-              Global Clinical Trials &amp; Outcomes
+              Clinical Trials &amp; Outcomes
             </h2>
             <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
-              Instant no-cache search across India (CTRI), China (ChiCTR), Australia (ANZCTR), Europe, Japan, US &amp; WHO ICTRP.
+              Real-time global &amp; Indian evidence across PubMed, ClinicalTrials.gov, CTRI, ChiCTR, ANZCTR &amp; WHO ICTRP with PICO comparison.
             </p>
             <div class="flex flex-wrap gap-1.5 mt-3.5">
-              <span class="text-[11px] font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">All Countries</span>
+              <span class="text-[11px] font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">A vs B Compare</span>
               <span class="text-[11px] font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">CME Image Card</span>
             </div>
           </div>
@@ -102,6 +106,7 @@
           </button>
         </div>
 
+        <!-- CARD 2: COMING SOON -->
         <div class="bg-white/95 rounded-2xl border-t-4 border-t-sky-500 border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-3">
@@ -125,6 +130,7 @@
           </div>
         </div>
 
+        <!-- CARD 3: COMING SOON -->
         <div class="bg-white/95 rounded-2xl border-t-4 border-t-emerald-500 border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-3">
@@ -148,6 +154,7 @@
           </div>
         </div>
 
+        <!-- CARD 4: COMING SOON -->
         <div class="bg-white/95 rounded-2xl border-t-4 border-t-indigo-500 border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-3">
@@ -174,7 +181,7 @@
     </main>
   </div>
 
-  <!-- ==================== 2. WORLDWIDE OB/GYN & IVF CLINICAL EVIDENCE DESK ==================== -->
+  <!-- ==================== 2. OB/GYN & IVF CLINICAL EVIDENCE DESK ==================== -->
   <div id="evidence-desk" class="hidden flex-1 flex flex-col">
     <header class="hero-gradient text-white pt-3.5 pb-6 px-4 sm:px-6 shadow-md">
       <div class="max-w-4xl mx-auto">
@@ -182,7 +189,7 @@
           <button onclick="backToHome()" class="text-emerald-300 hover:text-emerald-200 font-bold flex items-center gap-1">
             ← Meditrue 360™ Home
           </button>
-          <span class="text-emerald-300 font-bold text-[11px]">⚡ NO-CACHE REAL-TIME ENGINE</span>
+          <span class="text-emerald-300 font-bold text-[11px]">⚡ LIVE GLOBAL &amp; CTRI ENGINE</span>
         </div>
 
         <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
@@ -195,24 +202,24 @@
         </div>
 
         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
-          Synonym-Expanded Multi-Registry Search • PICO A vs B • Outcomes • Visual CME Card Export
+          India (CTRI) • China (ChiCTR) • Australia (ANZCTR) • Europe • Japan • US • PubMed / PMC
         </p>
 
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
           <button onclick="setSourceTab(this, 'ALL')" class="src-pill pill-active shrink-0 text-xs font-bold px-3.5 py-1.5 rounded-full bg-white/10 text-slate-200 border border-white/15 transition">
-            All Earth
+            All Registries
           </button>
           <button onclick="setSourceTab(this, 'PUBMED')" class="src-pill shrink-0 text-xs font-bold px-3.5 py-1.5 rounded-full bg-white/10 text-slate-200 border border-white/15 transition">
             PubMed / PMC
           </button>
           <button onclick="setSourceTab(this, 'ONGOING')" class="src-pill shrink-0 text-xs font-bold px-3.5 py-1.5 rounded-full bg-white/10 text-slate-200 border border-white/15 transition">
-            Ongoing
+            Recruiting / Ongoing
           </button>
           <button onclick="setSourceTab(this, 'FUTURE')" class="src-pill shrink-0 text-xs font-bold px-3.5 py-1.5 rounded-full bg-white/10 text-slate-200 border border-white/15 transition">
-            Future
+            Upcoming
           </button>
           <button onclick="setSourceTab(this, 'WORLD_REG')" class="src-pill shrink-0 text-xs font-bold px-3.5 py-1.5 rounded-full bg-white/10 text-slate-200 border border-white/15 transition">
-            ChiCTR / ANZCTR / CTRI
+            CTRI / ChiCTR / ANZCTR
           </button>
           <button onclick="showSavedItems()" class="src-pill shrink-0 text-xs font-bold px-3.5 py-1.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 transition">
             ★ Saved (<span id="saved-count">0</span>)
@@ -234,17 +241,17 @@
             </button>
           </div>
           <span id="live-status-pill" class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
-            ⚡ Instant Feed
+            ⚡ Live Feed
           </span>
         </div>
 
         <div id="synonym-banner" class="text-[11px] font-bold text-teal-700 mb-2 flex items-center gap-1.5">
-          <span>Auto-Expands Clinical Synonyms</span>
+          <span>Auto-Expands Clinical Synonyms (RIF, DOR, PIH, RPL, GDM)</span>
           <span id="expanded-terms-label" class="font-normal text-slate-500"></span>
         </div>
 
         <div id="standard-search-box" class="flex gap-2 mb-3">
-          <input type="text" id="search-input" placeholder="Search molecule, IVF, PCOS, RIF, DOR, ChiCTR, CTRI..."
+          <input type="text" id="search-input" placeholder="Search molecule, dose, IVF, PCOS, RIF, DOR, CTRI..."
             class="flex-1 px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-600"
             onkeydown="if(event.key==='Enter') executeEvidenceSearch()" />
           <button onclick="executeEvidenceSearch()" class="px-5 py-2.5 bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm rounded-xl transition shrink-0">
@@ -265,9 +272,9 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-3">
           <select id="region-filter" onchange="executeEvidenceSearch()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-800 bg-slate-50">
-            <option value="">🌎 All Earth (Every Country &amp; Registry)</option>
-            <option value="India">🇮🇳 India (CTRI &amp; Indian Sites)</option>
-            <option value="China">🇨🇳 China (ChiCTR &amp; Chinese Sites)</option>
+            <option value="">🌎 Global (All Countries &amp; Registries)</option>
+            <option value="India">🇮🇳 India (CTRI &amp; Indian Cohorts)</option>
+            <option value="China">🇨🇳 China (ChiCTR &amp; Chinese Cohorts)</option>
             <option value="Australia">🇦🇺 Australia &amp; NZ (ANZCTR)</option>
             <option value="Europe">🇪🇺 Europe &amp; UK (EU-CTR / ISRCTN)</option>
             <option value="Japan">🇯🇵 Japan &amp; South Korea (jRCT / KCT)</option>
@@ -279,7 +286,7 @@
             <span>🇮🇳 Verify on CTRI India</span> <span>↗</span>
           </button>
           <button onclick="openExternalRegistry('WHO')" class="py-2 px-3 rounded-xl bg-sky-50/90 hover:bg-sky-100 border border-sky-200 text-sky-900 font-bold text-xs flex items-center justify-center gap-1.5 transition">
-            <span>🌐 WHO ICTRP (All 18 Registries)</span> <span>↗</span>
+            <span>🌐 WHO ICTRP Portal</span> <span>↗</span>
           </button>
         </div>
 
@@ -288,7 +295,7 @@
             OB/GYN Only
           </button>
           <button id="tog-rct" onclick="toggleQuickFilter('rct')" class="text-xs font-semibold text-slate-700 px-3 py-1.5 rounded-full border border-slate-200 hover:bg-slate-50 transition">
-            Level-1 RCT / MA
+            Level-1 RCT / Meta-Analysis
           </button>
           <button id="tog-guide" onclick="toggleQuickFilter('guide')" class="text-xs font-semibold text-slate-700 px-3 py-1.5 rounded-full border border-slate-200 hover:bg-slate-50 transition">
             Guidelines (ACOG/ESHRE/FOGSI)
@@ -305,7 +312,7 @@
             <button onclick="toggleBriefingsLayout()" id="briefings-toggle-btn" class="text-xs font-extrabold text-teal-800 hover:text-teal-900 flex items-center gap-1">
               <span id="briefings-toggle-label">Compact Strip ▴</span>
             </button>
-            <span class="text-[11px] text-slate-400">12 OB/GYN &amp; IVF Briefings</span>
+            <span class="text-[11px] text-slate-400">12 OB/GYN &amp; IVF Clinical Briefings</span>
           </div>
           <div id="briefings-container" class="flex flex-wrap gap-2"></div>
         </div>
@@ -313,7 +320,7 @@
 
       <div class="mb-3 px-1">
         <div class="flex items-center justify-between">
-          <div id="registry-count-label" class="text-xs font-bold text-slate-700">All Earth Registries (Ready)</div>
+          <div id="registry-count-label" class="text-xs font-bold text-slate-700">Live Global &amp; Indian Evidence Feed</div>
           <button onclick="openCompareDrawer()" id="compare-tray-btn" class="hidden text-xs font-bold bg-[#0a2840] text-white px-3 py-1 rounded-full">
             Compare Selected (<span id="compare-count">0</span>)
           </button>
@@ -369,7 +376,7 @@
     </div>
   </div>
 
-  <!-- VISUAL CME EVIDENCE CARD MODAL (Matches Benchmark Screenshot 1000141220.jpg) -->
+  <!-- VISUAL CME EVIDENCE CARD MODAL -->
   <div id="cme-image-modal" class="fixed inset-0 bg-slate-900/80 z-50 hidden flex items-center justify-center p-3 sm:p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full flex flex-col shadow-2xl overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-[#0a2840] text-white">
@@ -407,7 +414,7 @@
   </div>
 
   <footer class="bg-white border-t border-slate-200 py-4 text-center text-[11px] text-slate-500">
-    Meditrue 360™ • Scientific Evidence Desk • Worldwide OB/GYN &amp; IVF Clinical Intelligence.
+    Meditrue 360™ • Scientific Evidence Desk • OB/GYN, IVF &amp; Infertility Clinical Intelligence.
   </footer>
 
   <script>
@@ -482,7 +489,6 @@
         if (res.ok) {
           const data = await res.json();
           state.syncedWorldTrials = (data.trials || []).filter(t => OBGYN_REGEX.test(`${t.title} ${t.abstractExcerpt}`));
-          document.getElementById('home-sync-badge').textContent = `${state.syncedWorldTrials.length} Worldwide OB/GYN Trials Ready`;
         }
       } catch (e) {}
     });
@@ -614,17 +620,34 @@
       }
     }
 
-    // Extract Key Statistical Endpoints (p-values, CI, OR, doses) & Clinical Takeaway separately
-    function parseEndpointsAndTakeaway(text, fallbackOutcome) {
-      if (!text) return { stats: 'Primary clinical safety & efficacy endpoints evaluated.', takeaway: fallbackOutcome };
+    // Extract Clinician's Practice Snapshot: Sample Size (N), Regimen/Dose, Statistical Endpoints, and Clinical Takeaway
+    function extractClinicianSnapshot(text, fallbackOutcome) {
+      if (!text) {
+        return {
+          cohortN: 'Clinical Cohort',
+          regimenDose: 'Standard / Investigational Regimen',
+          stats: 'Primary clinical safety & efficacy endpoints evaluated.',
+          takeaway: fallbackOutcome
+        };
+      }
       const clean = text.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
       const sentences = clean.split(/(?<=[.!?])\s+/).filter(s => s.length > 22);
 
+      // Sample Size N
+      const nMatch = clean.match(/\b(?:n\s*=\s*|total of\s+|enrolled\s+|included\s+|comprising\s+)(\d{2,6})\s*(?:women|patients|subjects|participants|pregnancies|cycles|trials|studies)?/i);
+      const cohortN = nMatch ? `N = ${nMatch[1]} subjects/cases` : 'Published Clinical Cohort';
+
+      // Dose / Regimen
+      const doseMatch = clean.match(/\b(\d+(?:\.\d+)?\s*(?:mg|mcg|µg|g|IU|ml)(?:\s*\/\s*day|\s+daily|\s+twice daily|\s+BID|\s+OD)?)\b/i);
+      const regimenDose = doseMatch ? `Regimen / Dose: ${doseMatch[1]}` : 'Protocol-Defined Regimen';
+
+      // Key Statistical Endpoints
       const statMatches = sentences.filter(s => /(p\s*[<>=]\s*0\.\d+|95%\s*CI|OR\s*=|RR\s*=|SMD\s*=|significantly|increased|reduced|improved)/i.test(s));
       const stats = statMatches.length
         ? statMatches.slice(0, 2).join(' ').slice(0, 230)
         : (sentences[1] ? sentences[1].slice(0, 230) : clean.slice(0, 220));
 
+      // Actionable Clinical Takeaway
       const concMatch = clean.match(/(?:Conclusions?|Findings?|Takeaway)[:\s]+(.+)/i);
       let takeaway = '';
       if (concMatch && concMatch[1].length > 25) {
@@ -634,7 +657,8 @@
       } else {
         takeaway = fallbackOutcome;
       }
-      return { stats, takeaway };
+
+      return { cohortN, regimenDose, stats, takeaway };
     }
 
     async function executeEvidenceSearch() {
@@ -669,15 +693,23 @@
         const regOk = !regionVal || blob.includes(regionVal.toLowerCase());
         const yrOk = !yearVal || (t.year && t.year >= yearVal);
         return kwOk && regOk && yrOk;
+      }).map(t => {
+        const snap = extractClinicianSnapshot(t.abstractExcerpt, t.outcomeHighlight);
+        return {
+          ...t,
+          cohortN: t.cohortDesign || snap.cohortN,
+          regimenDose: snap.regimenDose,
+          statEndpoints: t.statEndpoints || snap.stats
+        };
       });
 
       if (instantResults.length > 0) {
         state.currentItems = instantResults;
-        countLabel.textContent = `All Earth Registries (${instantResults.length} instant • refreshing live...)`;
+        countLabel.textContent = `Showing ${instantResults.length} matching studies • Updating live...`;
         renderEvidenceFeed(instantResults);
       }
 
-      statusPill.textContent = '🔄 Fetching Live...';
+      statusPill.textContent = '🔄 Updating Live...';
       const tasks = [];
 
       // Task A: Europe PMC / PubMed
@@ -703,16 +735,16 @@
 
                 const rawAbstract = (art.abstractText || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
                 const fullTextBlob = `${art.title} ${rawAbstract} ${art.affiliation || ''}`;
-                const parsed = parseEndpointsAndTakeaway(rawAbstract, 'Peer-reviewed clinical evidence available in full text.');
+                const snap = extractClinicianSnapshot(rawAbstract, 'Peer-reviewed clinical evidence available in full text.');
 
-                let regionBadge = 'Global';
-                if (/ChiCTR|China|Beijing|Shanghai|Guangzhou/i.test(fullTextBlob)) regionBadge = '🇨🇳 China';
-                else if (/CTRI|India|Pune|Mumbai|Delhi|AIIMS/i.test(fullTextBlob)) regionBadge = '🇮🇳 India Cohort';
-                else if (/ACTRN|Australia|Melbourne|Sydney/i.test(fullTextBlob)) regionBadge = '🇦🇺 Australia/NZ';
+                let regionBadge = 'Global Cohort';
+                if (/ChiCTR|China|Beijing|Shanghai|Guangzhou/i.test(fullTextBlob)) regionBadge = '🇨🇳 China Cohort';
+                else if (/CTRI|India|Pune|Mumbai|Delhi|AIIMS/i.test(fullTextBlob)) regionBadge = '🇮🇳 Indian Data';
+                else if (/ACTRN|Australia|Melbourne|Sydney/i.test(fullTextBlob)) regionBadge = '🇦🇺 Australia / NZ';
                 else if (/jRCT|UMIN|Japan|Tokyo/i.test(fullTextBlob)) regionBadge = '🇯🇵 Japan';
                 else if (/KCT|Korea|Seoul/i.test(fullTextBlob)) regionBadge = '🇰🇷 South Korea';
                 else if (/IRCT|Iran|Tehran/i.test(fullTextBlob)) regionBadge = '🇮🇷 Iran';
-                else if (/ISRCTN|EUCTR|United Kingdom|Europe/i.test(fullTextBlob)) regionBadge = '🇪🇺 Europe/UK';
+                else if (/ISRCTN|EUCTR|United Kingdom|Europe/i.test(fullTextBlob)) regionBadge = '🇪🇺 Europe / UK';
 
                 const cleanId = String(art.id || '').startsWith('PMC') ? art.id : `PMID-${art.id}`;
 
@@ -721,7 +753,9 @@
                   pmid: art.pmid || '',
                   year: art.pubYear || '2026',
                   level,
-                  cohortDesign: art.isOpenAccess === 'Y' ? 'Published Full-Text Cohort' : 'Published Peer-Reviewed Study',
+                  cohortN: snap.cohortN,
+                  regimenDose: snap.regimenDose,
+                  cohortDesign: snap.cohortN,
                   badges: [
                     art.isOpenAccess === 'Y' ? 'PMC Full Text' : 'PubMed Indexed',
                     'Published',
@@ -730,8 +764,8 @@
                   title: art.title,
                   journal: art.journalTitle || 'Biomedical Journal',
                   authors: art.authorString ? art.authorString.split(',').slice(0, 3).join(', ') : 'Research Group',
-                  statEndpoints: parsed.stats,
-                  outcomeHighlight: parsed.takeaway,
+                  statEndpoints: snap.stats,
+                  outcomeHighlight: snap.takeaway,
                   abstractExcerpt: rawAbstract || 'Full abstract available via source record.',
                   url: `https://europepmc.org/article/${art.source}/${art.id}`,
                   source: 'PubMed / PMC'
@@ -763,6 +797,7 @@
               const yr = (p.statusModule.lastUpdatePostDateStruct?.date || '2026').slice(0, 4);
               const primaryObj = p.outcomesModule?.primaryOutcomes?.[0] || {};
               const primaryMeasure = primaryObj.measure || 'Primary clinical safety & efficacy endpoints';
+              const interventions = (p.armsInterventionsModule?.interventions || []).map(i => i.name).slice(0, 2).join(' vs ');
               const summary = p.descriptionModule?.briefSummary || 'Full protocol details available.';
 
               return {
@@ -770,8 +805,10 @@
                 pmid: '',
                 year: yr,
                 level: phases ? `${phases.replace('PHASE', 'Phase ')} Trial` : 'Clinical Registry Trial',
+                cohortN: enrollment ? `Target N = ${enrollment}` : status,
+                regimenDose: interventions ? `Arm: ${interventions}` : 'Protocol Regimen',
                 cohortDesign: enrollment ? `Target Enrollment: N = ${enrollment} • ${status}` : status,
-                badges: [nct, status, `🌎 ${countryLabel}`],
+                badges: [nct, status, countries.includes('India') ? '🇮🇳 Indian Data' : `🌎 ${countryLabel}`],
                 title: p.identificationModule.briefTitle,
                 journal: `ClinicalTrials.gov • ${countryLabel}`,
                 authors: sponsor,
@@ -799,15 +836,15 @@
       });
 
       state.currentItems = combined;
-      statusPill.textContent = '⚡ Live No-Cache';
-      countLabel.textContent = `All Earth Registries (${combined.length} live studies)`;
+      statusPill.textContent = '⚡ Live Feed';
+      countLabel.textContent = `Showing ${combined.length} live clinical studies & trials`;
       renderEvidenceFeed(combined);
     }
 
     function renderEvidenceFeed(items) {
       const feed = document.getElementById('evidence-feed');
       if (items.length === 0) {
-        feed.innerHTML = `<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-500 text-xs sm:text-sm">No matching records for this filter combination. Try switching Region to "All Earth".</div>`;
+        feed.innerHTML = `<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-500 text-xs sm:text-sm">No matching records for this filter combination. Try switching Region to "Global".</div>`;
         return;
       }
 
@@ -816,6 +853,7 @@
         const isSaved = state.savedList.some(s => s.uid === item.uid);
         return `
           <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs hover:shadow-md transition">
+            <!-- Row 1: Year + Evidence Grade + Compare -->
             <div class="flex items-center justify-between gap-2 mb-2.5">
               <div class="flex flex-wrap items-center gap-1.5">
                 <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-md bg-[#0a2840] text-white">
@@ -831,7 +869,8 @@
               </button>
             </div>
 
-            <div class="flex flex-wrap items-center gap-1.5 mb-3">
+            <!-- Row 2: Colored Registry & Population Pills -->
+            <div class="flex flex-wrap items-center gap-1.5 mb-2.5">
               ${item.badges.map(b => {
                 let cls = 'bg-sky-50 text-sky-700';
                 if (/India|China|Australia|Japan|Korea|Iran/i.test(b)) cls = 'bg-rose-50 text-rose-700';
@@ -840,23 +879,34 @@
               }).join('')}
             </div>
 
+            <!-- Title & Journal -->
             <h3 onclick="openReadFull(${idx})" class="font-extrabold text-slate-900 text-base sm:text-lg leading-snug hover:text-teal-800 cursor-pointer">
               ${item.title}
             </h3>
-            <p class="text-xs text-slate-500 mt-1 mb-3">${item.journal} (${item.year}) • ${item.authors}</p>
+            <p class="text-xs text-slate-500 mt-1 mb-2.5">${item.journal} (${item.year}) • ${item.authors}</p>
 
+            <!-- Clinician's Practice Snapshot Strip (Sample Size N + Dose/Regimen) -->
+            <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold text-slate-700 bg-slate-100/90 px-3 py-2 rounded-xl mb-3">
+              <span>👥 ${item.cohortN || 'Clinical Cohort'}</span>
+              <span class="text-slate-300">|</span>
+              <span class="text-blue-900">💊 ${item.regimenDose || 'Standard Regimen'}</span>
+            </div>
+
+            <!-- Key Clinical Outcome Box -->
             <div class="bg-emerald-50/80 border-l-4 border-l-emerald-600 rounded-r-xl p-3 mb-3">
               <p class="text-xs text-slate-800 leading-relaxed">
                 <strong class="text-emerald-800 uppercase tracking-wide">CLINICAL OUTCOME:</strong> ${item.outcomeHighlight}
               </p>
             </div>
 
+            <!-- Abstract / Context Box -->
             <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 mb-3.5">
-              <p class="text-xs text-slate-600 leading-relaxed line-clamp-4">
+              <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">
                 ${item.abstractExcerpt}
               </p>
             </div>
 
+            <!-- 5 Clinician Actions -->
             <div class="grid grid-cols-3 gap-2">
               <button onclick="openReadFull(${idx})" class="py-2 px-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 font-bold text-xs text-center transition">
                 Read Full
@@ -887,11 +937,14 @@
         <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-amber-100 text-amber-800">${item.level}</span>
       `;
       document.getElementById('detail-ext-link').href = item.url;
-      state.activeModalCopyText = `${item.title}\n${item.journal} (${item.year}) • ${item.authors}\n\nKEY STATISTICAL ENDPOINTS: ${item.statEndpoints}\n\nCLINICAL TAKEAWAY: ${item.outcomeHighlight}\n\nSUMMARY:\n${item.abstractExcerpt}\n\nSource: ${item.url}`;
+      state.activeModalCopyText = `${item.title}\n${item.journal} (${item.year}) • ${item.authors}\n\nCOHORT & REGIMEN: ${item.cohortN} | ${item.regimenDose}\nKEY STATISTICAL ENDPOINTS: ${item.statEndpoints}\n\nCLINICAL TAKEAWAY: ${item.outcomeHighlight}\n\nSUMMARY:\n${item.abstractExcerpt}\n\nSource: ${item.url}`;
 
       document.getElementById('detail-body').innerHTML = `
         <h2 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">${item.title}</h2>
         <p class="text-xs text-slate-500">${item.journal} (${item.year}) • ${item.authors}</p>
+        <div class="bg-slate-100 p-3 rounded-xl text-xs font-bold text-slate-800">
+          👥 ${item.cohortN} &nbsp;|&nbsp; 💊 ${item.regimenDose}
+        </div>
         <div class="bg-amber-50 border border-amber-200 p-3 rounded-xl text-xs text-slate-800">
           <strong class="text-amber-900">KEY STATISTICAL ENDPOINTS:</strong> ${item.statEndpoints}
         </div>
@@ -911,6 +964,7 @@
       if (!item) return;
       const bullets = [
         `• Study & Evidence Grade: ${item.level} (${item.year}) — ${item.journal}`,
+        `• Cohort & Regimen: ${item.cohortN} | ${item.regimenDose}`,
         `• Key Endpoints: ${item.statEndpoints}`,
         `• Clinical Takeaway: ${item.outcomeHighlight}`,
         `• Reference Link: ${item.url}`
@@ -923,6 +977,7 @@
         <h3 class="font-extrabold text-slate-900 text-base">${item.title}</h3>
         <div class="bg-purple-50/70 border border-purple-200 rounded-xl p-4 space-y-2 text-xs sm:text-sm text-slate-800 font-medium">
           <p>• <strong>Evidence Level:</strong> ${item.level} (${item.year}) — ${item.journal}</p>
+          <p>• <strong>Cohort &amp; Regimen:</strong> ${item.cohortN} | ${item.regimenDose}</p>
           <p>• <strong>Key Statistical Endpoints:</strong> ${item.statEndpoints}</p>
           <p>• <strong>Clinical Takeaway:</strong> ${item.outcomeHighlight}</p>
         </div>
@@ -993,7 +1048,7 @@
       return y + lineHeight;
     }
 
-    // BENCHMARK-GRADE VISUAL CME CARD PNG GENERATOR (Matches Screenshot 1000141220.jpg)
+    // VISUAL CME EVIDENCE CARD PNG GENERATOR
     function generateVisualCmeCard(idx) {
       const item = state.currentItems[idx];
       if (!item) return;
@@ -1004,11 +1059,10 @@
       canvas.width = 1080;
       canvas.height = 1280;
 
-      // Clean White Card Canvas
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, 1080, 1280);
 
-      // 1. Deep Navy Header Block
+      // 1. Deep Navy Header
       const grad = ctx.createLinearGradient(0, 0, 1080, 235);
       grad.addColorStop(0, '#061829');
       grad.addColorStop(1, '#0e3a58');
@@ -1027,7 +1081,6 @@
       ctx.font = 'bold 21px Inter, Arial, sans-serif';
       ctx.fillText('CLINICAL EVIDENCE BRIEF  •  OB/GYN & IVF DESK', 56, 138);
 
-      // Metadata Identifier Line inside Header (e.g., PMC Full Text • PMC13403806 • PMID: 42510627)
       const idLine = [
         item.badges[0] || item.source,
         item.uid,
@@ -1037,7 +1090,7 @@
       ctx.font = '21px Inter, Arial, sans-serif';
       ctx.fillText(idLine, 56, 184);
 
-      // 2. Amber Evidence Level Pill
+      // 2. Evidence Level Pill
       ctx.fillStyle = '#fef3c7';
       ctx.strokeStyle = '#f59e0b';
       ctx.lineWidth = 2;
@@ -1050,17 +1103,16 @@
       ctx.font = 'bold 23px Inter, Arial, sans-serif';
       ctx.fillText(`${item.level}  |  Published (${item.year})`, 84, 305);
 
-      // 3. Bold Study Title
+      // 3. Title & Journal
       ctx.fillStyle = '#0f172a';
       ctx.font = 'bold 36px Inter, Arial, sans-serif';
       let nextY = wrapCanvasText(ctx, item.title, 56, 378, 968, 48, 3);
 
-      // 4. Journal & Author Line
       ctx.fillStyle = '#64748b';
       ctx.font = '24px Inter, Arial, sans-serif';
       nextY = wrapCanvasText(ctx, `${item.journal} (${item.year}) • ${item.authors}`, 56, nextY + 12, 968, 34, 1);
 
-      // 5. COHORT / DESIGN Strip
+      // 4. COHORT / DESIGN & REGIMEN Strip
       const cohortTop = nextY + 24;
       ctx.fillStyle = '#f1f5f9';
       ctx.beginPath();
@@ -1068,10 +1120,10 @@
       ctx.fill();
 
       ctx.fillStyle = '#334155';
-      ctx.font = 'bold 21px Inter, Arial, sans-serif';
-      ctx.fillText(`COHORT / DESIGN:  ${item.cohortDesign || 'Published Clinical Cohort'}`, 80, cohortTop + 36);
+      ctx.font = 'bold 20px Inter, Arial, sans-serif';
+      ctx.fillText(`COHORT / REGIMEN:  ${item.cohortN}  •  ${item.regimenDose}`, 80, cohortTop + 36);
 
-      // 6. KEY STATISTICAL ENDPOINTS Box (Warm Amber/Gold Box)
+      // 5. KEY STATISTICAL ENDPOINTS Box
       const statTop = cohortTop + 80;
       ctx.fillStyle = '#fffbeb';
       ctx.strokeStyle = '#fde68a';
@@ -1089,7 +1141,7 @@
       ctx.font = '25px Inter, Arial, sans-serif';
       wrapCanvasText(ctx, item.statEndpoints || item.outcomeHighlight, 82, statTop + 82, 916, 36, 3);
 
-      // 7. CLINICAL TAKEAWAY Box (Teal/Mint Bordered Box)
+      // 6. CLINICAL TAKEAWAY Box
       const takeTop = statTop + 224;
       ctx.fillStyle = '#f0fdfa';
       ctx.strokeStyle = '#5eead4';
@@ -1107,7 +1159,7 @@
       ctx.font = 'bold 25px Inter, Arial, sans-serif';
       wrapCanvasText(ctx, item.outcomeHighlight, 82, takeTop + 82, 916, 36, 3);
 
-      // 8. Clean Light Footer
+      // 7. Light Footer
       ctx.strokeStyle = '#e2e8f0';
       ctx.lineWidth = 2;
       ctx.beginPath();
@@ -1169,6 +1221,7 @@
           <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">${c.level} • ${c.year}</span>
           <h4 class="font-extrabold text-slate-900 text-sm mt-2">${c.title}</h4>
           <p class="text-slate-500 mt-1">${c.journal} • ${c.authors}</p>
+          <p class="text-slate-700 font-bold mt-1.5">👥 ${c.cohortN} | 💊 ${c.regimenDose}</p>
           <p class="text-amber-800 font-medium mt-2">${c.statEndpoints}</p>
           <p class="text-emerald-800 font-semibold mt-1.5">${c.outcomeHighlight}</p>
         </div>

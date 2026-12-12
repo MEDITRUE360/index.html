@@ -10,11 +10,11 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
       background-color: #f4f6f9;
       color: #0b1324;
       -webkit-font-smoothing: antialiased;
@@ -84,7 +84,6 @@
       <div class="subtle-grid absolute inset-0 pointer-events-none"></div>
 
       <div class="max-w-4xl mx-auto relative z-10">
-        <!-- Brand Header + Physician Edition Pill + Personalize -->
         <div class="flex flex-wrap items-center justify-between gap-2.5 mb-5">
           <div class="flex items-center gap-2.5">
             <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-300 via-sky-400 to-teal-400 p-[1.5px] shadow-md">
@@ -116,7 +115,6 @@
           </div>
         </div>
 
-        <!-- Concise Headline & Short Subheadline -->
         <div class="max-w-2xl">
           <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-[1.15]">
             Evidence-Based OB/GYN &amp; IVF Decisions in Seconds.
@@ -129,7 +127,7 @@
     </header>
 
     <main class="max-w-4xl w-full mx-auto px-4 sm:px-6 -mt-10 pb-12 flex-1 relative z-20">
-      <!-- Primary Above-the-Fold Action Card -->
+      <!-- Primary Above-the-Fold Action Card (Module 01) -->
       <div class="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-7 hero-card-glow mb-6 relative overflow-hidden">
         <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 via-sky-500 to-teal-500"></div>
 
@@ -138,7 +136,6 @@
           <span class="bg-white/15 border border-white/20 px-3 py-1 rounded-xl text-xs font-bold">→</span>
         </button>
 
-        <!-- Single-Line Trust Bar Directly Below Primary Button -->
         <div class="mt-3 px-1 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-slate-600">
           <span>220+ Nations</span>
           <span class="text-slate-300">•</span>
@@ -147,7 +144,6 @@
           <span>1-Tap CME</span>
         </div>
 
-        <!-- Immediate Horizontal 1-Tap Clinical Briefings Row -->
         <div class="mt-4 pt-4 border-t border-slate-100">
           <div class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400 mb-2">
             1-Tap Clinical Briefings
@@ -172,15 +168,16 @@
         </div>
       </div>
 
-      <!-- Suite Roadmap -->
+      <!-- Suite Modules -->
       <div class="mb-3 px-1 flex items-center justify-between">
         <span class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-slate-500">
-          Meditrue 360™ Suite Roadmap
+          Meditrue 360™ Clinical Suite
         </span>
-        <span class="text-[11px] font-semibold text-slate-400">Upcoming Modules</span>
+        <span class="text-[11px] font-semibold text-teal-700">Modules 01 &amp; 03 Live</span>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <!-- Module 02: Coming Soon -->
         <div class="bg-white/85 rounded-2xl border border-slate-200/90 p-5 flex flex-col justify-between shadow-2xs">
           <div>
             <div class="flex items-center justify-between mb-3">
@@ -194,19 +191,28 @@
           </div>
         </div>
 
-        <div class="bg-white/85 rounded-2xl border border-slate-200/90 p-5 flex flex-col justify-between shadow-2xs">
+        <!-- Module 03: LIVE & ACTIVE -->
+        <div class="bg-white rounded-2xl border-2 border-emerald-500/70 p-5 flex flex-col justify-between shadow-md relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 to-teal-500"></div>
           <div>
             <div class="flex items-center justify-between mb-3">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600">Module 03</span>
-              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Coming Soon</span>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200">Module 03</span>
+              <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span> LIVE &amp; ACTIVE
+              </span>
             </div>
             <h3 class="text-base font-extrabold text-slate-900">Multilingual Diet Portal</h3>
-            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
-              Trimester-specific pregnancy, PCOS, GDM &amp; low-Hb Indian meal plans in English, Marathi &amp; Hindi.
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Clinic-branded Indian &amp; Maharashtrian meal plans for Low Hb, GDM, PCOS &amp; Pregnancy in English, मराठी &amp; हिन्दी.
             </p>
           </div>
+          <button onclick="openDietPortal()" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs flex items-center justify-between transition shadow-xs">
+            <span>Open Diet Portal</span>
+            <span>→</span>
+          </button>
         </div>
 
+        <!-- Module 04: Coming Soon -->
         <div class="bg-white/85 rounded-2xl border border-slate-200/90 p-5 flex flex-col justify-between shadow-2xs">
           <div>
             <div class="flex items-center justify-between mb-3">
@@ -223,7 +229,7 @@
     </main>
   </div>
 
-  <!-- ==================== 2. STREAMLINED OB/GYN & IVF CLINICAL EVIDENCE DESK ==================== -->
+  <!-- ==================== 2. MODULE 01: CLINICAL EVIDENCE DESK ==================== -->
   <div id="evidence-desk" class="hidden flex-1 flex flex-col">
     <header class="ultra-obsidian text-white pt-3.5 pb-6 px-4 sm:px-6 shadow-md">
       <div class="max-w-4xl mx-auto">
@@ -275,7 +281,6 @@
 
     <main class="max-w-4xl w-full mx-auto px-4 sm:px-6 -mt-3 pb-12 flex-1">
       <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-4 sm:p-5 mb-4">
-        <!-- Mode Toggle + Status Pill -->
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div class="flex gap-2">
             <button id="btn-mode-std" onclick="setSearchMode('standard')" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#071326] text-white transition">
@@ -295,7 +300,6 @@
           <span id="expanded-terms-label" class="font-normal text-slate-500"></span>
         </div>
 
-        <!-- Standard Search Bar -->
         <div id="standard-search-box" class="flex gap-2 mb-3">
           <input type="text" id="search-input" placeholder="Search ingredient, molecule, PCOS, IVF, Anemia, CTRI..."
             class="flex-1 px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-600"
@@ -305,7 +309,6 @@
           </button>
         </div>
 
-        <!-- PICO Search Box + 4 1-Tap Presets -->
         <div id="pico-search-box" class="hidden space-y-2.5 mb-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <input type="text" id="pico-a" placeholder="Arm A (e.g., Myo-Inositol)" class="px-3 py-2 border border-slate-300 rounded-lg text-xs bg-white" />
@@ -316,7 +319,6 @@
             Run Head-to-Head A vs B Evidence Search
           </button>
 
-          <!-- 4 1-Tap PICO Comparison Presets -->
           <div class="pt-1">
             <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">
               1-Tap PICO Comparison Presets
@@ -338,7 +340,6 @@
           </div>
         </div>
 
-        <!-- Top Quick-Filter Chips ("All", "With Results Only", "Level-1 RCT", "India CTRI") -->
         <div class="flex flex-wrap items-center gap-2 mb-3">
           <button id="tog-all-quick" onclick="selectTopQuickFilter('ALL')" class="filter-active text-xs px-3 py-1.5 rounded-full border border-slate-200 transition">
             All
@@ -354,7 +355,6 @@
           </button>
         </div>
 
-        <!-- Collapsible "Filters & Regions ▾" Accordion (Collapsed by default on mobile) -->
         <div class="border-t border-slate-100 pt-2.5 mb-2.5">
           <button onclick="toggleFiltersAccordion()" id="filters-accordion-btn" class="w-full flex items-center justify-between py-1 text-xs font-extrabold text-slate-800 hover:text-teal-800">
             <span id="filters-accordion-label">Filters &amp; Regions ▾</span>
@@ -461,7 +461,6 @@
           </div>
         </div>
 
-        <!-- 12 Landmark OB/GYN & IVF Trials Strip -->
         <div class="pt-2.5 pb-2.5 border-t border-slate-100">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <span class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-amber-800">
@@ -477,7 +476,6 @@
           <div id="landmark-strip" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
         </div>
 
-        <!-- 24 Clinical Briefings -->
         <div class="pt-2.5 border-t border-slate-100">
           <div class="flex items-center justify-between mb-2">
             <button onclick="toggleBriefingsLayout()" id="briefings-toggle-btn" class="text-xs font-extrabold text-teal-800 hover:text-teal-900 flex items-center gap-1">
@@ -489,7 +487,6 @@
         </div>
       </div>
 
-      <!-- Evidence Snapshot Bar + Compare Tray -->
       <div id="results-anchor" class="mb-3 px-1 space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div id="registry-count-label" class="text-xs sm:text-sm font-extrabold text-slate-800">High-Impact OB/GYN &amp; IVF Evidence</div>
@@ -500,10 +497,8 @@
         <div id="evidence-snapshot-bar" class="hidden flex flex-wrap items-center gap-1.5 text-[11px] font-bold"></div>
       </div>
 
-      <!-- Results Feed -->
       <div id="evidence-feed" class="space-y-4"></div>
 
-      <!-- Collapsible "Verify on Official Registries ▾" Drawer Below Results -->
       <div class="mt-6 bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs">
         <button onclick="toggleRegistriesDrawer()" id="registries-drawer-btn" class="w-full flex items-center justify-between text-xs font-extrabold text-slate-800 hover:text-teal-800">
           <span id="registries-drawer-label">Verify on Official Registries ▾</span>
@@ -547,7 +542,6 @@
         </div>
       </div>
 
-      <!-- Dismissible Mobile "Add to Home Screen" Tip Bar -->
       <div id="a2hs-tip-bar" class="mt-4 bg-sky-950 text-sky-100 rounded-2xl px-4 py-3 flex items-center justify-between gap-3 text-xs shadow-xs">
         <span>💡 Tip: Tap your browser's Share/Menu icon → 'Add to Home Screen' for 1-tap clinic access.</span>
         <button onclick="dismissA2hsTip()" aria-label="Dismiss tip" class="px-2 py-0.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold shrink-0">
@@ -557,7 +551,96 @@
     </main>
   </div>
 
-  <!-- ==================== 3. FULL-PAGE CLINICAL TRIAL & MANUSCRIPT READER ==================== -->
+  <!-- ==================== 3. MODULE 03: MULTILINGUAL DIET PORTAL ==================== -->
+  <div id="diet-portal" class="hidden flex-1 flex flex-col">
+    <header class="ultra-obsidian text-white pt-3.5 pb-6 px-4 sm:px-6 shadow-md">
+      <div class="max-w-4xl mx-auto">
+        <div class="flex items-center justify-between text-xs pb-3 mb-3 border-b border-white/10">
+          <button onclick="backToHome()" class="text-emerald-300 hover:text-emerald-200 font-bold flex items-center gap-1">
+            ← Meditrue 360™ Home
+          </button>
+          <button onclick="openPersonalizeModal()" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 text-sky-200 border border-white/15">
+            ✎ <span id="diet-doc-badge">Personalize Clinic Stamp</span>
+          </button>
+        </div>
+
+        <h1 class="text-xl sm:text-2xl font-extrabold leading-tight text-white">
+          Multilingual OB/GYN Diet Portal
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+          Clinic-Branded Patient Handouts • English | मराठी | हिन्दी
+        </p>
+      </div>
+    </header>
+
+    <main class="max-w-4xl w-full mx-auto px-4 sm:px-6 -mt-3 pb-12 flex-1">
+      <!-- 3 Clean Selector Bars -->
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-4 sm:p-5 mb-4 space-y-3.5">
+        <!-- 1. Language Toggle -->
+        <div>
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">1. Patient Language</div>
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="setDietLang('en')" id="diet-lang-en" class="py-2 px-3 rounded-xl text-xs font-extrabold border transition pill-active">
+              English
+            </button>
+            <button onclick="setDietLang('mr')" id="diet-lang-mr" class="py-2 px-3 rounded-xl text-xs font-extrabold border border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-100 transition">
+              मराठी (Marathi)
+            </button>
+            <button onclick="setDietLang('hi')" id="diet-lang-hi" class="py-2 px-3 rounded-xl text-xs font-extrabold border border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-100 transition">
+              हिन्दी (Hindi)
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Condition Selector (1-Tap Chips) -->
+        <div>
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">2. Clinical Condition</div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setDietCond('anemia')" id="diet-cond-anemia" class="px-3 py-2 rounded-xl text-xs font-bold border transition brief-active">
+              Low Hb / Pregnancy Anemia
+            </button>
+            <button onclick="setDietCond('gdm')" id="diet-cond-gdm" class="px-3 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-100 transition">
+              Gestational Diabetes (GDM)
+            </button>
+            <button onclick="setDietCond('pcos')" id="diet-cond-pcos" class="px-3 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-100 transition">
+              PCOS &amp; Weight Balance
+            </button>
+            <button onclick="setDietCond('pregnancy')" id="diet-cond-pregnancy" class="px-3 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-100 transition">
+              Healthy Pregnancy (Trimester Guide)
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Diet Preference Toggle -->
+        <div>
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">3. Diet Preference</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="setDietPref('veg')" id="diet-pref-veg" class="py-2 px-3 rounded-xl text-xs font-bold border transition filter-active">
+              Vegetarian
+            </button>
+            <button onclick="setDietPref('nonveg')" id="diet-pref-nonveg" class="py-2 px-3 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-100 transition">
+              Eggetarian / Non-Veg
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rendered Diet Chart Card -->
+      <div id="diet-chart-container" class="bg-white rounded-3xl border border-slate-200 shadow-md overflow-hidden mb-5"></div>
+
+      <!-- Clinic-Branded 1-Tap Export Buttons -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button onclick="requestDietExport('wa')" class="py-3.5 px-5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md transition">
+          <span>📲</span> <span>Share on WhatsApp</span>
+        </button>
+        <button onclick="requestDietExport('png')" class="py-3.5 px-5 rounded-2xl bg-[#071326] hover:bg-slate-800 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md transition">
+          <span>⬇</span> <span>Save Patient Handout (PNG)</span>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== 4. FULL-PAGE CLINICAL TRIAL & MANUSCRIPT READER ==================== -->
   <div id="full-reader-page" class="hidden flex-1 flex flex-col bg-slate-100">
     <header class="ultra-obsidian text-white px-4 py-3.5 sticky top-0 z-40 shadow-md">
       <div class="max-w-4xl mx-auto flex items-center justify-between gap-2">
@@ -581,7 +664,7 @@
   <div id="personalize-modal" class="fixed inset-0 bg-slate-900/60 z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
       <h3 class="text-lg font-extrabold text-slate-900">Personalize Your Clinical Chamber</h3>
-      <p class="text-xs text-slate-500 mt-1 mb-4">Your name appears on generated CME Visual Cards (saved locally on your device).</p>
+      <p class="text-xs text-slate-500 mt-1 mb-4">Your name &amp; clinic appear on generated CME Cards and Patient Diet Handouts (saved only on your device).</p>
       <div class="space-y-3 text-sm">
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1">Doctor Name</label>
@@ -599,10 +682,10 @@
     </div>
   </div>
 
-  <!-- Seamless First-Time CME Card Personalization Prompt Modal -->
+  <!-- Optional Stamp Prompt Modal (Used for CME Card & Diet Handout Exports) -->
   <div id="cme-prompt-modal" class="fixed inset-0 bg-slate-900/65 z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
-      <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+      <h3 id="stamp-prompt-title" class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
         Stamp this CME Card with your Name &amp; Clinic? (Optional — saved only on your device)
       </h3>
       <div class="space-y-3 text-sm mt-4">
@@ -616,10 +699,10 @@
         </div>
       </div>
       <div class="mt-5 flex items-center justify-end gap-2.5">
-        <button onclick="skipCmeStampAndGenerate()" class="px-4 py-2 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
+        <button onclick="skipStampAndProceed()" class="px-4 py-2 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
           Skip
         </button>
-        <button onclick="saveCmeStampAndGenerate()" class="px-4 py-2 text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl transition">
+        <button onclick="saveStampAndProceed()" id="stamp-prompt-save-btn" class="px-4 py-2 text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl transition">
           Save &amp; Generate Card
         </button>
       </div>
@@ -646,26 +729,27 @@
     </div>
   </div>
 
+  <!-- Image Export Preview Modal (Used for both CME Card & Diet Handout PNG) -->
   <div id="cme-image-modal" class="fixed inset-0 bg-slate-900/80 z-50 hidden flex items-center justify-center p-3 sm:p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full flex flex-col shadow-2xl overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-[#071326] text-white">
-        <span class="font-extrabold text-sm">Visual CME Evidence Card</span>
+        <span id="export-img-modal-title" class="font-extrabold text-sm">Visual CME Evidence Card</span>
         <button onclick="document.getElementById('cme-image-modal').classList.add('hidden')" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold text-white">
           ✕ Close
         </button>
       </div>
       <p class="text-center text-xs text-slate-500 pt-3 px-4">
-        High-resolution graphic card ready to share on WhatsApp or insert into presentations.
+        High-resolution graphic card ready to share on WhatsApp or save to your device.
       </p>
       <div class="p-4 flex items-center justify-center overflow-y-auto max-h-[68vh]">
         <canvas id="cme-canvas" class="hidden"></canvas>
-        <img id="cme-preview-img" alt="Visual CME Evidence Card" class="w-full rounded-2xl shadow-lg border border-slate-200" />
+        <img id="cme-preview-img" alt="Exported Graphic Card" class="w-full rounded-2xl shadow-lg border border-slate-200" />
       </div>
       <div class="px-4 py-3.5 border-t border-slate-200 bg-white grid grid-cols-2 gap-2.5">
         <button onclick="shareCmeImage()" class="py-2.5 px-3 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 shadow-xs transition">
           <span>📤</span> <span>Share Image Card</span>
         </button>
-        <a id="btn-download-cme" download="Meditrue360-CME-Card.png" href="#" class="py-2.5 px-3 bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition">
+        <a id="btn-download-cme" download="Meditrue360-Card.png" href="#" class="py-2.5 px-3 bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition">
           <span>⬇</span> <span>Save PNG Image</span>
         </a>
       </div>
@@ -687,7 +771,6 @@
 
   <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-[#071326] text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl z-50 hidden"></div>
 
-  <!-- Medical Compliance Footer -->
   <footer class="bg-white border-t border-slate-200 py-5 px-4 text-center text-[11px] text-slate-500 leading-relaxed max-w-4xl w-full mx-auto">
     <div class="font-bold text-slate-700 mb-1">Meditrue 360™ • By Meditrue Pharmaceuticals</div>
     <p>
@@ -696,6 +779,341 @@
   </footer>
 
   <script>
+    // ==================== MODULE 03: MULTILINGUAL DIET PLANS DATA ====================
+    const DIET_LABELS = {
+      en: {
+        slots: ["Early Morning", "Breakfast", "Mid-Morning Snack", "Lunch", "Evening Snack", "Dinner"],
+        dosTitle: "Key Do's & Don'ts",
+        prefVeg: "Vegetarian",
+        prefNonveg: "Eggetarian / Non-Veg",
+        sharedBy: "Prescribed / Shared by",
+        disclaimer: "General nutritional guide; follow your doctor's specific medical advice."
+      },
+      mr: {
+        slots: ["सकाळी उठल्यावर", "न्याहारी (नाश्ता)", "दुपारपूर्वीचा खाऊ", "दुपारचे जेवण", "संध्याकाळचा खाऊ", "रात्रीचे जेवण"],
+        dosTitle: "महत्त्वाच्या सूचना (काय करावे आणि काय टाळावे)",
+        prefVeg: "शाकाहारी",
+        prefNonveg: "अंडी / मांसाहारी",
+        sharedBy: "सल्ला व माहिती",
+        disclaimer: "ही सर्वसाधारण आहार मार्गदर्शिका आहे; आपल्या डॉक्टरांच्या वैद्यकीय सल्ल्याचे पालन करा."
+      },
+      hi: {
+        slots: ["सुबह उठते ही", "नाश्ता", "दोपहर से पहले", "दोपहर का भोजन", "शाम का नाश्ता", "रात का भोजन"],
+        dosTitle: "ज़रूरी बातें (क्या करें और क्या न करें)",
+        prefVeg: "शाकाहारी",
+        prefNonveg: "अंडा / मांसाहारी",
+        sharedBy: "चिकित्सक द्वारा साझा",
+        disclaimer: "यह सामान्य पोषण मार्गदर्शिका है; कृपया अपने डॉक्टर की विशेष सलाह का पालन करें।"
+      }
+    };
+
+    const DIET_PLANS = {
+      anemia: {
+        title: {
+          en: "Low Hb / Pregnancy Anemia Diet Plan",
+          mr: "कमी हिमोग्लोबिन / गरोदरपणातील अ‍ॅनिमिया आहार योजना",
+          hi: "कम हीमोग्लोबिन / गर्भावस्था में एनीमिया डाइट प्लान"
+        },
+        en: {
+          veg: [
+            "5–6 soaked almonds + 5 black raisins (manuka) + 1 glass lukewarm water",
+            "Nachni (ragi) satva / cheela OR poha with peanuts, green peas & fresh lemon juice",
+            "1 bowl pomegranate / guava OR 1 fresh amla with roasted chana",
+            "2 bajra/jowar bhakri + palak/methi bhaji + 1 bowl moong/masoor dal + beet-carrot koshimbir with lemon",
+            "1 bowl sprouted matki/moong usal OR roasted peanuts & jaggery chikki (small piece)",
+            "2 phulka/bhakri + paneer bhurji / soya chunks sabzi + 1 bowl dal + jeera buttermilk"
+          ],
+          nonveg: [
+            "5–6 soaked almonds + 5 black raisins + 1 glass lukewarm water",
+            "2 boiled eggs / spinach omelette + 1 multigrain toast + fresh orange/amla",
+            "1 bowl pomegranate / guava + handful of roasted chana",
+            "2 bajra/jowar bhakri + home-cooked fish curry / chicken sukka + palak bhaji + lemon salad",
+            "1 boiled egg OR sprouted matki chaat with lemon juice",
+            "2 phulka + palak chicken / egg curry (light oil) + 1 bowl moong dal + cucumber salad"
+          ],
+          dos: [
+            "Pair iron-rich meals with Vitamin C (lemon juice, amla, orange, guava) to boost iron absorption.",
+            "Avoid tea, coffee, or milk 1 hour before and after iron-rich meals or iron tablets.",
+            "Cook leafy greens (palak, methi, rajgira) in an iron kadhai where possible; take calcium & iron supplements at different times."
+          ]
+        },
+        mr: {
+          veg: [
+            "५–६ भिजवलेले बदाम + ५ काळे मनुके + १ ग्लास कोमट पाणी",
+            "नाचणीचे सत्व / थालीपीठ किंवा शेंगदाणे, मटार व लिंबू पिळलेले कांदेपोहे",
+            "१ वाटी डाळिंब / पेरू किंवा १ आवळा आणि मूठभर भाजलेले फुटाणे",
+            "२ बाजरी/ज्वारीची भाकरी + पालक/मेथीची भाजी + १ वाटी मूग/मसूर डाळ + लिंबू पिळलेली बीट-गाजर कोशिंबीर",
+            "१ वाटी मोड आलेल्या मटकी/मुगाची उसळ किंवा शेंगदाणा-गुळाची लहान चिक्की",
+            "२ पोळ्या/भाकरी + पनीर भुर्जी / सोयाबीन भाजी + १ वाटी वरण + जिरे ताक"
+          ],
+          nonveg: [
+            "५–६ भिजवलेले बदाम + ५ काळे मनुके + १ ग्लास कोमट पाणी",
+            "२ उकडलेली अंडी किंवा पालक ऑम्लेट + १ मल्टीग्रेन ब्रेड + संत्री/आवळा",
+            "१ वाटी डाळिंब / पेरू + मूठभर भाजलेले फुटाणे",
+            "२ बाजरी/ज्वारीची भाकरी + घरगुती माशाचे कालवण / चिकन सुक्के + पालक भाजी + लिंबू सलाड",
+            "१ उकडलेले अंडे किंवा लिंबू पिळलेली मटकी चाट",
+            "२ पोळ्या + कमी तेलातील पालक चिकन / अंडा करी + १ वाटी मूग डाळ + काकडी कोशिंबीर"
+          ],
+          dos: [
+            "लोह शोषण वाढवण्यासाठी जेवणासोबत व्हिटॅमिन 'सी' (लिंबू, आवळा, संत्री, पेरू) आवर्जून घ्या.",
+            "जेवणाच्या किंवा आयर्नच्या गोळीच्या १ तास आधी व नंतर चहा, कॉफी किंवा दूध टाळा.",
+            "कॅल्शियम आणि आयर्नच्या गोळ्या एकत्र घेऊ नका; पालेभाज्या शक्यतो लोखंडी कढईत शिजवा."
+          ]
+        },
+        hi: {
+          veg: [
+            "5–6 भीगे बादाम + 5 काली किशमिश + 1 गिलास गुनगुना पानी",
+            "रागी (नाचनी) चीला या मूंगफली, मटर और नींबू के साथ पोहा",
+            "1 कटोरी अनार / अमरूद या 1 ताज़ा आंवला और भुना चना",
+            "2 बाजरा/ज्वार की रोटी + पालक/मेथी की सब्ज़ी + 1 कटोरी मूंग/मसूर दाल + नींबू वाला चुकंदर-गाजर सलाद",
+            "1 कटोरी अंकुरित मूंग/मटकी चाट या गुड़-मूंगफली की छोटी चिक्की",
+            "2 रोटी + पनीर भुर्जी / सोया सब्ज़ी + 1 कटोरी दाल + जीरा छाछ"
+          ],
+          nonveg: [
+            "5–6 भीगे बादाम + 5 काली किशमिश + 1 गिलास गुनगुना पानी",
+            "2 उबले अंडे या पालक ऑमलेट + 1 मल्टीग्रेन टोस्ट + संतरा/आंवला",
+            "1 कटोरी अनार / अमरूद + मुट्ठी भर भुना चना",
+            "2 बाजरा/ज्वार की रोटी + घर की बनी मछली या चिकन करी + पालक सब्ज़ी + नींबू सलाद",
+            "1 उबला अंडा या नींबू वाली अंकुरित मूंग चाट",
+            "2 रोटी + कम तेल में पालक चिकन / अंडा करी + 1 कटोरी मूंग दाल + खीरा सलाद"
+          ],
+          dos: [
+            "आयरन के बेहतर अवशोषण के लिए भोजन के साथ विटामिन C (नींबू, आंवला, संतरा, अमरूद) ज़रूर लें।",
+            "भोजन या आयरन की गोली के 1 घंटे पहले और बाद में चाय, कॉफी या दूध न पिएं।",
+            "आयरन और कैल्शियम की गोलियाँ अलग-अलग समय पर लें; हरी सब्ज़ियाँ संभव हो तो लोहे की कड़ाही में पकाएं।"
+          ]
+        }
+      },
+      gdm: {
+        title: {
+          en: "Gestational Diabetes (GDM) Diet Plan",
+          mr: "गरोदरपणातील मधुमेह (GDM) आहार योजना",
+          hi: "गर्भावस्था मधुमेह (GDM) डाइट प्लान"
+        },
+        en: {
+          veg: [
+            "1 tsp soaked methi (fenugreek) seeds + 4–5 soaked almonds + plain water",
+            "2 moong dal chilla / besan thalipeeth + green mint chutney + 1 cup unsweetened curd",
+            "1 small apple / guava / pear (avoid fruit juices) + 1 tbsp roasted flax/pumpkin seeds",
+            "1.5 jowar/multigrain bhakri + 1 large bowl cucumber-tomato koshimbir + methi/bhindi bhaji + 1 bowl thick dal",
+            "1 bowl roasted chana / makhana OR sprouted moong salad + 1 cup plain buttermilk",
+            "1.5 jowar bhakri / 2 small phulkas + palak paneer / tofu bhaji + 1 bowl lauki/turai sabzi (eat 2 hrs before sleep)"
+          ],
+          nonveg: [
+            "1 tsp soaked methi seeds + 4–5 soaked almonds + plain water",
+            "2 egg whites + 1 whole egg vegetable omelette + 1 small jowar bhakri / multigrain toast",
+            "1 small guava / apple + handful of roasted peanuts",
+            "1.5 jowar bhakri + grilled/curry fish or chicken + 1 large bowl green salad + 1 bowl dal",
+            "1 boiled egg + 1 cup plain spiced buttermilk (tak)",
+            "100 g grilled chicken / fish OR egg bhurji + 1 multigrain roti + sautéed green vegetables"
+          ],
+          dos: [
+            "Eat small, frequent meals every 2.5–3 hours; never skip meals or fast for long periods.",
+            "Avoid white rice, maida, bakery items, sweets, jaggery, honey, and fruit juices—choose whole low-GI fruits.",
+            "Walk gently for 15–20 minutes after lunch and dinner to keep post-meal blood sugar steady."
+          ]
+        },
+        mr: {
+          veg: [
+            "१ चमचा भिजवलेले मेथी दाणे + ४–५ भिजवलेले बदाम + कोमट पाणी",
+            "२ मूग डाळीचे धिरडे / बेसन थालीपीठ + पुदिना चटणी + १ वाटी साधे दही",
+            "१ लहान सफरचंद / पेरू (फळांचा रस टाळा) + १ चमचा भाजलेले जवस/भोपळ्याच्या बिया",
+            "१.५ ज्वारी/मल्टीग्रेन भाकरी + १ मोठी वाटी काकडी-टोमॅटो कोशिंबीर + मेथी/भेंडी भाजी + १ वाटी घट्ट वरण",
+            "१ वाटी भाजलेले फुटाणे / मखाणे किंवा मोड आलेल्या मुगाची कोशिंबीर + १ कप साधे ताक",
+            "१.५ ज्वारी भाकरी / २ लहान पोळ्या + पालक पनीर + दुधी/दोडक्याची भाजी (झोपण्यापूर्वी २ तास आधी जेवा)"
+          ],
+          nonveg: [
+            "१ चमचा भिजवलेले मेथी दाणे + ४–५ भिजवलेले बदाम + कोमट पाणी",
+            "२ अंड्याचा पांढरा भाग + १ संपूर्ण अंडे भाजी ऑम्लेट + १ लहान ज्वारी भाकरी / मल्टीग्रेन टोस्ट",
+            "१ लहान पेरू / सफरचंद + मूठभर भाजलेले शेंगदाणे",
+            "१.५ ज्वारी भाकरी + कमी तेलातील मासे किंवा चिकन + १ मोठी वाटी हिरवे सलाड + १ वाटी डाळ",
+            "१ उकडलेले अंडे + १ कप साधे जिरे ताक",
+            "१०० ग्रॅम ग्रिल्ड चिकन / मासे किंवा अंडा भुर्जी + १ मल्टीग्रेन पोळी + हिरवी पालेभाजी"
+          ],
+          dos: [
+            "दर २.५ ते ३ तासांनी थोडे-थोडे खा; जास्त वेळ उपाशी राहू नका.",
+            "पांढरा भात, मैदा, बेकरी पदार्थ, गोड, गूळ, मध आणि फळांचे ज्यूस पूर्णपणे टाळा.",
+            "दुपारच्या व रात्रीच्या जेवणानंतर १५–२० मिनिटे सावकाश चाला—त्यामुळे शुगर नियंत्रणात राहते."
+          ]
+        },
+        hi: {
+          veg: [
+            "1 चम्मच भीगा मेथी दाना + 4–5 भीगे बादाम + सादा पानी",
+            "2 मूंग दाल चीला / बेसन चीला + हरी चटनी + 1 कटोरी सादा दही",
+            "1 छोटा सेब / अमरूद (जूस न लें) + 1 चम्मच भुनी अलसी/कद्दू के बीज",
+            "1.5 ज्वार/मल्टीग्रेन रोटी + 1 बड़ी कटोरी खीरा-टमाटर सलाद + मेथी/भिंडी सब्ज़ी + 1 कटोरी गाढ़ी दाल",
+            "1 कटोरी भुना चना / मखाना या अंकुरित मूंग सलाद + 1 गिलास सादा छाछ",
+            "1.5 ज्वार/मल्टीग्रेन रोटी + पालक पनीर + लौकी/तोरई सब्ज़ी (सोने से 2 घंटे पहले खाएं)"
+          ],
+          nonveg: [
+            "1 चम्मच भीगा मेथी दाना + 4–5 भीगे बादाम + सादा पानी",
+            "2 अंडे का सफेद भाग + 1 पूरा अंडा वेज ऑमलेट + 1 मल्टीग्रेन टोस्ट",
+            "1 छोटा अमरूद / सेब + मुट्ठी भर भुनी मूंगफली",
+            "1.5 ज्वार रोटी + कम तेल में पकी मछली या चिकन + 1 बड़ी कटोरी सलाद + 1 कटोरी दाल",
+            "1 उबला अंडा + 1 गिलास जीरा छाछ",
+            "100 ग्राम ग्रिल्ड चिकन / मछली या अंडा भुर्जी + 1 मल्टीग्रेन रोटी + हरी सब्ज़ी"
+          ],
+          dos: [
+            "हर 2.5 से 3 घंटे में थोड़ा-थोड़ा खाएं; लंबे समय तक भूखे न रहें।",
+            "सफेद चावल, मैदा, मिठाई, गुड़, शहद और फलों के जूस से बचें; साबुत कम-मीठे फल खाएं।",
+            "दोपहर और रात के भोजन के बाद 15–20 मिनट हल्की सैर करें ताकि शुगर नियंत्रित रहे।"
+          ]
+        }
+      },
+      pcos: {
+        title: {
+          en: "PCOS & Weight Balance Diet Plan",
+          mr: "PCOS आणि वजन संतुलन आहार योजना",
+          hi: "PCOS और वज़न संतुलन डाइट प्लान"
+        },
+        en: {
+          veg: [
+            "1 glass warm water with 1/2 tsp cinnamon/methi water + 5 soaked almonds + 2 walnuts",
+            "2 moong dal / nachni dosa OR vegetable oats upma with flaxseed powder",
+            "1 bowl papaya / berries / guava + 1 tbsp pumpkin & sunflower seeds",
+            "1 jowar/bajra bhakri + 1 large bowl sprouts/paneer salad + leafy sabzi + 1 bowl dal + buttermilk",
+            "1 cup green tea / unsweetened spearmint tea + roasted chana or makhana",
+            "1 bowl moong dal khichdi with lots of veggies OR 100 g paneer/tofu tikka + stir-fried veggies (finish by 8 PM)"
+          ],
+          nonveg: [
+            "1 glass warm cinnamon/methi water + 5 soaked almonds + 2 walnuts",
+            "2 boiled eggs / veg egg bhurji + 1 small nachni/jowar bhakri",
+            "1 bowl papaya / guava + 1 tbsp pumpkin & flax seeds",
+            "1 jowar/bajra bhakri + 100 g home-style fish/chicken curry + large cucumber salad + leafy sabzi",
+            "1 cup spearmint/green tea + 1 boiled egg OR roasted chana",
+            "Clear chicken/veg soup + 100 g grilled fish/chicken + sautéed broccoli/beans (finish by 8 PM)"
+          ],
+          dos: [
+            "Fill half your plate with non-starchy vegetables & protein to lower insulin spikes.",
+            "Cut out refined sugar, sugary tea/coffee, maida, packaged snacks, and deep-fried foods.",
+            "Combine this diet with 30–40 minutes of brisk walking or strength training daily and 7–8 hours of sleep."
+          ]
+        },
+        mr: {
+          veg: [
+            "१ ग्लास कोमट दालचिनी/मेथीचे पाणी + ५ भिजवलेले बदाम + २ अक्रोड",
+            "२ मूग डाळ / नाचणी डोसा किंवा जवस पावडर टाकलेला भाज्यांचा ओट्स उपमा",
+            "१ वाटी पपई / पेरू + १ चमचा भोपळा व सूर्यफूल बिया",
+            "१ ज्वारी/बाजरीची भाकरी + १ मोठी वाटी मोड आलेली कडधान्ये/पनीर सलाड + पालेभाजी + १ वाटी वरण + ताक",
+            "१ कप ग्रीन टी / साधा पुदिना चहा + मूठभर भाजलेले फुटाणे किंवा मखाणे",
+            "भाज्या घातलेली १ वाटी मूग डाळ खिचडी किंवा १०० ग्रॅम पनीर टिक्का + भाज्या (रात्री ८ पर्यंत जेवा)"
+          ],
+          nonveg: [
+            "१ ग्लास कोमट दालचिनी/मेथीचे पाणी + ५ भिजवलेले बदाम + २ अक्रोड",
+            "२ उकडलेली अंडी / अंडा भुर्जी + १ लहान नाचणी/ज्वारी भाकरी",
+            "१ वाटी पपई / पेरू + १ चमचा भोपळा व जवस बिया",
+            "१ ज्वारी/बाजरीची भाकरी + १०० ग्रॅम घरगुती मासे/चिकन + मोठी वाटी काकडी सलाड + पालेभाजी",
+            "१ कप ग्रीन टी + १ उकडलेले अंडे किंवा भाजलेले फुटाणे",
+            "चिकन/व्हेज सूप + १०० ग्रॅम ग्रिल्ड मासे/चिकन + उकडलेल्या हिरव्या भाज्या (रात्री ८ पर्यंत जेवा)"
+          ],
+          dos: [
+            "इन्सुलिन नियंत्रणात ठेवण्यासाठी ताटाचा अर्धा भाग हिरव्या भाज्या आणि प्रथिनांनी (डाळी, पनीर, कडधान्ये) भरा.",
+            "साखर, गोड चहा/कॉफी, मैदा, पॅकेटबंद स्नॅक्स आणि तळलेले पदार्थ पूर्णपणे टाळा.",
+            "रोज ३०–४० मिनिटे झपाझप चालणे किंवा व्यायाम करा आणि ७–८ तास शांत झोप घ्या."
+          ]
+        },
+        hi: {
+          veg: [
+            "1 गिलास गुनगुना दालचीनी/मेथी पानी + 5 भीगे बादाम + 2 अखरोट",
+            "2 मूंग दाल / रागी डोसा या अलसी पाउडर के साथ वेजिटेबल ओट्स उपमा",
+            "1 कटोरी पपीता / अमरूद + 1 चम्मच कद्दू व सूरजमुखी के बीज",
+            "1 ज्वार/बाजरा रोटी + 1 बड़ी कटोरी अंकुरित/पनीर सलाद + हरी सब्ज़ी + 1 कटोरी दाल + छाछ",
+            "1 कप ग्रीन टी / बिना चीनी पुदीना चाय + भुना चना या मखाना",
+            "सब्ज़ियों वाली मूंग दाल खिचड़ी या 100 ग्राम पनीर टिक्का + हरी सब्ज़ियाँ (रात 8 बजे तक खाएं)"
+          ],
+          nonveg: [
+            "1 गिलास गुनगुना दालचीनी/मेथी पानी + 5 भीगे बादाम + 2 अखरोट",
+            "2 उबले अंडे / वेज अंडा भुर्जी + 1 छोटी रागी/ज्वार रोटी",
+            "1 कटोरी पपीता / अमरूद + 1 चम्मच कद्दू व अलसी के बीज",
+            "1 ज्वार/बाजरा रोटी + 100 ग्राम घर की बनी मछली/चिकन + बड़ा खीरा सलाद + हरी सब्ज़ी",
+            "1 कप ग्रीन टी + 1 उबला अंडा या भुना चना",
+            "चिकन/वेज सूप + 100 ग्राम ग्रिल्ड मछली/चिकन + हल्की पकी हरी सब्ज़ियाँ (रात 8 बजे तक खाएं)"
+          ],
+          dos: [
+            "इंसुलिन को संतुलित रखने के लिए अपनी थाली का आधा हिस्सा हरी सब्ज़ियों और प्रोटीन से भरें।",
+            "चीनी, मीठी चाय/कॉफी, मैदा, पैकेट वाले स्नैक्स और तले हुए भोजन से परहेज़ करें।",
+            "रोज़ाना 30–40 मिनट तेज़ चलें या व्यायाम करें और 7–8 घंटे की पूरी नींद लें।"
+          ]
+        }
+      },
+      pregnancy: {
+        title: {
+          en: "Healthy Pregnancy (Trimester Guide) Diet Plan",
+          mr: "निरोगी गरोदरपण (त्रैमासिक मार्गदर्शिका) आहार योजना",
+          hi: "स्वस्थ गर्भावस्था (तिमाही गाइड) डाइट प्लान"
+        },
+        en: {
+          veg: [
+            "5 soaked almonds + 2 walnuts + 1 glass lukewarm milk (add dry ginger/cardamom if nauseous in 1st trimester)",
+            "1 bowl vegetable poha / upma / idli-sambar OR 2 nachni-methi thalipeeth with fresh curd",
+            "1 seasonal whole fruit (banana/apple/orange/pomegranate) + 1 glass fresh coconut water",
+            "2 wheat/jowar rotis + 1 bowl thick dal (varan) with 1 tsp ghee + leafy sabzi + 1 bowl curd + koshimbir",
+            "1 bowl sprouted matki/moong OR roasted makhana + 1 glass buttermilk/milk",
+            "2 phulkas / dal khichdi + paneer/soya sabzi + 1 bowl mild vegetable soup + 1 cup warm milk at bedtime"
+          ],
+          nonveg: [
+            "5 soaked almonds + 2 walnuts + 1 glass lukewarm milk",
+            "2 well-cooked boiled eggs / omelette + 1 multigrain toast or vegetable upma",
+            "1 seasonal whole fruit (apple/orange/pomegranate) + 1 glass fresh coconut water",
+            "2 wheat/jowar rotis + 1 bowl dal with 1 tsp ghee + well-cooked low-mercury fish/chicken curry + salad + curd",
+            "1 boiled egg OR roasted chana/peanuts + 1 glass buttermilk",
+            "2 phulkas + light home-cooked chicken/egg curry + leafy vegetable + 1 cup warm milk at bedtime"
+          ],
+          dos: [
+            "1st Trimester: Focus on small, dry, frequent meals & folate-rich greens; 2nd & 3rd Trimester: Add +1 extra protein serving (dal, paneer, curd, eggs) daily.",
+            "Drink 2.5–3 liters of clean water daily; always wash fruits/vegetables thoroughly and eat only freshly cooked food.",
+            "Avoid raw/undercooked eggs, unpasteurized milk, raw papaya, excess caffeine, and outside street food."
+          ]
+        },
+        mr: {
+          veg: [
+            "५ भिजवलेले बदाम + २ अक्रोड + १ ग्लास कोमट दूध (पहिल्या ३ महिन्यात मळमळ असल्यास वेलची/सुंठ घाला)",
+            "१ वाटी भाज्यांचे पोहे / उपमा / इडली-सांबार किंवा २ नाचणी-मेथी थालीपीठ आणि ताजे दही",
+            "१ हंगामी फळ (सफरचंद/संत्री/डाळिंब/केळे) + १ ग्लास ताजे नारळपाणी",
+            "२ पोळ्या/ज्वारीची भाकरी + १ चमचा साजूक तुपाचे घट्ट वरण + पालेभाजी + १ वाटी दही + कोशिंबीर",
+            "१ वाटी मोड आलेली मटकी/मूग किंवा भाजलेले मखाणे + १ ग्लास ताक/दूध",
+            "२ पोळ्या / डाळ खिचडी + पनीर/सोयाबीन भाजी + सूप + झोपताना १ कप कोमट दूध"
+          ],
+          nonveg: [
+            "५ भिजवलेले बदाम + २ अक्रोड + १ ग्लास कोमट दूध",
+            "२ पूर्ण शिजवलेली उकडलेली अंडी / ऑम्लेट + १ मल्टीग्रेन टोस्ट किंवा भाज्यांचा उपमा",
+            "१ हंगामी फळ (सफरचंद/संत्री/डाळिंब) + १ ग्लास ताजे नारळपाणी",
+            "२ पोळ्या/भाकरी + १ चमचा तुपाचे वरण + पूर्ण शिजवलेले घरगुती मासे/चिकन + कोशिंबीर + दही",
+            "१ उकडलेले अंडे किंवा भाजलेले फुटाणे/शेंगदाणे + १ ग्लास ताक",
+            "२ पोळ्या + कमी मसाल्याची घरगुती चिकन/अंडा भाजी + पालेभाजी + झोपताना १ कप कोमट दूध"
+          ],
+          dos: [
+            "पहिली तिमाही: थोडे-थोडे व पचायला हलके खा आणि पालेभाज्या वाढवा; दुसरी-तिसरी तिमाही: रोज प्रथिने (डाळ, पनीर, दही, अंडी) वाढवा.",
+            "रोज २.५ ते ३ लिटर स्वच्छ पाणी प्या; फळे-भाज्या स्वच्छ धुवून फक्त ताजे शिजवलेले अन्न खा.",
+            "अर्धवट शिजवलेली अंडी, न उकळलेले दूध, कच्ची पपई, जास्त चहा-कॉफी आणि बाहेरचे उघड्यावरचे पदार्थ टाळा."
+          ]
+        },
+        hi: {
+          veg: [
+            "5 भीगे बादाम + 2 अखरोट + 1 गिलास गुनगुना दूध (पहली तिमाही में मितली हो तो थोड़ी इलायची डालें)",
+            "1 कटोरी वेजिटेबल पोहा / उपमा / इडली-सांभर या 2 रागी-मेथी पराठा और ताज़ा दही",
+            "1 मौसमी फल (सेब/संतरा/अनार/केला) + 1 गिलास ताज़ा नारियल पानी",
+            "2 गेहूँ/ज्वार की रोटी + 1 चम्मच घी वाली गाढ़ी दाल + हरी सब्ज़ी + 1 कटोरी दही + सलाद",
+            "1 कटोरी अंकुरित मूंग/मटकी या भुना मखाना + 1 गिलास छाछ/दूध",
+            "2 रोटी / दाल खिचड़ी + पनीर/सोया सब्ज़ी + हल्का वेज सूप + सोते समय 1 कप गुनगुना दूध"
+          ],
+          nonveg: [
+            "5 भीगे बादाम + 2 अखरोट + 1 गिलास गुनगुना दूध",
+            "2 अच्छी तरह उबले अंडे / ऑमलेट + 1 मल्टीग्रेन टोस्ट या वेजिटेबल उपमा",
+            "1 मौसमी फल (सेब/संतरा/अनार) + 1 गिलास ताज़ा नारियल पानी",
+            "2 गेहूँ/ज्वार की रोटी + 1 चम्मच घी वाली दाल + अच्छी तरह पकी घर की मछली/चिकन करी + सलाद + दही",
+            "1 उबला अंडा या भुना चना/मूंगफली + 1 गिलास छाछ",
+            "2 रोटी + कम मसाले वाली घर की चिकन/अंडा करी + हरी सब्ज़ी + सोते समय 1 कप गुनगुना दूध"
+          ],
+          dos: [
+            "पहली तिमाही: थोड़ा-थोड़ा हल्का भोजन और हरी सब्ज़ियाँ लें; दूसरी व तीसरी तिमाही: रोज़ाना प्रोटीन (दाल, पनीर, दही, अंडा) बढ़ाएं।",
+            "रोज़ाना 2.5 से 3 लीटर साफ पानी पिएं; हमेशा ताज़ा पका हुआ घर का भोजन ही खाएं।",
+            "अधपके अंडे, कच्चा दूध, कच्चा पपीता, अधिक चाय/कॉफी और बाहर का खुला खाना न खाएं।"
+          ]
+        }
+      }
+    };
+
     // ==================== 12 LANDMARK OB/GYN & IVF TRIALS ====================
     const LANDMARK_TRIALS = [
       {
@@ -993,9 +1411,10 @@
       activeModalCopyText: '',
       activeDossierCopyText: '',
       currentCmeBlob: null,
-      pendingCmeIdx: null,
-      cmePromptDeclinedSession: false,
-      savedScrollY: 0
+      pendingAction: null,
+      stampPromptDeclinedSession: false,
+      savedScrollY: 0,
+      diet: { lang: 'en', cond: 'anemia', pref: 'veg' }
     };
 
     function showToast(msg) {
@@ -1023,7 +1442,6 @@
       }
     }
 
-    // Build immediate high-impact OB/GYN & IVF feed with posted results on desk open
     function getDefaultInstantFeed() {
       const syncedWithResults = (state.syncedWorldTrials || [])
         .filter(t => isStrictlyObGyn(t) && t.hasResults)
@@ -1050,6 +1468,7 @@
       updateSavedCount();
       renderLandmarkStrip();
       renderBriefings();
+      renderDietPortal();
       if (localStorage.getItem('meditrue_a2hs_dismissed') === '1') {
         const bar = document.getElementById('a2hs-tip-bar');
         if (bar) bar.classList.add('hidden');
@@ -1067,6 +1486,353 @@
       if (bar) bar.classList.add('hidden');
     }
 
+    function loadDoctorProfile() {
+      const saved = JSON.parse(localStorage.getItem('meditrue_doc_profile') || 'null');
+      const badge = document.getElementById('home-doc-badge');
+      const dietBadge = document.getElementById('diet-doc-badge');
+      if (badge) badge.textContent = (saved && saved.name) ? saved.name : 'Personalize';
+      if (dietBadge) dietBadge.textContent = (saved && saved.name) ? saved.name : 'Personalize Clinic Stamp';
+      renderDietPortal();
+    }
+
+    function openPersonalizeModal() {
+      const saved = JSON.parse(localStorage.getItem('meditrue_doc_profile') || '{}');
+      document.getElementById('doc-name-input').value = saved.name || '';
+      document.getElementById('doc-reg-input').value = saved.reg || '';
+      document.getElementById('personalize-modal').classList.remove('hidden');
+    }
+    function closePersonalizeModal() {
+      document.getElementById('personalize-modal').classList.add('hidden');
+    }
+    function saveDoctorProfile() {
+      const name = document.getElementById('doc-name-input').value.trim();
+      const reg = document.getElementById('doc-reg-input').value.trim();
+      localStorage.setItem('meditrue_doc_profile', JSON.stringify({ name, reg }));
+      loadDoctorProfile();
+      closePersonalizeModal();
+      showToast('Saved clinical profile');
+    }
+
+    // ==================== NAVIGATION ====================
+    function hideAllViews() {
+      document.getElementById('home-view').classList.add('hidden');
+      document.getElementById('evidence-desk').classList.add('hidden');
+      document.getElementById('diet-portal').classList.add('hidden');
+      document.getElementById('full-reader-page').classList.add('hidden');
+    }
+
+    function backToHome() {
+      hideAllViews();
+      document.getElementById('home-view').classList.remove('hidden');
+      window.scrollTo(0, 0);
+    }
+
+    function openEvidenceDesk() {
+      hideAllViews();
+      document.getElementById('evidence-desk').classList.remove('hidden');
+      window.scrollTo(0, 0);
+
+      const instantItems = getDefaultInstantFeed();
+      state.currentItems = instantItems;
+      document.getElementById('registry-count-label').textContent = `High-Impact OB/GYN & IVF Evidence • ${instantItems.length} Studies with Results (Live Syncing...)`;
+      updateEvidenceSnapshotBar(instantItems);
+      renderEvidenceFeed(instantItems);
+      executeEvidenceSearch();
+    }
+
+    function openDietPortal() {
+      hideAllViews();
+      document.getElementById('diet-portal').classList.remove('hidden');
+      renderDietPortal();
+      window.scrollTo(0, 0);
+    }
+
+    function launchBriefingFromHome(label) {
+      openEvidenceDesk();
+      const idx = ALL_BRIEFINGS.findIndex(b => b.label === label);
+      if (idx > -1) {
+        if (idx >= 6) state.showAllBriefings = true;
+        selectBriefing(idx);
+      }
+    }
+
+    // ==================== MODULE 03: DIET PORTAL LOGIC ====================
+    function setDietLang(lang) {
+      state.diet.lang = lang;
+      ['en', 'mr', 'hi'].forEach(l => {
+        const btn = document.getElementById(`diet-lang-${l}`);
+        if (!btn) return;
+        if (l === lang) btn.className = 'py-2 px-3 rounded-xl text-xs font-extrabold border transition pill-active';
+        else btn.className = 'py-2 px-3 rounded-xl text-xs font-extrabold border border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-100 transition';
+      });
+      renderDietPortal();
+    }
+
+    function setDietCond(cond) {
+      state.diet.cond = cond;
+      ['anemia', 'gdm', 'pcos', 'pregnancy'].forEach(c => {
+        const btn = document.getElementById(`diet-cond-${c}`);
+        if (!btn) return;
+        if (c === cond) btn.className = 'px-3 py-2 rounded-xl text-xs font-bold border transition brief-active';
+        else btn.className = 'px-3 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-100 transition';
+      });
+      renderDietPortal();
+    }
+
+    function setDietPref(pref) {
+      state.diet.pref = pref;
+      ['veg', 'nonveg'].forEach(p => {
+        const btn = document.getElementById(`diet-pref-${p}`);
+        if (!btn) return;
+        if (p === pref) btn.className = 'py-2 px-3 rounded-xl text-xs font-bold border transition filter-active';
+        else btn.className = 'py-2 px-3 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-100 transition';
+      });
+      renderDietPortal();
+    }
+
+    function getCurrentDietData() {
+      const { lang, cond, pref } = state.diet;
+      const planObj = DIET_PLANS[cond];
+      const lbl = DIET_LABELS[lang];
+      const meals = planObj[lang][pref];
+      const dos = planObj[lang].dos;
+      const title = planObj.title[lang];
+      const prefLabel = pref === 'veg' ? lbl.prefVeg : lbl.prefNonveg;
+      return { lang, cond, pref, title, prefLabel, slots: lbl.slots, meals, dos, dosTitle: lbl.dosTitle, sharedBy: lbl.sharedBy, disclaimer: lbl.disclaimer };
+    }
+
+    function renderDietPortal() {
+      const container = document.getElementById('diet-chart-container');
+      if (!container) return;
+      const d = getCurrentDietData();
+      const doc = JSON.parse(localStorage.getItem('meditrue_doc_profile') || '{}');
+      const stampText = [doc.name, doc.reg].filter(Boolean).join(' • ');
+
+      container.innerHTML = `
+        <div class="bg-gradient-to-r from-[#061326] to-[#0f766e] text-white p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/15 text-emerald-200">
+              ${d.prefLabel}
+            </span>
+            ${stampText ? `<span class="text-[11px] font-bold text-amber-200">${stampText}</span>` : `<span class="text-[11px] text-sky-200">Meditrue 360™ Patient Guide</span>`}
+          </div>
+          <h2 class="text-lg sm:text-xl font-extrabold leading-snug">${d.title}</h2>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-2.5">
+          ${d.slots.map((slot, i) => `
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-4">
+              <div class="text-xs font-extrabold text-teal-800 sm:w-40 shrink-0">${slot}</div>
+              <div class="text-xs sm:text-sm text-slate-800 leading-relaxed font-medium">${d.meals[i]}</div>
+            </div>
+          `).join('')}
+
+          <div class="mt-4 p-4 rounded-2xl bg-amber-50/80 border border-amber-200">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-amber-900 mb-2">${d.dosTitle}</div>
+            <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-800 leading-relaxed">
+              ${d.dos.map(item => `<li>${item}</li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="pt-2 text-[11px] text-slate-500 text-center">
+            ${d.disclaimer}
+          </div>
+        </div>
+      `;
+    }
+
+    // Unified Optional Stamp Prompt for CME Card & Diet Exports
+    function requestDietExport(type) {
+      const saved = JSON.parse(localStorage.getItem('meditrue_doc_profile') || '{}');
+      const hasName = Boolean(saved && saved.name && saved.name.trim());
+      if (!hasName && !state.stampPromptDeclinedSession) {
+        state.pendingAction = { type: type === 'wa' ? 'diet_wa' : 'diet_png' };
+        document.getElementById('stamp-prompt-title').textContent = 'Stamp this Patient Diet Handout with your Name & Clinic? (Optional — saved only on your device)';
+        document.getElementById('stamp-prompt-save-btn').textContent = type === 'wa' ? 'Save & Share on WhatsApp' : 'Save & Generate Handout';
+        document.getElementById('cme-prompt-name').value = '';
+        document.getElementById('cme-prompt-clinic').value = saved.reg || '';
+        document.getElementById('cme-prompt-modal').classList.remove('hidden');
+        return;
+      }
+      if (type === 'wa') shareDietOnWhatsApp();
+      else generateDietHandoutPng();
+    }
+
+    function requestVisualCmeCard(idx) {
+      const saved = JSON.parse(localStorage.getItem('meditrue_doc_profile') || '{}');
+      const hasName = Boolean(saved && saved.name && saved.name.trim());
+      if (!hasName && !state.stampPromptDeclinedSession) {
+        state.pendingAction = { type: 'cme', idx };
+        document.getElementById('stamp-prompt-title').textContent = 'Stamp this CME Card with your Name & Clinic? (Optional — saved only on your device)';
+        document.getElementById('stamp-prompt-save-btn').textContent = 'Save & Generate Card';
+        document.getElementById('cme-prompt-name').value = '';
+        document.getElementById('cme-prompt-clinic').value = saved.reg || '';
+        document.getElementById('cme-prompt-modal').classList.remove('hidden');
+        return;
+      }
+      generateVisualCmeCard(idx);
+    }
+
+    function executePendingAction() {
+      const act = state.pendingAction;
+      state.pendingAction = null;
+      if (!act) return;
+      if (act.type === 'cme') generateVisualCmeCard(act.idx);
+      else if (act.type === 'diet_wa') shareDietOnWhatsApp();
+      else if (act.type === 'diet_png') generateDietHandoutPng();
+    }
+
+    function saveStampAndProceed() {
+      const name = document.getElementById('cme-prompt-name').value.trim();
+      const clinic = document.getElementById('cme-prompt-clinic').value.trim();
+      if (name || clinic) {
+        localStorage.setItem('meditrue_doc_profile', JSON.stringify({ name, reg: clinic }));
+        loadDoctorProfile();
+      }
+      document.getElementById('cme-prompt-modal').classList.add('hidden');
+      executePendingAction();
+    }
+
+    function skipStampAndProceed() {
+      state.stampPromptDeclinedSession = true;
+      document.getElementById('cme-prompt-modal').classList.add('hidden');
+      executePendingAction();
+    }
+
+    function shareDietOnWhatsApp() {
+      const d = getCurrentDietData();
+      const doc = JSON.parse(localStorage.getItem('meditrue_doc_profile') || '{}');
+      const docStamp = [doc.name, doc.reg].filter(Boolean).join(', ');
+      const headerLine = docStamp ? `*Prescribed/Shared by ${docStamp}*\n\n` : '';
+
+      const mealLines = d.slots.map((slot, i) => `• *${slot}:* ${d.meals[i]}`).join('\n');
+      const dosLines = d.dos.map(item => `✓ ${item}`).join('\n');
+
+      const text = `${headerLine}🥗 *${d.title}* (${d.prefLabel})\n\n${mealLines}\n\n*${d.dosTitle}:*\n${dosLines}\n\n_${d.disclaimer}_\nPowered by Meditrue 360™`;
+
+      if (navigator.share) {
+        navigator.share({ text }).catch(() => {
+          window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+        });
+      } else {
+        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+      }
+    }
+
+    function generateDietHandoutPng() {
+      const d = getCurrentDietData();
+      const doc = JSON.parse(localStorage.getItem('meditrue_doc_profile') || '{}');
+      const canvas = document.getElementById('cme-canvas');
+      const ctx = canvas.getContext('2d');
+      const W = 1080;
+      const H = 1520;
+      canvas.width = W;
+      canvas.height = H;
+
+      const fontBase = "'Plus Jakarta Sans', 'Noto Sans Devanagari', Arial, sans-serif";
+
+      // Background
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, H);
+
+      // Header
+      const grad = ctx.createLinearGradient(0, 0, W, 220);
+      grad.addColorStop(0, '#020611');
+      grad.addColorStop(1, '#0f766e');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, 220);
+
+      // Doctor / Clinic Header
+      const docStamp = [doc.name, doc.reg].filter(Boolean).join('  •  ');
+      ctx.fillStyle = '#fde68a';
+      ctx.font = `bold 24px ${fontBase}`;
+      ctx.fillText(docStamp || 'PATIENT NUTRITION HANDOUT', 52, 62);
+
+      // Title
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `bold 38px ${fontBase}`;
+      wrapCanvasText(ctx, d.title, 52, 118, 976, 46, 2);
+
+      // Diet Pref Pill
+      ctx.fillStyle = 'rgba(255,255,255,0.18)';
+      ctx.beginPath();
+      ctx.roundRect(52, 174, 280, 32, 16);
+      ctx.fill();
+      ctx.fillStyle = '#a7f3d0';
+      ctx.font = `bold 19px ${fontBase}`;
+      ctx.fillText(d.prefLabel, 70, 197);
+
+      // Meal Rows
+      let y = 256;
+      d.slots.forEach((slot, i) => {
+        ctx.fillStyle = '#f8fafc';
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(48, y, 984, 124, 16);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#0f766e';
+        ctx.font = `bold 22px ${fontBase}`;
+        ctx.fillText(slot, 72, y + 36);
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = `24px ${fontBase}`;
+        wrapCanvasText(ctx, d.meals[i], 72, y + 72, 936, 32, 2);
+
+        y += 138;
+      });
+
+      // Key Do's & Don'ts Box
+      y += 10;
+      ctx.fillStyle = '#fffbeb';
+      ctx.strokeStyle = '#fde68a';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(48, y, 984, 276, 18);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#92400e';
+      ctx.font = `bold 23px ${fontBase}`;
+      ctx.fillText(d.dosTitle, 72, y + 40);
+
+      let dy = y + 78;
+      ctx.fillStyle = '#1e293b';
+      ctx.font = `22px ${fontBase}`;
+      d.dos.forEach(item => {
+        dy = wrapCanvasText(ctx, `• ${item}`, 72, dy, 936, 30, 2);
+        dy += 6;
+      });
+
+      // Footer + Disclaimer
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(48, H - 108);
+      ctx.lineTo(W - 48, H - 108);
+      ctx.stroke();
+
+      ctx.fillStyle = '#475569';
+      ctx.font = `19px ${fontBase}`;
+      ctx.fillText(d.disclaimer, 52, H - 68);
+
+      ctx.fillStyle = '#0f766e';
+      ctx.font = `bold 20px ${fontBase}`;
+      ctx.fillText('Powered by Meditrue 360™  •  meditrue360.github.io', 52, H - 32);
+
+      const dataUrl = canvas.toDataURL('image/png');
+      document.getElementById('export-img-modal-title').textContent = 'Clinic-Branded Patient Diet Handout';
+      document.getElementById('cme-preview-img').src = dataUrl;
+      document.getElementById('btn-download-cme').href = dataUrl;
+      document.getElementById('btn-download-cme').download = `Meditrue360-Diet-${d.cond}-${d.lang}.png`;
+
+      canvas.toBlob(blob => { state.currentCmeBlob = blob; }, 'image/png');
+      document.getElementById('cme-image-modal').classList.remove('hidden');
+    }
+
+    // ==================== MODULE 01: EVIDENCE DESK LOGIC ====================
     function toggleFiltersAccordion() {
       state.filtersAccordionOpen = !state.filtersAccordionOpen;
       const panel = document.getElementById('filters-accordion-panel');
@@ -1156,71 +1922,10 @@
       openReadFull(0);
     }
 
-    function loadDoctorProfile() {
-      const saved = JSON.parse(localStorage.getItem('meditrue_doc_profile') || 'null');
-      const badge = document.getElementById('home-doc-badge');
-      if (badge) {
-        badge.textContent = (saved && saved.name) ? saved.name : 'Personalize';
-      }
-    }
-    function openPersonalizeModal() {
-      const saved = JSON.parse(localStorage.getItem('meditrue_doc_profile') || '{}');
-      document.getElementById('doc-name-input').value = saved.name || '';
-      document.getElementById('doc-reg-input').value = saved.reg || '';
-      document.getElementById('personalize-modal').classList.remove('hidden');
-    }
-    function closePersonalizeModal() {
-      document.getElementById('personalize-modal').classList.add('hidden');
-    }
-    function saveDoctorProfile() {
-      const name = document.getElementById('doc-name-input').value.trim();
-      const reg = document.getElementById('doc-reg-input').value.trim();
-      localStorage.setItem('meditrue_doc_profile', JSON.stringify({ name, reg }));
-      loadDoctorProfile();
-      closePersonalizeModal();
-      showToast('Saved clinical profile');
-    }
-
-    function openEvidenceDesk() {
-      document.getElementById('home-view').classList.add('hidden');
-      document.getElementById('full-reader-page').classList.add('hidden');
-      document.getElementById('evidence-desk').classList.remove('hidden');
-      window.scrollTo(0, 0);
-
-      // Pre-load instant evidence with posted results immediately on desk open
-      const instantItems = getDefaultInstantFeed();
-      state.currentItems = instantItems;
-      document.getElementById('registry-count-label').textContent = `High-Impact OB/GYN & IVF Evidence • ${instantItems.length} Studies with Results (Live Syncing...)`;
-      updateEvidenceSnapshotBar(instantItems);
-      renderEvidenceFeed(instantItems);
-
-      executeEvidenceSearch();
-    }
-
-    function launchBriefingFromHome(label) {
-      openEvidenceDesk();
-      const idx = ALL_BRIEFINGS.findIndex(b => b.label === label);
-      if (idx > -1) {
-        if (idx >= 6) state.showAllBriefings = true;
-        selectBriefing(idx);
-      }
-    }
-
-    function backToHome() {
-      document.getElementById('evidence-desk').classList.add('hidden');
-      document.getElementById('full-reader-page').classList.add('hidden');
-      document.getElementById('home-view').classList.remove('hidden');
-      window.scrollTo(0, 0);
-    }
-
     function renderBriefings() {
       const box = document.getElementById('briefings-container');
       const visibleList = state.showAllBriefings ? ALL_BRIEFINGS : ALL_BRIEFINGS.slice(0, 6);
-
-      document.getElementById('briefings-toggle-label').textContent = state.showAllBriefings
-        ? 'Collapse to Top 6 ▴'
-        : 'Show All 24 Briefings ▾';
-
+      document.getElementById('briefings-toggle-label').textContent = state.showAllBriefings ? 'Collapse to Top 6 ▴' : 'Show All 24 Briefings ▾';
       box.innerHTML = visibleList.map((b, i) => {
         const isSelected = (state.activeBriefing === i);
         return `
@@ -1291,12 +1996,7 @@
     }
 
     function syncQuickChipStyles() {
-      const ids = {
-        ALL: 'tog-all-quick',
-        RESULTS: 'tog-results',
-        RCT: 'tog-rct',
-        CTRI: 'tog-ctri'
-      };
+      const ids = { ALL: 'tog-all-quick', RESULTS: 'tog-results', RCT: 'tog-rct', CTRI: 'tog-ctri' };
       Object.entries(ids).forEach(([key, elId]) => {
         const el = document.getElementById(elId);
         if (!el) return;
@@ -1342,14 +2042,8 @@
         if (state.filters[key]) el.classList.add('filter-active');
         else el.classList.remove('filter-active');
       }
-      if (key === 'results' && !state.filters.results && state.quickChip === 'RESULTS') {
-        state.quickChip = 'ALL';
-        syncQuickChipStyles();
-      }
-      if (key === 'rct' && !state.filters.rct && state.quickChip === 'RCT') {
-        state.quickChip = 'ALL';
-        syncQuickChipStyles();
-      }
+      if (key === 'results' && !state.filters.results && state.quickChip === 'RESULTS') { state.quickChip = 'ALL'; syncQuickChipStyles(); }
+      if (key === 'rct' && !state.filters.rct && state.quickChip === 'RCT') { state.quickChip = 'ALL'; syncQuickChipStyles(); }
       executeEvidenceSearch();
     }
 
@@ -1408,47 +2102,25 @@
 
     function extractClinicianSnapshot(text, fallbackOutcome) {
       if (!text) {
-        return {
-          cohortN: 'Clinical Cohort',
-          regimenDose: 'Standard / Investigational Regimen',
-          stats: 'Primary clinical safety & efficacy endpoints evaluated.',
-          takeaway: fallbackOutcome,
-          isSignificant: false
-        };
+        return { cohortN: 'Clinical Cohort', regimenDose: 'Standard / Investigational Regimen', stats: 'Primary clinical safety & efficacy endpoints evaluated.', takeaway: fallbackOutcome, isSignificant: false };
       }
       const clean = text.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
       const sentences = clean.split(/(?<=[.!?])\s+/).filter(s => s.length > 22);
-
       const nMatch = clean.match(/\b(?:n\s*=\s*|total of\s+|enrolled\s+|included\s+|comprising\s+)(\d{2,6})\s*(?:women|patients|subjects|participants|pregnancies|cycles|trials|studies)?/i);
       const cohortN = nMatch ? `N = ${nMatch[1]} subjects/cases` : 'Published Clinical Cohort';
-
       const doseMatch = clean.match(/\b(\d+(?:\.\d+)?\s*(?:mg|mcg|µg|g|IU|ml)(?:\s*\/\s*day|\s+daily|\s+twice daily|\s+BID|\s+OD)?)\b/i);
       const regimenDose = doseMatch ? `Regimen / Dose: ${doseMatch[1]}` : 'Protocol-Defined Regimen';
-
       const statMatches = sentences.filter(s => /(p\s*[<>=]\s*0\.\d+|95%\s*CI|OR\s*=|RR\s*=|SMD\s*=|significantly|increased|reduced|improved)/i.test(s));
-      const stats = statMatches.length
-        ? smartTruncate(statMatches.slice(0, 2).join(' '), 250)
-        : smartTruncate(sentences[1] || clean, 240);
-
+      const stats = statMatches.length ? smartTruncate(statMatches.slice(0, 2).join(' '), 250) : smartTruncate(sentences[1] || clean, 240);
       const concMatch = clean.match(/(?:Conclusions?|Findings?|Takeaway)[:\s]+(.+)/i);
-      let takeaway = '';
-      if (concMatch && concMatch[1].length > 25) {
-        takeaway = smartTruncate(concMatch[1].trim(), 260);
-      } else if (sentences.length > 1) {
-        takeaway = smartTruncate(sentences[sentences.length - 1], 260);
-      } else {
-        takeaway = fallbackOutcome;
-      }
-
+      let takeaway = (concMatch && concMatch[1].length > 25) ? smartTruncate(concMatch[1].trim(), 260) : (sentences.length > 1 ? smartTruncate(sentences[sentences.length - 1], 260) : fallbackOutcome);
       return { cohortN, regimenDose, stats, takeaway, isSignificant: detectStatSignificant(clean) };
     }
 
     function reconstructOpenAlexAbstract(inv) {
       if (!inv || typeof inv !== 'object') return '';
       const words = [];
-      Object.keys(inv).forEach(word => {
-        (inv[word] || []).forEach(pos => { words[pos] = word; });
-      });
+      Object.keys(inv).forEach(word => { (inv[word] || []).forEach(pos => { words[pos] = word; }); });
       return words.filter(Boolean).join(' ').trim();
     }
 
@@ -1457,27 +2129,21 @@
         .filter(art => !NON_OBGYN_EXCLUDE_REGEX.test(`${art.title || ''} ${art.abstractText || ''}`))
         .map(art => {
           const pubTypes = (art.pubTypeList?.pubType || []).join(' ');
-          let level = 'Level 2 • Clinical Study';
-          let evidenceRank = 6;
+          let level = 'Level 2 • Clinical Study'; let evidenceRank = 6;
           if (/Guideline|Consensus|Practice Bulletin/i.test(`${pubTypes} ${art.title}`)) { level = 'Clinical Guideline'; evidenceRank = 1; }
           else if (/Meta-Analysis|Systematic/i.test(`${pubTypes} ${art.title}`)) { level = 'Level 1A • Meta-Analysis'; evidenceRank = 2; }
           else if (/Randomized/i.test(`${pubTypes} ${art.title}`)) { level = 'Level 1B • RCT'; evidenceRank = 3; }
-
           const rawAbstract = (art.abstractText || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
           const fullTextBlob = `${art.title} ${rawAbstract} ${art.affiliation || ''}`;
           const snap = extractClinicianSnapshot(rawAbstract, 'Peer-reviewed clinical evidence available in full text.');
           const regionBadge = detectWorldRegistryBadge(fullTextBlob);
           const pmcid = art.pmcid || (String(art.id || '').startsWith('PMC') ? art.id : '');
           const cleanId = pmcid || `PMID-${art.pmid || art.id}`;
-
           return {
-            uid: cleanId, pmcId: pmcid, pmid: art.pmid || '',
-            year: String(art.pubYear || '2026'), level, evidenceRank,
-            hasResults: true, isSignificant: snap.isSignificant, isRecruiting: false,
-            isIndia: /India|CTRI/i.test(regionBadge), completionDate: '',
-            sponsorType: 'Peer-Reviewed Academic', cohortN: snap.cohortN,
-            regimenDose: snap.regimenDose, cohortDesign: snap.cohortN,
-            badges: [pmcid ? 'PMC Full Text' : 'PubMed Indexed', 'Results Published', regionBadge],
+            uid: cleanId, pmcId: pmcid, pmid: art.pmid || '', year: String(art.pubYear || '2026'), level, evidenceRank,
+            hasResults: true, isSignificant: snap.isSignificant, isRecruiting: false, isIndia: /India|CTRI/i.test(regionBadge),
+            completionDate: '', sponsorType: 'Peer-Reviewed Academic', cohortN: snap.cohortN, regimenDose: snap.regimenDose,
+            cohortDesign: snap.cohortN, badges: [pmcid ? 'PMC Full Text' : 'PubMed Indexed', 'Results Published', regionBadge],
             title: art.title, journal: art.journalTitle || 'Biomedical Journal',
             authors: art.authorString ? art.authorString.split(',').slice(0, 3).join(', ') : 'Research Group',
             statEndpoints: snap.stats, outcomeHighlight: snap.takeaway,
@@ -1491,8 +2157,7 @@
       return (studies || [])
         .filter(s => {
           const p = s.protocolSection;
-          const blob = `${p.identificationModule?.briefTitle || ''} ${p.descriptionModule?.briefSummary || ''}`;
-          return !NON_OBGYN_EXCLUDE_REGEX.test(blob);
+          return !NON_OBGYN_EXCLUDE_REGEX.test(`${p.identificationModule?.briefTitle || ''} ${p.descriptionModule?.briefSummary || ''}`);
         })
         .map(s => {
           const p = s.protocolSection;
@@ -1501,14 +2166,11 @@
           const status = rawStatus.replace(/_/g, ' ');
           const isRecruiting = /RECRUITING|ACTIVE/i.test(rawStatus);
           const completionDate = p.statusModule?.primaryCompletionDateStruct?.date || '';
-          const phasesArr = p.designModule?.phases || [];
-          const phases = phasesArr.join(', ');
+          const phases = (p.designModule?.phases || []).join(', ');
           const enrollment = p.designModule?.enrollmentInfo?.count || '';
           const sponsor = p.sponsorCollaboratorsModule?.leadSponsor?.name || 'Clinical Sponsor';
-          const sponsorClass = p.sponsorCollaboratorsModule?.leadSponsor?.class || '';
-          const sponsorType = sponsorClass === 'INDUSTRY' ? 'Industry Sponsored' : 'Academic / Hospital';
-          const locs = p.contactsLocationsModule?.locations || [];
-          const countries = [...new Set(locs.map(l => l.country).filter(Boolean))];
+          const sponsorType = (p.sponsorCollaboratorsModule?.leadSponsor?.class || '') === 'INDUSTRY' ? 'Industry Sponsored' : 'Academic / Hospital';
+          const countries = [...new Set((p.contactsLocationsModule?.locations || []).map(l => l.country).filter(Boolean))];
           const hasIndia = countries.includes('India');
           const countryLabel = countries.length ? countries.slice(0, 2).join(', ') : 'Global';
           const yr = (p.statusModule.lastUpdatePostDateStruct?.date || '2026').slice(0, 4);
@@ -1517,33 +2179,20 @@
           const interventions = (p.armsInterventionsModule?.interventions || []).map(i => i.name).slice(0, 2).join(' vs ');
           const summary = p.descriptionModule?.briefSummary || 'Full protocol details available.';
           const hasResults = Boolean(s.hasResults);
-
           let evidenceRank = 5;
           if (/PHASE3|PHASE4/i.test(phases)) evidenceRank = hasResults ? 3.5 : 4;
-
-          const badges = [
-            nct,
-            hasResults ? '✓ Results Posted' : status,
-            hasIndia ? 'Active India Site' : countryLabel,
-            sponsorType
-          ];
-          if (isRecruiting && completionDate && completionDate >= '2025-01') {
-            badges.push(`Readout: ${completionDate}`);
-          }
-
+          const badges = [nct, hasResults ? '✓ Results Posted' : status, hasIndia ? 'Active India Site' : countryLabel, sponsorType];
+          if (isRecruiting && completionDate && completionDate >= '2025-01') badges.push(`Readout: ${completionDate}`);
           return {
             uid: nct, pmcId: '', pmid: '', year: yr,
             level: phases ? `${phases.replace(/PHASE/g, 'Phase ')} Trial` : 'Clinical Registry Trial',
-            evidenceRank, hasResults, isSignificant: false, isRecruiting,
-            isIndia: hasIndia, completionDate, sponsorType,
+            evidenceRank, hasResults, isSignificant: false, isRecruiting, isIndia: hasIndia, completionDate, sponsorType,
             cohortN: enrollment ? `Target N = ${enrollment}` : status,
             regimenDose: interventions ? `Arm: ${interventions}` : 'Protocol Regimen',
             cohortDesign: enrollment ? `Target Enrollment: N = ${enrollment} • ${status}` : status,
-            badges, title: p.identificationModule.briefTitle,
-            journal: `ClinicalTrials.gov • ${countryLabel}`, authors: sponsor,
+            badges, title: p.identificationModule.briefTitle, journal: `ClinicalTrials.gov • ${countryLabel}`, authors: sponsor,
             statEndpoints: `Primary Endpoint: ${primaryMeasure}` + (primaryObj.timeFrame ? ` (${primaryObj.timeFrame})` : ''),
-            outcomeHighlight: smartTruncate(summary, 250),
-            abstractExcerpt: summary,
+            outcomeHighlight: smartTruncate(summary, 250), abstractExcerpt: summary,
             url: `https://clinicaltrials.gov/study/${nct}`, source: 'ClinicalTrials.gov'
           };
         });
@@ -1559,21 +2208,15 @@
           const isIndia = countries.includes('IN');
           const cLabel = countries.length ? countries.slice(0, 2).join(', ') : 'Global';
           const oaId = (w.id || '').split('/').pop() || `OA-${Math.random().toString(36).slice(2, 8)}`;
-
-          let level = 'Level 2 • Global Study';
-          let evidenceRank = 6;
+          let level = 'Level 2 • Global Study'; let evidenceRank = 6;
           if (/meta-analysis|systematic review/i.test(w.title)) { level = 'Level 1A • Meta-Analysis'; evidenceRank = 2; }
           else if (/randomized|randomised|controlled trial/i.test(w.title)) { level = 'Level 1B • RCT'; evidenceRank = 3; }
-
           return {
-            uid: oaId, pmcId: '', pmid: '', year: String(w.publication_year || '2026'),
-            level, evidenceRank, hasResults: true, isSignificant: snap.isSignificant,
-            isRecruiting: false, isIndia, completionDate: '',
-            sponsorType: 'Global Academic', cohortN: snap.cohortN,
-            regimenDose: snap.regimenDose, cohortDesign: snap.cohortN,
+            uid: oaId, pmcId: '', pmid: '', year: String(w.publication_year || '2026'), level, evidenceRank,
+            hasResults: true, isSignificant: snap.isSignificant, isRecruiting: false, isIndia, completionDate: '',
+            sponsorType: 'Global Academic', cohortN: snap.cohortN, regimenDose: snap.regimenDose, cohortDesign: snap.cohortN,
             badges: [w.open_access?.is_oa ? 'Open Access' : 'Global Journal', 'Results Published', isIndia ? 'India Cohort' : cLabel],
-            title: w.title,
-            journal: w.primary_location?.source?.display_name || 'International Clinical Journal',
+            title: w.title, journal: w.primary_location?.source?.display_name || 'International Clinical Journal',
             authors: (w.authorships || []).slice(0, 3).map(a => a.author?.display_name).filter(Boolean).join(', ') || 'Global Research Group',
             statEndpoints: snap.stats, outcomeHighlight: snap.takeaway,
             abstractExcerpt: abs || 'Global study indexed via OpenAlex. Click View Original Record for full manuscript.',
@@ -1585,15 +2228,11 @@
     function updateEvidenceSnapshotBar(items) {
       const bar = document.getElementById('evidence-snapshot-bar');
       if (!bar) return;
-      if (!items || !items.length) {
-        bar.classList.add('hidden');
-        return;
-      }
+      if (!items || !items.length) { bar.classList.add('hidden'); return; }
       const metaCnt = items.filter(i => /Meta-Analysis/i.test(i.level)).length;
       const rctCnt = items.filter(i => /RCT/i.test(i.level)).length;
       const recCnt = items.filter(i => i.isRecruiting).length;
       const indCnt = items.filter(i => i.isIndia || /India|CTRI/i.test((i.badges || []).join(' '))).length;
-
       bar.innerHTML = `
         <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">${metaCnt} Meta-Analyses</span>
         <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900">${rctCnt} RCTs</span>
@@ -1633,11 +2272,7 @@
       items.forEach(item => {
         if (!item || !item.uid) return;
         const normTitle = (item.title || '').toLowerCase().slice(0, 65);
-        if (!seen.has(item.uid) && !seen.has(normTitle)) {
-          seen.add(item.uid);
-          seen.add(normTitle);
-          out.push(item);
-        }
+        if (!seen.has(item.uid) && !seen.has(normTitle)) { seen.add(item.uid); seen.add(normTitle); out.push(item); }
       });
       return out;
     }
@@ -1651,16 +2286,13 @@
       const regionVal = document.getElementById('region-filter').value;
       const yearVal = document.getElementById('year-filter').value;
       const phaseVal = document.getElementById('phase-filter').value;
-
       const activeBriefObj = (state.activeBriefing !== null) ? ALL_BRIEFINGS[state.activeBriefing] : null;
       const rawInput = document.getElementById('search-input').value.trim();
 
       const cacheKey = JSON.stringify({
-        tab: state.sourceTab, mode: state.mode, filters: state.filters,
-        brief: state.activeBriefing, raw: rawInput.toLowerCase(),
-        picoA: document.getElementById('pico-a')?.value || '',
-        picoB: document.getElementById('pico-b')?.value || '',
-        picoC: document.getElementById('pico-cond')?.value || '',
+        tab: state.sourceTab, mode: state.mode, filters: state.filters, brief: state.activeBriefing,
+        raw: rawInput.toLowerCase(), picoA: document.getElementById('pico-a')?.value || '',
+        picoB: document.getElementById('pico-b')?.value || '', picoC: document.getElementById('pico-cond')?.value || '',
         region: regionVal, year: yearVal, phase: phaseVal
       });
 
@@ -1676,12 +2308,7 @@
         return;
       }
 
-      let pmcQuery = '';
-      let ctTitleQuery = '';
-      let ctFallbackIntr = '';
-      let oaTitleTerm = '';
-      let oaSearchQuery = '';
-
+      let pmcQuery = '', ctTitleQuery = '', ctFallbackIntr = '', oaTitleTerm = '', oaSearchQuery = '';
       if (state.mode === 'pico') {
         const a = document.getElementById('pico-a').value.trim();
         const b = document.getElementById('pico-b').value.trim();
@@ -1691,16 +2318,13 @@
         ctFallbackIntr = [a, b].filter(Boolean).join(' ');
         oaSearchQuery = [a, b, c].filter(Boolean).join(' ');
       } else if (activeBriefObj) {
-        pmcQuery = activeBriefObj.pmcQuery;
-        ctTitleQuery = activeBriefObj.ctQuery;
-        ctFallbackIntr = activeBriefObj.fallbackCt;
-        oaSearchQuery = activeBriefObj.oaQuery;
+        pmcQuery = activeBriefObj.pmcQuery; ctTitleQuery = activeBriefObj.ctQuery;
+        ctFallbackIntr = activeBriefObj.fallbackCt; oaSearchQuery = activeBriefObj.oaQuery;
       } else if (rawInput) {
         const expanded = expandSynonyms(rawInput);
         pmcQuery = `TITLE:(${expanded.includes('OR') ? expanded : `"${rawInput}"`})`;
         ctTitleQuery = expanded.includes('OR') ? expanded : rawInput;
-        ctFallbackIntr = rawInput;
-        oaTitleTerm = rawInput;
+        ctFallbackIntr = rawInput; oaTitleTerm = rawInput;
         oaSearchQuery = state.filters.obgyn ? 'pregnancy obstetrics gynecology fertility' : 'clinical trial';
       } else {
         pmcQuery = 'TITLE:(PCOS OR pregnancy OR IVF OR endometriosis OR infertility OR preeclampsia)';
@@ -1709,31 +2333,21 @@
         oaSearchQuery = 'gynecology obstetrics IVF PCOS clinical trial';
       }
 
-      if (state.filters.obgyn && !activeBriefObj) {
-        pmcQuery = `(${pmcQuery}) AND (pregnancy OR pregnant OR maternal OR obstetric OR gynecology OR fertility OR PCOS OR IVF OR endometriosis)`;
-      }
-      if (state.filters.guide) {
-        pmcQuery += ' AND (Guideline OR ACOG OR ESHRE OR FOGSI OR Consensus)';
-      }
+      if (state.filters.obgyn && !activeBriefObj) pmcQuery = `(${pmcQuery}) AND (pregnancy OR pregnant OR maternal OR obstetric OR gynecology OR fertility OR PCOS OR IVF OR endometriosis)`;
+      if (state.filters.guide) pmcQuery += ' AND (Guideline OR ACOG OR ESHRE OR FOGSI OR Consensus)';
 
       let pool = state.syncedWorldTrials.filter(t => {
         if (!isStrictlyObGyn(t)) return false;
         const score = getSubjectMatchScore(t, activeBriefObj?.boost || null, rawInput);
         if (rawInput && score < 2) return false;
         const blob = `${t.title} ${t.abstractExcerpt} ${t.country || ''} ${t.source}`.toLowerCase();
-        const regOk = !regionVal || blob.includes(regionVal.toLowerCase());
-        const yrOk = !yearVal || (t.year && t.year >= yearVal);
-        return regOk && yrOk;
+        return (!regionVal || blob.includes(regionVal.toLowerCase())) && (!yearVal || (t.year && t.year >= yearVal));
       }).map(t => {
         const snap = extractClinicianSnapshot(t.abstractExcerpt, t.outcomeHighlight);
         return {
-          ...t,
-          evidenceRank: /Meta-Analysis/i.test(t.level) ? 2 : (/RCT/i.test(t.level) ? 3 : 5),
-          hasResults: Boolean(t.hasResults),
-          isSignificant: snap.isSignificant,
-          cohortN: t.cohortDesign || snap.cohortN,
-          regimenDose: snap.regimenDose,
-          statEndpoints: t.statEndpoints || snap.stats
+          ...t, evidenceRank: /Meta-Analysis/i.test(t.level) ? 2 : (/RCT/i.test(t.level) ? 3 : 5),
+          hasResults: Boolean(t.hasResults), isSignificant: snap.isSignificant,
+          cohortN: t.cohortDesign || snap.cohortN, regimenDose: snap.regimenDose, statEndpoints: t.statEndpoints || snap.stats
         };
       });
 
@@ -1753,9 +2367,7 @@
       const pushProgressive = (newItems, allowWeakMatch = false) => {
         if (seq !== activeSearchSeq || !newItems.length) return;
         let filteredNew = newItems.filter(isStrictlyObGyn);
-        if (rawInput && !activeBriefObj && !allowWeakMatch) {
-          filteredNew = filteredNew.filter(i => getSubjectMatchScore(i, null, rawInput) >= 2);
-        }
+        if (rawInput && !activeBriefObj && !allowWeakMatch) filteredNew = filteredNew.filter(i => getSubjectMatchScore(i, null, rawInput) >= 2);
         if (state.filters.results) filteredNew = filteredNew.filter(i => i.hasResults);
         if (!filteredNew.length) return;
         pool = sortItems(mergeDedupe([...pool, ...filteredNew]), boostRegex, rawInput);
@@ -1766,47 +2378,27 @@
       };
 
       const tasks = [];
-
       if (state.sourceTab !== 'ONGOING' && state.sourceTab !== 'FUTURE' && !phaseVal) {
         let fullPmcQ = pmcQuery;
-        if (state.sourceTab === 'WORLD_REG') {
-          fullPmcQ += ' AND (CTRI OR ChiCTR OR ACTRN OR ISRCTN OR EUCTR OR CTIS OR jRCT OR KCT OR CRiS OR IRCT OR PACTR OR ReBEC OR DRKS OR TCTR OR SLCTR OR REPEC OR RPCEC OR LBCTR OR ITMCTR OR NTR)';
-        }
+        if (state.sourceTab === 'WORLD_REG') fullPmcQ += ' AND (CTRI OR ChiCTR OR ACTRN OR ISRCTN OR EUCTR OR CTIS OR jRCT OR KCT OR CRiS OR IRCT OR PACTR OR ReBEC OR DRKS OR TCTR OR SLCTR OR REPEC OR RPCEC OR LBCTR OR ITMCTR OR NTR)';
         if (state.filters.rct) fullPmcQ += ' AND (PUB_TYPE:"Meta-Analysis" OR PUB_TYPE:"Randomized Controlled Trial")';
         if (regionVal) fullPmcQ += ` AND "${regionVal}"`;
         if (yearVal === '2026') fullPmcQ += ' AND PUB_YEAR:2026';
         else if (yearVal === '2025') fullPmcQ += ' AND (PUB_YEAR:2025 OR PUB_YEAR:2026)';
-
         const sortMode = (activeBriefObj || rawInput || state.mode === 'pico') ? '' : '&sort=FIRST_PDATE_D%20desc';
         const pmcUrl = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(fullPmcQ)}&resultType=core${sortMode}&pageSize=22&format=json`;
-
-        tasks.push(
-          cleanFetch(pmcUrl, 7500).then(r => r.json()).then(d => {
-            const mapped = mapPmcArticles(d.resultList?.result);
-            pushProgressive(mapped);
-            return mapped;
-          }).catch(() => [])
-        );
+        tasks.push(cleanFetch(pmcUrl, 7500).then(r => r.json()).then(d => { const m = mapPmcArticles(d.resultList?.result); pushProgressive(m); return m; }).catch(() => []));
       }
 
       if (state.sourceTab !== 'PUBMED') {
         let ctUrl = `https://clinicaltrials.gov/api/v2/studies?query.titles=${encodeURIComponent(ctTitleQuery)}&pageSize=25`;
-        if (state.filters.obgyn) {
-          ctUrl += `&query.cond=${encodeURIComponent('Pregnancy OR Gynecology OR Obstetrics OR Infertility OR PCOS OR IVF OR Endometriosis OR Menopause')}`;
-        }
+        if (state.filters.obgyn) ctUrl += `&query.cond=${encodeURIComponent('Pregnancy OR Gynecology OR Obstetrics OR Infertility OR PCOS OR IVF OR Endometriosis OR Menopause')}`;
         if (state.sourceTab === 'ONGOING') ctUrl += '&filter.overallStatus=RECRUITING,ACTIVE_NOT_RECRUITING';
         else if (state.sourceTab === 'FUTURE') ctUrl += '&filter.overallStatus=NOT_YET_RECRUITING';
         if (regionVal) ctUrl += `&query.locn=${encodeURIComponent(regionVal)}`;
         if (state.filters.results) ctUrl += '&aggFilters=results:with';
         if (phaseVal) ctUrl += `&aggFilters=phase:${phaseVal.replace(/PHASE/g, '').toLowerCase()}`;
-
-        tasks.push(
-          cleanFetch(ctUrl, 7500).then(r => r.json()).then(d => {
-            const mapped = mapCtStudies(d.studies);
-            pushProgressive(mapped);
-            return mapped;
-          }).catch(() => [])
-        );
+        tasks.push(cleanFetch(ctUrl, 7500).then(r => r.json()).then(d => { const m = mapCtStudies(d.studies); pushProgressive(m); return m; }).catch(() => []));
       }
 
       if ((state.sourceTab === 'ALL' || state.sourceTab === 'PUBMED') && !phaseVal) {
@@ -1815,17 +2407,9 @@
         if (regionVal && COUNTRY_TO_ISO[regionVal]) oaFilters.push(`authorships.countries:${COUNTRY_TO_ISO[regionVal]}`);
         if (yearVal === '2026') oaFilters.push('publication_year:2026');
         else if (yearVal === '2025') oaFilters.push('publication_year:2025-2026');
-
         const filterParam = oaFilters.length ? `&filter=${encodeURIComponent(oaFilters.join(','))}` : '';
         const oaUrl = `https://api.openalex.org/works?search=${encodeURIComponent(oaSearchQuery)}${filterParam}&per-page=12`;
-
-        tasks.push(
-          cleanFetch(oaUrl, 6500).then(r => r.json()).then(d => {
-            const mapped = mapOpenAlexWorks(d.results);
-            pushProgressive(mapped);
-            return mapped;
-          }).catch(() => [])
-        );
+        tasks.push(cleanFetch(oaUrl, 6500).then(r => r.json()).then(d => { const m = mapOpenAlexWorks(d.results); pushProgressive(m); return m; }).catch(() => []));
       }
 
       await Promise.all(tasks);
@@ -1834,9 +2418,7 @@
       if (pool.length < 3 && ctFallbackIntr) {
         try {
           let fbUrl = `https://clinicaltrials.gov/api/v2/studies?query.intr=${encodeURIComponent(ctFallbackIntr)}&pageSize=20`;
-          if (state.filters.obgyn) {
-            fbUrl += `&query.cond=${encodeURIComponent('Pregnancy OR Gynecology OR Obstetrics OR Infertility OR PCOS OR IVF')}`;
-          }
+          if (state.filters.obgyn) fbUrl += `&query.cond=${encodeURIComponent('Pregnancy OR Gynecology OR Obstetrics OR Infertility OR PCOS OR IVF')}`;
           const fbRes = await cleanFetch(fbUrl, 6000);
           const fbData = await fbRes.json();
           pushProgressive(mapCtStudies(fbData.studies), true);
@@ -1854,8 +2436,7 @@
     function copyVancouverCitation(idx) {
       const item = state.currentItems[idx];
       if (!item) return;
-      const cite = `${item.authors}. ${item.title}. ${item.journal}. ${item.year}. Available from: ${item.url}`;
-      navigator.clipboard.writeText(cite);
+      navigator.clipboard.writeText(`${item.authors}. ${item.title}. ${item.journal}. ${item.year}. Available from: ${item.url}`);
       showToast('✓ Vancouver Citation Copied!');
     }
 
@@ -1863,13 +2444,8 @@
       const item = state.currentItems[idx];
       if (!item) return;
       const text = `*Meditrue 360™ Clinical Brief*\n\n*${item.title}*\n• *Evidence:* ${item.level} (${item.year}) — ${item.journal}\n• *Cohort & Dose:* ${item.cohortN} | ${item.regimenDose}\n• *Key Takeaway:* ${item.outcomeHighlight}\n\n${item.url}`;
-      if (navigator.share) {
-        navigator.share({ text }).catch(() => {
-          window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
-        });
-      } else {
-        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
-      }
+      if (navigator.share) navigator.share({ text }).catch(() => window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank'));
+      else window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
     }
 
     function savePersonalNote(uid, val) {
@@ -1896,17 +2472,12 @@
           <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs hover:shadow-md transition">
             <div class="flex items-center justify-between gap-2 mb-2.5">
               <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-md bg-sky-950 text-sky-200 border border-sky-800">
-                  ${verifiedId} • ${item.year}
-                </span>
-                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200">
-                  ${item.level}
-                </span>
+                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-md bg-sky-950 text-sky-200 border border-sky-800">${verifiedId} • ${item.year}</span>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200">${item.level}</span>
                 ${item.hasResults ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-900">✓ Results Available</span>` : ''}
                 ${item.isSignificant ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-teal-100 text-teal-900">p &lt; 0.05 Significant</span>` : ''}
               </div>
-              <button onclick="toggleCompare(${idx})"
-                class="text-[11px] font-bold px-2.5 py-1 rounded-lg border transition ${isCompared ? 'bg-teal-700 text-white border-teal-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}">
+              <button onclick="toggleCompare(${idx})" class="text-[11px] font-bold px-2.5 py-1 rounded-lg border transition ${isCompared ? 'bg-teal-700 text-white border-teal-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}">
                 ${isCompared ? '✓ Matrix' : '+ Compare'}
               </button>
             </div>
@@ -1922,9 +2493,7 @@
               }).join('')}
             </div>
 
-            <h3 onclick="openReadFull(${idx})" class="font-extrabold text-slate-900 text-base sm:text-lg leading-snug hover:text-teal-800 cursor-pointer">
-              ${item.title}
-            </h3>
+            <h3 onclick="openReadFull(${idx})" class="font-extrabold text-slate-900 text-base sm:text-lg leading-snug hover:text-teal-800 cursor-pointer">${item.title}</h3>
             <p class="text-xs text-slate-500 mt-1 mb-2.5">${item.journal} (${item.year}) • ${item.authors}</p>
 
             <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold text-slate-700 bg-slate-100/90 px-3 py-2 rounded-xl mb-3">
@@ -1934,15 +2503,11 @@
             </div>
 
             <div class="bg-emerald-50/80 border-l-4 border-l-emerald-600 rounded-r-xl p-3 mb-3">
-              <p class="text-xs text-slate-800 leading-relaxed">
-                <strong class="text-emerald-800 uppercase tracking-wide">CLINICAL OUTCOME:</strong> ${item.outcomeHighlight}
-              </p>
+              <p class="text-xs text-slate-800 leading-relaxed"><strong class="text-emerald-800 uppercase tracking-wide">CLINICAL OUTCOME:</strong> ${item.outcomeHighlight}</p>
             </div>
 
             <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 mb-3.5">
-              <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">
-                ${item.abstractExcerpt}
-              </p>
+              <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">${item.abstractExcerpt}</p>
             </div>
 
             ${state.viewingSaved ? `
@@ -1955,24 +2520,12 @@
             ` : ''}
 
             <div class="grid grid-cols-3 gap-2">
-              <button onclick="openReadFull(${idx})" class="py-2 px-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 font-bold text-xs text-center transition">
-                Read Full
-              </button>
-              <button onclick="copyVancouverCitation(${idx})" class="py-2 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs text-center transition">
-                ❝ Cite
-              </button>
-              <button onclick="shareWhatsAppBrief(${idx})" class="py-2 px-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 font-bold text-xs text-center transition">
-                WA Brief
-              </button>
-              <button onclick="openSlideBullets(${idx})" class="py-2 px-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-900 font-bold text-xs text-center transition">
-                Slide Bullets
-              </button>
-              <button onclick="toggleSaveEvidence(${idx})" class="py-2 px-2 rounded-xl border ${isSaved ? 'bg-amber-50 border-amber-300 text-amber-800' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'} font-bold text-xs text-center transition">
-                ${isSaved ? '★ Saved' : '☆ Save'}
-              </button>
-              <button onclick="requestVisualCmeCard(${idx})" class="py-2 px-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs flex items-center justify-center gap-1 shadow-2xs transition">
-                <span>CME Card</span>
-              </button>
+              <button onclick="openReadFull(${idx})" class="py-2 px-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 font-bold text-xs text-center transition">Read Full</button>
+              <button onclick="copyVancouverCitation(${idx})" class="py-2 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs text-center transition">❝ Cite</button>
+              <button onclick="shareWhatsAppBrief(${idx})" class="py-2 px-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 font-bold text-xs text-center transition">WA Brief</button>
+              <button onclick="openSlideBullets(${idx})" class="py-2 px-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-900 font-bold text-xs text-center transition">Slide Bullets</button>
+              <button onclick="toggleSaveEvidence(${idx})" class="py-2 px-2 rounded-xl border ${isSaved ? 'bg-amber-50 border-amber-300 text-amber-800' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'} font-bold text-xs text-center transition">${isSaved ? '★ Saved' : '☆ Save'}</button>
+              <button onclick="requestVisualCmeCard(${idx})" class="py-2 px-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs flex items-center justify-center gap-1 shadow-2xs transition"><span>CME Card</span></button>
             </div>
           </div>
         `;
@@ -2011,11 +2564,7 @@
       const clean = (fullText || '').replace(/\s+/g, ' ').trim();
       const labelRegex = /\b(Background|Introduction|Purpose|Objective|Objectives|Aim|Aims|Methods|Materials and methods|Patients and methods|Study design|Participants|Eligibility|Interventions|Results|Findings|Conclusions?|Interpretation)\b[:\s]*/gi;
       const matches = [...clean.matchAll(labelRegex)];
-
-      if (matches.length < 2) {
-        return `<p class="text-xs sm:text-sm leading-relaxed text-slate-800 whitespace-pre-line">${clean}</p>`;
-      }
-
+      if (matches.length < 2) return `<p class="text-xs sm:text-sm leading-relaxed text-slate-800 whitespace-pre-line">${clean}</p>`;
       let blocks = [];
       for (let i = 0; i < matches.length; i++) {
         const heading = matches[i][1].toUpperCase();
@@ -2027,13 +2576,7 @@
           if (/METHODS|PATIENTS|PARTICIPANTS|ELIGIBILITY|INTERVENTIONS/i.test(heading)) accent = 'border-blue-200 bg-blue-50/40';
           else if (/RESULTS|FINDINGS/i.test(heading)) accent = 'border-amber-200 bg-amber-50/40';
           else if (/CONCLUSION|INTERPRETATION/i.test(heading)) accent = 'border-emerald-200 bg-emerald-50/50';
-
-          blocks.push(`
-            <div class="p-3.5 rounded-xl border ${accent}">
-              <div class="text-[11px] font-extrabold tracking-wider text-[#071326] mb-1">${heading}</div>
-              <p class="text-xs sm:text-sm leading-relaxed text-slate-800">${content}</p>
-            </div>
-          `);
+          blocks.push(`<div class="p-3.5 rounded-xl border ${accent}"><div class="text-[11px] font-extrabold tracking-wider text-[#071326] mb-1">${heading}</div><p class="text-xs sm:text-sm leading-relaxed text-slate-800">${content}</p></div>`);
         }
       }
       return `<div class="space-y-2.5">${blocks.join('')}</div>`;
@@ -2043,84 +2586,34 @@
       if (!resultsSection) return '';
       const outcomes = resultsSection.outcomeMeasuresModule?.outcomeMeasures || [];
       const aeMod = resultsSection.adverseEventsModule;
-
       let outcomesHtml = outcomes.slice(0, 4).map(om => {
         const groups = (om.groups || []).reduce((acc, g) => { acc[g.id] = g.title; return acc; }, {});
         const firstClass = om.classes?.[0]?.categories?.[0]?.measurements || [];
-        const rows = firstClass.map(m => `
-          <tr class="border-t border-slate-200">
-            <td class="py-2 pr-3 font-bold text-slate-800">${groups[m.groupId] || m.groupId}</td>
-            <td class="py-2 font-extrabold text-emerald-900">${m.value || 'N/A'} ${om.unitOfMeasure || ''} ${m.spread ? `(± ${m.spread})` : ''}</td>
-          </tr>
-        `).join('');
+        const rows = firstClass.map(m => `<tr class="border-t border-slate-200"><td class="py-2 pr-3 font-bold text-slate-800">${groups[m.groupId] || m.groupId}</td><td class="py-2 font-extrabold text-emerald-900">${m.value || 'N/A'} ${om.unitOfMeasure || ''} ${m.spread ? `(± ${m.spread})` : ''}</td></tr>`).join('');
         const pVal = om.analyses?.[0]?.pValue ? `<span class="inline-block mt-1.5 text-[11px] font-extrabold px-2 py-0.5 rounded bg-teal-100 text-teal-900">p-value: ${om.analyses[0].pValue}</span>` : '';
-
-        return `
-          <div class="p-3.5 bg-white rounded-xl border border-emerald-200">
-            <div class="text-xs font-extrabold text-slate-900">${om.title} <span class="text-[10px] font-semibold text-emerald-700">(${om.type || 'OUTCOME'})</span></div>
-            <p class="text-[11px] text-slate-500 mt-0.5">${om.timeFrame || ''}</p>
-            ${rows ? `<table class="w-full text-xs mt-2 text-left"><tbody>${rows}</tbody></table>` : ''}
-            ${pVal}
-          </div>
-        `;
+        return `<div class="p-3.5 bg-white rounded-xl border border-emerald-200"><div class="text-xs font-extrabold text-slate-900">${om.title} <span class="text-[10px] font-semibold text-emerald-700">(${om.type || 'OUTCOME'})</span></div><p class="text-[11px] text-slate-500 mt-0.5">${om.timeFrame || ''}</p>${rows ? `<table class="w-full text-xs mt-2 text-left"><tbody>${rows}</tbody></table>` : ''}${pVal}</div>`;
       }).join('');
-
       let safetyHtml = '';
       if (aeMod?.eventGroups?.length) {
-        const aeRows = aeMod.eventGroups.map(g => `
-          <tr class="border-t border-rose-200/70">
-            <td class="py-2 pr-3 font-bold text-slate-800">${g.title}</td>
-            <td class="py-2 text-rose-900 font-bold">${g.seriousNumAffected ?? 0} / ${g.seriousNumAtRisk ?? 'N/A'}</td>
-            <td class="py-2 text-slate-700">${g.otherNumAffected ?? 0} / ${g.otherNumAtRisk ?? 'N/A'}</td>
-          </tr>
-        `).join('');
-        safetyHtml = `
-          <div class="mt-3 p-3.5 bg-rose-50/50 rounded-xl border border-rose-200">
-            <div class="text-xs font-extrabold text-rose-900 mb-1.5">Posted Adverse Events Summary</div>
-            <table class="w-full text-xs text-left">
-              <thead><tr class="text-[10px] uppercase text-slate-500"><th class="pb-1">Arm</th><th class="pb-1">Serious AEs</th><th class="pb-1">Other AEs</th></tr></thead>
-              <tbody>${aeRows}</tbody>
-            </table>
-          </div>
-        `;
+        const aeRows = aeMod.eventGroups.map(g => `<tr class="border-t border-rose-200/70"><td class="py-2 pr-3 font-bold text-slate-800">${g.title}</td><td class="py-2 text-rose-900 font-bold">${g.seriousNumAffected ?? 0} / ${g.seriousNumAtRisk ?? 'N/A'}</td><td class="py-2 text-slate-700">${g.otherNumAffected ?? 0} / ${g.otherNumAtRisk ?? 'N/A'}</td></tr>`).join('');
+        safetyHtml = `<div class="mt-3 p-3.5 bg-rose-50/50 rounded-xl border border-rose-200"><div class="text-xs font-extrabold text-rose-900 mb-1.5">Posted Adverse Events Summary</div><table class="w-full text-xs text-left"><thead><tr class="text-[10px] uppercase text-slate-500"><th class="pb-1">Arm</th><th class="pb-1">Serious AEs</th><th class="pb-1">Other AEs</th></tr></thead><tbody>${aeRows}</tbody></table></div>`;
       }
-
       if (!outcomesHtml && !safetyHtml) return '';
-      return `
-        <div id="sec-posted-results" class="scroll-mt-28 bg-emerald-50/70 rounded-2xl border-2 border-emerald-300 p-5 shadow-xs">
-          <div class="flex items-center justify-between mb-3">
-            <h2 class="text-sm font-extrabold uppercase tracking-wider text-emerald-900">✓ Posted Clinical Trial Results &amp; Safety Data</h2>
-            <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-700 text-white">NIH Verified Results</span>
-          </div>
-          <div class="space-y-2.5">${outcomesHtml}</div>
-          ${safetyHtml}
-        </div>
-      `;
+      return `<div id="sec-posted-results" class="scroll-mt-28 bg-emerald-50/70 rounded-2xl border-2 border-emerald-300 p-5 shadow-xs"><div class="flex items-center justify-between mb-3"><h2 class="text-sm font-extrabold uppercase tracking-wider text-emerald-900">✓ Posted Clinical Trial Results &amp; Safety Data</h2><span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-700 text-white">NIH Verified Results</span></div><div class="space-y-2.5">${outcomesHtml}</div>${safetyHtml}</div>`;
     }
 
     async function openReadFull(idx) {
       const item = state.currentItems[idx];
       if (!item) return;
-
       state.savedScrollY = window.scrollY;
-      document.getElementById('evidence-desk').classList.add('hidden');
+      hideAllViews();
       document.getElementById('full-reader-page').classList.remove('hidden');
       window.scrollTo(0, 0);
-
       document.getElementById('reader-top-id').textContent = `${item.uid} • ${item.level}`;
       const quickBar = document.getElementById('reader-quick-jump');
       const body = document.getElementById('full-reader-body');
-
       quickBar.innerHTML = `<span class="text-[11px] text-slate-300">Loading protocol navigation...</span>`;
-      body.innerHTML = `
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-          <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">${item.title}</h1>
-          <p class="text-xs text-slate-500 mt-1.5">${item.journal} (${item.year}) • ${item.authors}</p>
-          <div class="mt-4 bg-sky-50 border border-sky-200 rounded-xl p-4 text-xs font-bold text-sky-900">
-            Loading complete start-to-end trial protocol, posted outcome tables, patient selection criteria &amp; dosing regimens...
-          </div>
-        </div>
-      `;
+      body.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs"><h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">${item.title}</h1><p class="text-xs text-slate-500 mt-1.5">${item.journal} (${item.year}) • ${item.authors}</p><div class="mt-4 bg-sky-50 border border-sky-200 rounded-xl p-4 text-xs font-bold text-sky-900">Loading complete start-to-end trial protocol, posted outcome tables, patient selection criteria &amp; dosing regimens...</div></div>`;
 
       if (item.uid.startsWith('NCT')) {
         try {
@@ -2128,7 +2621,6 @@
           const data = await res.json();
           const p = data.protocolSection;
           const postedResultsHtml = buildPostedResultsHtml(data.resultsSection);
-
           const officialTitle = p.identificationModule?.officialTitle || item.title;
           const status = (p.statusModule?.overallStatus || '').replace(/_/g, ' ');
           const startDate = p.statusModule?.startDateStruct?.date || 'N/A';
@@ -2139,284 +2631,94 @@
           const allocation = p.designModule?.designInfo?.allocation || 'Randomized';
           const masking = p.designModule?.designInfo?.maskingInfo?.masking || 'Open/Masked';
           const primaryPurpose = p.designModule?.designInfo?.primaryPurpose || 'Treatment / Prevention';
-
           const briefSummary = p.descriptionModule?.briefSummary || '';
           const detailedDesc = p.descriptionModule?.detailedDescription || '';
-
-          const armsHtml = (p.armsInterventionsModule?.armGroups || []).map(a => `
-            <div class="p-4 bg-blue-50/50 rounded-xl border border-blue-200">
-              <div class="font-extrabold text-[#071326] text-xs sm:text-sm">${a.label} <span class="text-[11px] font-semibold text-blue-700">(${a.type || 'Study Arm'})</span></div>
-              <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">${a.description || 'Intervention arm details as per protocol.'}</p>
-            </div>
-          `).join('') || '<p class="text-xs text-slate-500">Observational / Single-group cohort.</p>';
-
-          const interventionsHtml = (p.armsInterventionsModule?.interventions || []).map(i => `
-            <div class="p-3 bg-white rounded-xl border border-slate-200 text-xs">
-              <span class="font-extrabold text-slate-900">${i.name}</span> <span class="text-slate-500">(${i.type || 'Intervention'})</span>
-              <p class="text-slate-700 mt-1 leading-relaxed">${i.description || 'Administered per study schedule.'}</p>
-            </div>
-          `).join('') || '';
-
-          const primaryOutcomes = (p.outcomesModule?.primaryOutcomes || []).map(o => `
-            <li class="text-xs sm:text-sm text-slate-800">
-              <strong>${o.measure}</strong> <span class="text-xs text-emerald-700 font-semibold">[Time Frame: ${o.timeFrame || 'N/A'}]</span>
-              ${o.description ? `<p class="text-xs text-slate-600 mt-0.5">${o.description}</p>` : ''}
-            </li>
-          `).join('') || '<li class="text-xs text-slate-500">Not specified</li>';
-
-          const secondaryOutcomes = (p.outcomesModule?.secondaryOutcomes || []).map(o => `
-            <li class="text-xs text-slate-700"><strong>${o.measure}</strong> <span class="text-slate-500">[${o.timeFrame || ''}]</span></li>
-          `).join('') || '<li class="text-xs text-slate-500">None listed</li>';
-
+          const armsHtml = (p.armsInterventionsModule?.armGroups || []).map(a => `<div class="p-4 bg-blue-50/50 rounded-xl border border-blue-200"><div class="font-extrabold text-[#071326] text-xs sm:text-sm">${a.label} <span class="text-[11px] font-semibold text-blue-700">(${a.type || 'Study Arm'})</span></div><p class="text-xs text-slate-700 mt-1.5 leading-relaxed">${a.description || 'Intervention arm details as per protocol.'}</p></div>`).join('') || '<p class="text-xs text-slate-500">Observational / Single-group cohort.</p>';
+          const interventionsHtml = (p.armsInterventionsModule?.interventions || []).map(i => `<div class="p-3 bg-white rounded-xl border border-slate-200 text-xs"><span class="font-extrabold text-slate-900">${i.name}</span> <span class="text-slate-500">(${i.type || 'Intervention'})</span><p class="text-slate-700 mt-1 leading-relaxed">${i.description || 'Administered per study schedule.'}</p></div>`).join('') || '';
+          const primaryOutcomes = (p.outcomesModule?.primaryOutcomes || []).map(o => `<li class="text-xs sm:text-sm text-slate-800"><strong>${o.measure}</strong> <span class="text-xs text-emerald-700 font-semibold">[Time Frame: ${o.timeFrame || 'N/A'}]</span>${o.description ? `<p class="text-xs text-slate-600 mt-0.5">${o.description}</p>` : ''}</li>`).join('') || '<li class="text-xs text-slate-500">Not specified</li>';
+          const secondaryOutcomes = (p.outcomesModule?.secondaryOutcomes || []).map(o => `<li class="text-xs text-slate-700"><strong>${o.measure}</strong> <span class="text-slate-500">[${o.timeFrame || ''}]</span></li>`).join('') || '<li class="text-xs text-slate-500">None listed</li>';
           const eligibility = p.eligibilityModule?.eligibilityCriteria || 'Not specified.';
           const minAge = p.eligibilityModule?.minimumAge || 'N/A';
           const maxAge = p.eligibilityModule?.maximumAge || 'N/A';
           const sex = p.eligibilityModule?.sex || 'FEMALE';
           const healthyVols = p.eligibilityModule?.healthyVolunteers ? 'Yes' : 'No (Patients with condition)';
+          const locations = (p.contactsLocationsModule?.locations || []).map(l => `• ${l.facility || 'Clinical Site'} — ${[l.city, l.state, l.country].filter(Boolean).join(', ')}`).join('\n') || 'Global / Multi-center';
 
-          const locations = (p.contactsLocationsModule?.locations || []).map(l =>
-            `• ${l.facility || 'Clinical Site'} — ${[l.city, l.state, l.country].filter(Boolean).join(', ')}`
-          ).join('\n') || 'Global / Multi-center';
-
-          quickBar.innerHTML = `
-            ${postedResultsHtml ? `<button onclick="jumpToReaderSection('sec-posted-results')" class="shrink-0 text-[11px] font-extrabold px-3 py-1 rounded-full bg-emerald-500 text-white">✓ Results &amp; Safety</button>` : ''}
-            <button onclick="jumpToReaderSection('sec-eligibility')" class="shrink-0 text-[11px] font-bold px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white">1. Eligibility</button>
-            <button onclick="jumpToReaderSection('sec-arms')" class="shrink-0 text-[11px] font-bold px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white">2. Arms &amp; Doses</button>
-            <button onclick="jumpToReaderSection('sec-method')" class="shrink-0 text-[11px] font-bold px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white">3. Methodology</button>
-            <button onclick="jumpToReaderSection('sec-endpoints')" class="shrink-0 text-[11px] font-bold px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white">4. Endpoints</button>
-            <button onclick="jumpToReaderSection('sec-sites')" class="shrink-0 text-[11px] font-bold px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white">5. Global Sites</button>
-          `;
-
+          quickBar.innerHTML = `${postedResultsHtml ? `<button onclick="jumpToReaderSection('sec-posted-results')" class="shrink-0 text-[11px] font-extrabold px-3 py-1 rounded-full bg-emerald-500 text-white">✓ Results &amp; Safety</button>` : ''}<button onclick="jumpToReaderSection('sec-eligibility')" class="shrink-0 text-[11px] font-bold px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white">1. Eligibility</button><button onclick="jumpToReaderSection('sec-arms')" class="shrink-0 text-[11px] font-bold px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white">2. Arms &amp; Doses</button><button onclick="jumpToReaderSection('sec-method')" class="shrink-0 text-[11px] font-bold px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white">3. Methodology</button><button onclick="jumpToReaderSection('sec-endpoints')" class="shrink-0 text-[11px] font-bold px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white">4. Endpoints</button><button onclick="jumpToReaderSection('sec-sites')" class="shrink-0 text-[11px] font-bold px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white">5. Global Sites</button>`;
           state.activeDossierCopyText = `MEDITRUE 360™ COMPLETE TRIAL PROTOCOL DOSSIER\n${officialTitle}\nRegistry ID: ${item.uid} | Status: ${status} | Enrollment: N=${enrollment}\nSponsor: ${sponsor}\n\n1. RATIONALE & PROTOCOL:\n${briefSummary}\n${detailedDesc}\n\n2. PATIENT SELECTION CRITERIA:\nAge: ${minAge} to ${maxAge} | Sex: ${sex}\n${eligibility}\n\nSource: ${item.url}`;
-
           const safeTitleArg = item.title.replace(/'/g, "\\'").replace(/"/g, '&quot;');
 
           body.innerHTML = `
             <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-              <div class="flex flex-wrap items-center gap-2 mb-2.5">
-                <span class="text-xs font-extrabold px-2.5 py-1 rounded-md bg-[#071326] text-white">${item.uid}</span>
-                <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-900">${status}</span>
-                <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-amber-100 text-amber-900">${item.level}</span>
-                ${data.hasResults ? `<span class="text-xs font-extrabold px-2.5 py-1 rounded-md bg-teal-100 text-teal-900">✓ Results Posted</span>` : ''}
-              </div>
+              <div class="flex flex-wrap items-center gap-2 mb-2.5"><span class="text-xs font-extrabold px-2.5 py-1 rounded-md bg-[#071326] text-white">${item.uid}</span><span class="text-xs font-bold px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-900">${status}</span><span class="text-xs font-bold px-2.5 py-1 rounded-md bg-amber-100 text-amber-900">${item.level}</span>${data.hasResults ? `<span class="text-xs font-extrabold px-2.5 py-1 rounded-md bg-teal-100 text-teal-900">✓ Results Posted</span>` : ''}</div>
               <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">${officialTitle}</h1>
-              <p class="text-xs text-slate-500 mt-1.5"><strong>Lead Sponsor / Institution:</strong> ${sponsor} • <strong>Start Date:</strong> ${startDate} • <strong>Primary Completion:</strong> ${compDate}</p>
-
+              <p class="text-xs text-slate-500 mt-1.5"><strong>Lead Sponsor:</strong> ${sponsor} • <strong>Start:</strong> ${startDate} • <strong>Primary Completion:</strong> ${compDate}</p>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4 bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs">
                 <div><span class="text-slate-400 block text-[10px] font-bold uppercase">Target Sample Size</span><strong class="text-slate-900">N = ${enrollment}</strong></div>
                 <div><span class="text-slate-400 block text-[10px] font-bold uppercase">Study Design</span><strong class="text-slate-900">${designType} • ${allocation}</strong></div>
                 <div><span class="text-slate-400 block text-[10px] font-bold uppercase">Blinding / Purpose</span><strong class="text-slate-900">${masking} • ${primaryPurpose}</strong></div>
-                <div><span class="text-slate-400 block text-[10px] font-bold uppercase">Patient Demographics</span><strong class="text-slate-900">${minAge}–${maxAge} (${sex})</strong></div>
+                <div><span class="text-slate-400 block text-[10px] font-bold uppercase">Demographics</span><strong class="text-slate-900">${minAge}–${maxAge} (${sex})</strong></div>
               </div>
             </div>
-
             ${postedResultsHtml}
-
-            <div id="sec-eligibility" class="scroll-mt-28 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-              <div class="flex items-center justify-between mb-3">
-                <h2 class="text-sm font-extrabold uppercase tracking-wider text-amber-900">1. Patient Selection &amp; Eligibility Criteria</h2>
-                <span class="text-[11px] font-semibold bg-amber-50 text-amber-800 px-2.5 py-0.5 rounded-full border border-amber-200">Healthy Volunteers: ${healthyVols}</span>
-              </div>
-              <pre class="whitespace-pre-wrap font-sans text-xs sm:text-sm bg-amber-50/40 p-4 rounded-xl border border-amber-200 leading-relaxed text-slate-800">${eligibility}</pre>
-            </div>
-
-            <div id="sec-arms" class="scroll-mt-28 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-              <h2 class="text-sm font-extrabold uppercase tracking-wider text-[#071326] mb-3">2. What This Trial Did: Study Arms &amp; Dosing Regimens</h2>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">${armsHtml}</div>
-              <div class="space-y-2">${interventionsHtml}</div>
-            </div>
-
-            <div id="sec-method" class="scroll-mt-28 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-              <h2 class="text-sm font-extrabold uppercase tracking-wider text-blue-900 mb-3">3. Clinical Rationale &amp; Start-to-End Methodology</h2>
-              <p class="text-xs sm:text-sm leading-relaxed whitespace-pre-line text-slate-800">${briefSummary}</p>
-              ${detailedDesc ? `<div class="mt-4 pt-4 border-t border-slate-200 text-xs sm:text-sm leading-relaxed whitespace-pre-line text-slate-700"><strong>Detailed Protocol Execution:</strong>\n${detailedDesc}</div>` : ''}
-            </div>
-
-            <div id="sec-endpoints" class="scroll-mt-28 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-              <h2 class="text-sm font-extrabold uppercase tracking-wider text-emerald-800 mb-3">4. Primary &amp; Secondary Outcome Measures</h2>
-              <div class="bg-emerald-50/60 border border-emerald-200 rounded-xl p-4 space-y-3">
-                <div>
-                  <div class="text-xs font-extrabold text-emerald-900 mb-1.5">Primary Outcome Endpoints:</div>
-                  <ul class="list-disc pl-5 space-y-2">${primaryOutcomes}</ul>
-                </div>
-                <div class="pt-3 border-t border-emerald-200/70">
-                  <div class="text-xs font-extrabold text-slate-800 mb-1.5">Secondary Outcome Endpoints:</div>
-                  <ul class="list-disc pl-5 space-y-1.5">${secondaryOutcomes}</ul>
-                </div>
-              </div>
-            </div>
-
-            <div id="sec-sites" class="scroll-mt-28 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-              <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-700 mb-2">5. Worldwide Study Sites &amp; Verification</h2>
-              <pre class="whitespace-pre-wrap font-sans text-xs bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-slate-700 max-h-56 overflow-y-auto mb-3">${locations}</pre>
-              <div class="flex flex-wrap gap-2">
-                <a href="${item.url}" target="_blank" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#071326] text-white font-bold text-xs">
-                  Open Official ClinicalTrials.gov Record ↗
-                </a>
-                <button onclick="findNewerRelatedTrials('${safeTitleArg}')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-200 font-bold text-xs">
-                  Find Newer 2025–2026 Related Trials
-                </button>
-              </div>
-            </div>
+            <div id="sec-eligibility" class="scroll-mt-28 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs"><div class="flex items-center justify-between mb-3"><h2 class="text-sm font-extrabold uppercase tracking-wider text-amber-900">1. Patient Selection &amp; Eligibility Criteria</h2><span class="text-[11px] font-semibold bg-amber-50 text-amber-800 px-2.5 py-0.5 rounded-full border border-amber-200">Healthy Volunteers: ${healthyVols}</span></div><pre class="whitespace-pre-wrap font-sans text-xs sm:text-sm bg-amber-50/40 p-4 rounded-xl border border-amber-200 leading-relaxed text-slate-800">${eligibility}</pre></div>
+            <div id="sec-arms" class="scroll-mt-28 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs"><h2 class="text-sm font-extrabold uppercase tracking-wider text-[#071326] mb-3">2. Study Arms &amp; Dosing Regimens</h2><div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">${armsHtml}</div><div class="space-y-2">${interventionsHtml}</div></div>
+            <div id="sec-method" class="scroll-mt-28 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs"><h2 class="text-sm font-extrabold uppercase tracking-wider text-blue-900 mb-3">3. Clinical Rationale &amp; Methodology</h2><p class="text-xs sm:text-sm leading-relaxed whitespace-pre-line text-slate-800">${briefSummary}</p>${detailedDesc ? `<div class="mt-4 pt-4 border-t border-slate-200 text-xs sm:text-sm leading-relaxed whitespace-pre-line text-slate-700"><strong>Detailed Protocol Execution:</strong>\n${detailedDesc}</div>` : ''}</div>
+            <div id="sec-endpoints" class="scroll-mt-28 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs"><h2 class="text-sm font-extrabold uppercase tracking-wider text-emerald-800 mb-3">4. Primary &amp; Secondary Outcome Measures</h2><div class="bg-emerald-50/60 border border-emerald-200 rounded-xl p-4 space-y-3"><div><div class="text-xs font-extrabold text-emerald-900 mb-1.5">Primary Outcome Endpoints:</div><ul class="list-disc pl-5 space-y-2">${primaryOutcomes}</ul></div><div class="pt-3 border-t border-emerald-200/70"><div class="text-xs font-extrabold text-slate-800 mb-1.5">Secondary Outcome Endpoints:</div><ul class="list-disc pl-5 space-y-1.5">${secondaryOutcomes}</ul></div></div></div>
+            <div id="sec-sites" class="scroll-mt-28 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs"><h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-700 mb-2">5. Worldwide Study Sites &amp; Verification</h2><pre class="whitespace-pre-wrap font-sans text-xs bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-slate-700 max-h-56 overflow-y-auto mb-3">${locations}</pre><div class="flex flex-wrap gap-2"><a href="${item.url}" target="_blank" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#071326] text-white font-bold text-xs">Open Official ClinicalTrials.gov Record ↗</a><button onclick="findNewerRelatedTrials('${safeTitleArg}')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-200 font-bold text-xs">Find Newer 2025–2026 Related Trials</button></div></div>
           `;
           return;
         } catch (e) {}
       }
 
-      let fullAbstract = item.abstractExcerpt;
-      let fullTextSectionsHtml = '';
-      let meshTerms = '';
-      let relatedOpenAccessHtml = '';
-
+      let fullAbstract = item.abstractExcerpt, fullTextSectionsHtml = '', meshTerms = '', relatedOpenAccessHtml = '';
       if (item.source === 'PubMed / PMC') {
         try {
           const cleanNumId = item.uid.replace(/^PMID-/, '');
-          const searchUrl = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(cleanNumId)}&resultType=core&format=json`;
-          const metaRes = await cleanFetch(searchUrl, 6000);
-          const metaData = await metaRes.json();
-          const art = metaData.resultList?.result?.[0];
-
+          const metaRes = await cleanFetch(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(cleanNumId)}&resultType=core&format=json`, 6000);
+          const art = (await metaRes.json()).resultList?.result?.[0];
           if (art) {
-            if (art.abstractText) {
-              fullAbstract = art.abstractText.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-            }
-            if (art.meshHeadingList?.meshHeading) {
-              meshTerms = art.meshHeadingList.meshHeading.map(m => m.descriptorName).slice(0, 8).join(' • ');
-            }
-
+            if (art.abstractText) fullAbstract = art.abstractText.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+            if (art.meshHeadingList?.meshHeading) meshTerms = art.meshHeadingList.meshHeading.map(m => m.descriptorName).slice(0, 8).join(' • ');
             const pmcid = art.pmcid || item.pmcId;
             if (pmcid) {
               try {
                 const xmlRes = await cleanFetch(`https://www.ebi.ac.uk/europepmc/webservices/rest/${pmcid}/fullTextXML`, 7000);
-                const xmlText = await xmlRes.text();
-                const parser = new DOMParser();
-                const xmlDoc = parser.parseFromString(xmlText, 'text/xml');
+                const xmlDoc = new DOMParser().parseFromString(await xmlRes.text(), 'text/xml');
                 const secs = Array.from(xmlDoc.querySelectorAll('body > sec'));
                 if (secs.length > 0) {
                   fullTextSectionsHtml = secs.map((sec, sIdx) => {
                     const heading = sec.querySelector(':scope > title')?.textContent?.trim() || `Section ${sIdx + 1}`;
                     const paras = Array.from(sec.querySelectorAll('p')).map(p => p.textContent.trim()).filter(Boolean).join('\n\n');
-                    if (!paras) return '';
-                    return `
-                      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-                        <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#071326] mb-2.5 pb-2 border-b border-slate-100">
-                          ${heading}
-                        </h3>
-                        <p class="text-xs sm:text-sm leading-relaxed whitespace-pre-line text-slate-800">${paras}</p>
-                      </div>
-                    `;
+                    return paras ? `<div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs"><h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#071326] mb-2.5 pb-2 border-b border-slate-100">${heading}</h3><p class="text-xs sm:text-sm leading-relaxed whitespace-pre-line text-slate-800">${paras}</p></div>` : '';
                   }).join('');
                 }
               } catch (xmlErr) {}
-            }
-
-            if (!fullTextSectionsHtml) {
-              try {
-                const topicWords = item.title.split(' ').filter(w => w.length > 5).slice(0, 4).join(' ');
-                const oaUrl = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=(${encodeURIComponent(topicWords)})%20AND%20OPEN_ACCESS:Y&resultType=lite&pageSize=3&format=json`;
-                const oaRes = await cleanFetch(oaUrl, 4500);
-                const oaData = await oaRes.json();
-                const oaList = oaData.resultList?.result || [];
-                if (oaList.length > 0) {
-                  relatedOpenAccessHtml = `
-                    <div id="sec-fulltext" class="scroll-mt-28 bg-white rounded-2xl border border-teal-200 p-5 shadow-xs">
-                      <div class="text-xs font-extrabold uppercase tracking-wider text-teal-800 mb-1">
-                        Free Open-Access Full-Text Papers on This Exact Topic
-                      </div>
-                      <p class="text-xs text-slate-500 mb-3">
-                        Because <strong>${item.uid}</strong> is hosted behind a publisher subscription, here are free PMC full-text studies you can read right now:
-                      </p>
-                      <div class="space-y-2.5">
-                        ${oaList.map(r => `
-                          <div class="p-3 rounded-xl bg-teal-50/50 border border-teal-100 flex items-center justify-between gap-3">
-                            <div>
-                              <div class="text-xs font-bold text-slate-900">${r.title}</div>
-                              <div class="text-[11px] text-slate-500 mt-0.5">${r.journalTitle || 'PMC Open Access'} (${r.pubYear || ''}) • ${r.pmcid || ''}</div>
-                            </div>
-                            <a href="https://europepmc.org/article/PMC/${(r.pmcid || '').replace('PMC','')}" target="_blank" class="shrink-0 px-3 py-1.5 rounded-lg bg-teal-700 text-white font-bold text-xs">
-                              Read Full Text ↗
-                            </a>
-                          </div>
-                        `).join('')}
-                      </div>
-                    </div>
-                  `;
-                }
-              } catch (e) {}
             }
           }
         } catch (err) {}
       }
 
-      quickBar.innerHTML = `
-        <button onclick="jumpToReaderSection('sec-endpoints')" class="shrink-0 text-[11px] font-bold px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white">Endpoints &amp; Takeaway</button>
-        <button onclick="jumpToReaderSection('sec-breakdown')" class="shrink-0 text-[11px] font-bold px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white">Study Breakdown</button>
-        <button onclick="jumpToReaderSection('sec-fulltext')" class="shrink-0 text-[11px] font-bold px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white">Full Text / Open Access</button>
-      `;
-
+      quickBar.innerHTML = `<button onclick="jumpToReaderSection('sec-endpoints')" class="shrink-0 text-[11px] font-bold px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white">Endpoints &amp; Takeaway</button><button onclick="jumpToReaderSection('sec-breakdown')" class="shrink-0 text-[11px] font-bold px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white">Study Breakdown</button>`;
       state.activeDossierCopyText = `MEDITRUE 360™ CLINICAL EVIDENCE DOSSIER\n${item.title}\n${item.journal} (${item.year}) • ${item.authors}\n\nKEY STATISTICAL ENDPOINTS:\n${item.statEndpoints}\n\nCLINICAL TAKEAWAY:\n${item.outcomeHighlight}\n\nCOMPLETE ABSTRACT:\n${fullAbstract}\n\nSource: ${item.url}`;
-
       const safeTitleArg = item.title.replace(/'/g, "\\'").replace(/"/g, '&quot;');
 
       body.innerHTML = `
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-          <div class="flex flex-wrap items-center gap-2 mb-2.5">
-            <span class="text-xs font-extrabold px-2.5 py-1 rounded-md bg-[#071326] text-white">${item.uid}</span>
-            <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-amber-100 text-amber-900">${item.level} • ${item.year}</span>
-            <span class="text-xs font-bold px-2.5 py-1 rounded-md ${fullTextSectionsHtml ? 'bg-emerald-100 text-emerald-900' : 'bg-slate-100 text-slate-700'}">
-              ${fullTextSectionsHtml ? '✓ Full-Text Manuscript Loaded' : 'Structured Abstract Record'}
-            </span>
-          </div>
+          <div class="flex flex-wrap items-center gap-2 mb-2.5"><span class="text-xs font-extrabold px-2.5 py-1 rounded-md bg-[#071326] text-white">${item.uid}</span><span class="text-xs font-bold px-2.5 py-1 rounded-md bg-amber-100 text-amber-900">${item.level} • ${item.year}</span></div>
           <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">${item.title}</h1>
           <p class="text-xs text-slate-500 mt-1.5">${item.journal} (${item.year}) • ${item.authors}</p>
-
-          <div class="mt-3 flex flex-wrap items-center gap-2 text-xs font-bold text-slate-700 bg-slate-100 px-3.5 py-2.5 rounded-xl">
-            <span>${item.cohortN}</span>
-            <span class="text-slate-300">|</span>
-            <span class="text-blue-900">${item.regimenDose}</span>
-          </div>
+          <div class="mt-3 flex flex-wrap items-center gap-2 text-xs font-bold text-slate-700 bg-slate-100 px-3.5 py-2.5 rounded-xl"><span>${item.cohortN}</span><span class="text-slate-300">|</span><span class="text-blue-900">${item.regimenDose}</span></div>
         </div>
-
         <div id="sec-endpoints" class="scroll-mt-28 grid grid-cols-1 md:grid-cols-2 gap-3.5">
-          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
-            <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-900 mb-1">Key Statistical Endpoints</div>
-            <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${item.statEndpoints}</p>
-          </div>
-          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
-            <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-900 mb-1">Clinical Practice Takeaway</div>
-            <p class="text-xs sm:text-sm text-slate-900 font-semibold leading-relaxed">${item.outcomeHighlight}</p>
-          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4"><div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-900 mb-1">Key Statistical Endpoints</div><p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${item.statEndpoints}</p></div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4"><div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-900 mb-1">Clinical Practice Takeaway</div><p class="text-xs sm:text-sm text-slate-900 font-semibold leading-relaxed">${item.outcomeHighlight}</p></div>
         </div>
-
-        <div id="sec-breakdown" class="scroll-mt-28 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-          <h2 class="text-sm font-extrabold uppercase tracking-wider text-[#071326] mb-3">
-            Start-to-End Study Breakdown (Background • Selection &amp; Methods • Results • Conclusion)
-          </h2>
-          ${parseStructuredAbstractSections(fullAbstract)}
-          ${meshTerms ? `<div class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500"><strong>Indexed Clinical Topics:</strong> ${meshTerms}</div>` : ''}
-        </div>
-
-        ${fullTextSectionsHtml ? `
-          <div id="sec-fulltext" class="scroll-mt-28 space-y-4">
-            <div class="px-1 text-xs font-extrabold uppercase tracking-wider text-teal-800">
-              Complete Full-Text Manuscript (Introduction • Patients &amp; Methods • Results • Discussion)
-            </div>
-            ${fullTextSectionsHtml}
-          </div>
-        ` : relatedOpenAccessHtml}
-
+        <div id="sec-breakdown" class="scroll-mt-28 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs"><h2 class="text-sm font-extrabold uppercase tracking-wider text-[#071326] mb-3">Start-to-End Study Breakdown</h2>${parseStructuredAbstractSections(fullAbstract)}${meshTerms ? `<div class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500"><strong>Indexed Topics:</strong> ${meshTerms}</div>` : ''}</div>
+        ${fullTextSectionsHtml ? `<div id="sec-fulltext" class="scroll-mt-28 space-y-4"><div class="px-1 text-xs font-extrabold uppercase tracking-wider text-teal-800">Complete Full-Text Manuscript</div>${fullTextSectionsHtml}</div>` : relatedOpenAccessHtml}
         <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap gap-2">
-            <button onclick="findNewerRelatedTrials('${safeTitleArg}')" class="px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-200 font-bold text-xs">
-              Find Newer 2025–2026 Trials
-            </button>
-            <button onclick="copyVancouverCitation(${idx})" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs">
-              ❝ Copy Citation
-            </button>
-          </div>
-          <a href="${item.url}" target="_blank" class="px-4 py-2 rounded-xl bg-[#071326] text-white font-bold text-xs">
-            Open Original Publisher / Journal Page ↗
-          </a>
+          <div class="flex flex-wrap gap-2"><button onclick="findNewerRelatedTrials('${safeTitleArg}')" class="px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-200 font-bold text-xs">Find Newer 2025–2026 Trials</button><button onclick="copyVancouverCitation(${idx})" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs">❝ Copy Citation</button></div>
+          <a href="${item.url}" target="_blank" class="px-4 py-2 rounded-xl bg-[#071326] text-white font-bold text-xs">Open Original Publisher Page ↗</a>
         </div>
       `;
     }
@@ -2424,26 +2726,10 @@
     function openSlideBullets(idx) {
       const item = state.currentItems[idx];
       if (!item) return;
-      const bullets = [
-        `• Study & Evidence Grade: ${item.level} (${item.year}) — ${item.journal}`,
-        `• Cohort & Regimen: ${item.cohortN} | ${item.regimenDose}`,
-        `• Key Endpoints: ${item.statEndpoints}`,
-        `• Clinical Takeaway: ${item.outcomeHighlight}`,
-        `• Reference Link: ${item.url}`
-      ].join('\n');
-
-      state.activeModalCopyText = `SLIDE SUMMARY: ${item.title}\n\n${bullets}`;
+      state.activeModalCopyText = `SLIDE SUMMARY: ${item.title}\n\n• Study & Evidence Grade: ${item.level} (${item.year}) — ${item.journal}\n• Cohort & Regimen: ${item.cohortN} | ${item.regimenDose}\n• Key Endpoints: ${item.statEndpoints}\n• Clinical Takeaway: ${item.outcomeHighlight}\n• Reference Link: ${item.url}`;
       document.getElementById('detail-badges').innerHTML = `<span class="text-xs font-extrabold px-2.5 py-0.5 rounded bg-purple-100 text-purple-900">CME Slide Bullets</span>`;
       document.getElementById('detail-ext-link').href = item.url;
-      document.getElementById('detail-body').innerHTML = `
-        <h3 class="font-extrabold text-slate-900 text-base">${item.title}</h3>
-        <div class="bg-purple-50/70 border border-purple-200 rounded-xl p-4 space-y-2 text-xs sm:text-sm text-slate-800 font-medium">
-          <p>• <strong>Evidence Level:</strong> ${item.level} (${item.year}) — ${item.journal}</p>
-          <p>• <strong>Cohort &amp; Regimen:</strong> ${item.cohortN} | ${item.regimenDose}</p>
-          <p>• <strong>Key Statistical Endpoints:</strong> ${item.statEndpoints}</p>
-          <p>• <strong>Clinical Takeaway:</strong> ${item.outcomeHighlight}</p>
-        </div>
-      `;
+      document.getElementById('detail-body').innerHTML = `<h3 class="font-extrabold text-slate-900 text-base">${item.title}</h3><div class="bg-purple-50/70 border border-purple-200 rounded-xl p-4 space-y-2 text-xs sm:text-sm text-slate-800 font-medium"><p>• <strong>Evidence Level:</strong> ${item.level} (${item.year}) — ${item.journal}</p><p>• <strong>Cohort &amp; Regimen:</strong> ${item.cohortN} | ${item.regimenDose}</p><p>• <strong>Key Statistical Endpoints:</strong> ${item.statEndpoints}</p><p>• <strong>Clinical Takeaway:</strong> ${item.outcomeHighlight}</p></div>`;
       document.getElementById('detail-modal').classList.remove('hidden');
     }
 
@@ -2454,27 +2740,18 @@
       setTimeout(() => btn.textContent = '📋 Copy Bullets', 2000);
     }
 
-    function closeDetailModal() {
-      document.getElementById('detail-modal').classList.add('hidden');
-    }
+    function closeDetailModal() { document.getElementById('detail-modal').classList.add('hidden'); }
 
     function toggleSaveEvidence(idx) {
       const item = state.currentItems[idx];
       const existing = state.savedList.findIndex(s => s.uid === item.uid);
-      if (existing > -1) {
-        state.savedList.splice(existing, 1);
-        showToast('Removed from Saved');
-      } else {
-        state.savedList.push(item);
-        showToast('★ Saved to Your Chamber');
-      }
+      if (existing > -1) { state.savedList.splice(existing, 1); showToast('Removed from Saved'); }
+      else { state.savedList.push(item); showToast('★ Saved to Your Chamber'); }
       localStorage.setItem('meditrue_saved_evidence', JSON.stringify(state.savedList));
       updateSavedCount();
       renderEvidenceFeed(state.currentItems);
     }
-    function updateSavedCount() {
-      document.getElementById('saved-count').textContent = state.savedList.length;
-    }
+    function updateSavedCount() { document.getElementById('saved-count').textContent = state.savedList.length; }
     function showSavedItems() {
       state.viewingSaved = true;
       state.currentItems = [...state.savedList];
@@ -2485,205 +2762,87 @@
 
     function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
       const words = (text || '').split(' ');
-      let line = '';
-      let lineCount = 0;
+      let line = '', lineCount = 0;
       for (let n = 0; n < words.length; n++) {
         const testLine = line + words[n] + ' ';
         if (ctx.measureText(testLine).width > maxWidth && n > 0) {
           lineCount++;
-          if (maxLines && lineCount >= maxLines) {
-            ctx.fillText(line.trim() + '...', x, y);
-            return y + lineHeight;
-          }
+          if (maxLines && lineCount >= maxLines) { ctx.fillText(line.trim() + '...', x, y); return y + lineHeight; }
           ctx.fillText(line.trim(), x, y);
           line = words[n] + ' ';
           y += lineHeight;
-        } else {
-          line = testLine;
-        }
+        } else { line = testLine; }
       }
       ctx.fillText(line.trim(), x, y);
       return y + lineHeight;
     }
 
-    // Trigger skippable stamp modal on first CME card click if Doctor Name is empty
-    function requestVisualCmeCard(idx) {
-      const saved = JSON.parse(localStorage.getItem('meditrue_doc_profile') || '{}');
-      const hasName = Boolean(saved && saved.name && saved.name.trim());
-      if (!hasName && !state.cmePromptDeclinedSession) {
-        state.pendingCmeIdx = idx;
-        document.getElementById('cme-prompt-name').value = '';
-        document.getElementById('cme-prompt-clinic').value = saved.reg || '';
-        document.getElementById('cme-prompt-modal').classList.remove('hidden');
-        return;
-      }
-      generateVisualCmeCard(idx);
-    }
-
-    function saveCmeStampAndGenerate() {
-      const name = document.getElementById('cme-prompt-name').value.trim();
-      const clinic = document.getElementById('cme-prompt-clinic').value.trim();
-      if (name || clinic) {
-        localStorage.setItem('meditrue_doc_profile', JSON.stringify({ name, reg: clinic }));
-        loadDoctorProfile();
-      }
-      document.getElementById('cme-prompt-modal').classList.add('hidden');
-      if (state.pendingCmeIdx !== null) {
-        const idx = state.pendingCmeIdx;
-        state.pendingCmeIdx = null;
-        generateVisualCmeCard(idx);
-      }
-    }
-
-    function skipCmeStampAndGenerate() {
-      state.cmePromptDeclinedSession = true;
-      document.getElementById('cme-prompt-modal').classList.add('hidden');
-      if (state.pendingCmeIdx !== null) {
-        const idx = state.pendingCmeIdx;
-        state.pendingCmeIdx = null;
-        generateVisualCmeCard(idx);
-      }
-    }
-
     function generateVisualCmeCard(idx) {
       const item = state.currentItems[idx];
       if (!item) return;
-
       const docProfile = JSON.parse(localStorage.getItem('meditrue_doc_profile') || '{}');
       const canvas = document.getElementById('cme-canvas');
       const ctx = canvas.getContext('2d');
-      canvas.width = 1080;
-      canvas.height = 1280;
+      canvas.width = 1080; canvas.height = 1280;
 
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, 1080, 1280);
-
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1080, 1280);
       const grad = ctx.createLinearGradient(0, 0, 1080, 235);
-      grad.addColorStop(0, '#020611');
-      grad.addColorStop(1, '#0b223d');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 1080, 235);
+      grad.addColorStop(0, '#020611'); grad.addColorStop(1, '#0b223d');
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 235);
 
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 46px Inter, Arial, sans-serif';
-      ctx.fillText('Meditrue', 56, 88);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 46px Inter, Arial, sans-serif'; ctx.fillText('Meditrue', 56, 88);
+      ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 46px Inter, Arial, sans-serif'; ctx.fillText('360™', 265, 88);
+      ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 21px Inter, Arial, sans-serif'; ctx.fillText('CLINICAL EVIDENCE BRIEF  •  OB/GYN & IVF DESK', 56, 138);
+      ctx.fillStyle = '#7dd3fc'; ctx.font = '21px Inter, Arial, sans-serif'; ctx.fillText(`${formatRegistryIdentifier(item)}  •  ${item.year}`, 56, 184);
 
-      ctx.fillStyle = '#38bdf8';
-      ctx.font = 'bold 46px Inter, Arial, sans-serif';
-      ctx.fillText('360™', 265, 88);
+      ctx.fillStyle = '#fef3c7'; ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(56, 272, 620, 50, 25); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#92400e'; ctx.font = 'bold 23px Inter, Arial, sans-serif'; ctx.fillText(`${item.level}  |  Published (${item.year})`, 84, 305);
 
-      ctx.fillStyle = '#cbd5e1';
-      ctx.font = 'bold 21px Inter, Arial, sans-serif';
-      ctx.fillText('CLINICAL EVIDENCE BRIEF  •  OB/GYN & IVF DESK', 56, 138);
-
-      const idLine = [
-        formatRegistryIdentifier(item),
-        item.year
-      ].filter(Boolean).join('  •  ');
-      ctx.fillStyle = '#7dd3fc';
-      ctx.font = '21px Inter, Arial, sans-serif';
-      ctx.fillText(idLine, 56, 184);
-
-      ctx.fillStyle = '#fef3c7';
-      ctx.strokeStyle = '#f59e0b';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.roundRect(56, 272, 620, 50, 25);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = '#92400e';
-      ctx.font = 'bold 23px Inter, Arial, sans-serif';
-      ctx.fillText(`${item.level}  |  Published (${item.year})`, 84, 305);
-
-      ctx.fillStyle = '#0f172a';
-      ctx.font = 'bold 36px Inter, Arial, sans-serif';
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 36px Inter, Arial, sans-serif';
       let nextY = wrapCanvasText(ctx, item.title, 56, 378, 968, 48, 3);
-
-      ctx.fillStyle = '#64748b';
-      ctx.font = '24px Inter, Arial, sans-serif';
+      ctx.fillStyle = '#64748b'; ctx.font = '24px Inter, Arial, sans-serif';
       nextY = wrapCanvasText(ctx, `${item.journal} (${item.year}) • ${item.authors}`, 56, nextY + 12, 968, 34, 1);
 
       const cohortTop = nextY + 24;
-      ctx.fillStyle = '#f1f5f9';
-      ctx.beginPath();
-      ctx.roundRect(56, cohortTop, 968, 56, 12);
-      ctx.fill();
-
-      ctx.fillStyle = '#334155';
-      ctx.font = 'bold 20px Inter, Arial, sans-serif';
+      ctx.fillStyle = '#f1f5f9'; ctx.beginPath(); ctx.roundRect(56, cohortTop, 968, 56, 12); ctx.fill();
+      ctx.fillStyle = '#334155'; ctx.font = 'bold 20px Inter, Arial, sans-serif';
       ctx.fillText(`COHORT / REGIMEN:  ${item.cohortN}  •  ${item.regimenDose}`, 80, cohortTop + 36);
 
       const statTop = cohortTop + 80;
-      ctx.fillStyle = '#fffbeb';
-      ctx.strokeStyle = '#fde68a';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.roundRect(56, statTop, 968, 200, 16);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = '#b45309';
-      ctx.font = 'bold 20px Inter, Arial, sans-serif';
-      ctx.fillText('KEY STATISTICAL ENDPOINTS', 82, statTop + 40);
-
-      ctx.fillStyle = '#1e293b';
-      ctx.font = '25px Inter, Arial, sans-serif';
+      ctx.fillStyle = '#fffbeb'; ctx.strokeStyle = '#fde68a'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(56, statTop, 968, 200, 16); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#b45309'; ctx.font = 'bold 20px Inter, Arial, sans-serif'; ctx.fillText('KEY STATISTICAL ENDPOINTS', 82, statTop + 40);
+      ctx.fillStyle = '#1e293b'; ctx.font = '25px Inter, Arial, sans-serif';
       wrapCanvasText(ctx, item.statEndpoints || item.outcomeHighlight, 82, statTop + 82, 916, 36, 3);
 
       const takeTop = statTop + 224;
-      ctx.fillStyle = '#f0fdfa';
-      ctx.strokeStyle = '#5eead4';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.roundRect(56, takeTop, 968, 200, 16);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = '#0f766e';
-      ctx.font = 'bold 20px Inter, Arial, sans-serif';
-      ctx.fillText('CLINICAL TAKEAWAY', 82, takeTop + 40);
-
-      ctx.fillStyle = '#0f172a';
-      ctx.font = 'bold 25px Inter, Arial, sans-serif';
+      ctx.fillStyle = '#f0fdfa'; ctx.strokeStyle = '#5eead4'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(56, takeTop, 968, 200, 16); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0f766e'; ctx.font = 'bold 20px Inter, Arial, sans-serif'; ctx.fillText('CLINICAL TAKEAWAY', 82, takeTop + 40);
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 25px Inter, Arial, sans-serif';
       wrapCanvasText(ctx, item.outcomeHighlight, 82, takeTop + 82, 916, 36, 3);
 
-      ctx.strokeStyle = '#e2e8f0';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(56, 1165);
-      ctx.lineTo(1024, 1165);
-      ctx.stroke();
-
-      ctx.fillStyle = '#1e293b';
-      ctx.font = 'bold 22px Inter, Arial, sans-serif';
+      ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(56, 1165); ctx.lineTo(1024, 1165); ctx.stroke();
+      ctx.fillStyle = '#1e293b'; ctx.font = 'bold 22px Inter, Arial, sans-serif';
       const stampParts = [docProfile.name, docProfile.reg].filter(Boolean).join(' • ');
-      const footerTitle = stampParts
-        ? `Meditrue 360™ Scientific Evidence Desk • ${stampParts}`
-        : 'Meditrue 360™ Scientific Evidence Desk';
-      ctx.fillText(footerTitle, 56, 1208);
-
-      ctx.fillStyle = '#0284c7';
-      ctx.font = '21px Inter, Arial, sans-serif';
-      ctx.fillText('meditrue360.github.io', 56, 1242);
+      ctx.fillText(stampParts ? `Meditrue 360™ Scientific Evidence Desk • ${stampParts}` : 'Meditrue 360™ Scientific Evidence Desk', 56, 1208);
+      ctx.fillStyle = '#0284c7'; ctx.font = '21px Inter, Arial, sans-serif'; ctx.fillText('meditrue360.github.io', 56, 1242);
 
       const dataUrl = canvas.toDataURL('image/png');
+      document.getElementById('export-img-modal-title').textContent = 'Visual CME Evidence Card';
       document.getElementById('cme-preview-img').src = dataUrl;
       document.getElementById('btn-download-cme').href = dataUrl;
       document.getElementById('btn-download-cme').download = `Meditrue360-${item.uid}.png`;
-
       canvas.toBlob(blob => { state.currentCmeBlob = blob; }, 'image/png');
       document.getElementById('cme-image-modal').classList.remove('hidden');
     }
 
     async function shareCmeImage() {
       if (state.currentCmeBlob && navigator.canShare) {
-        const file = new File([state.currentCmeBlob], 'Meditrue360-CME-Card.png', { type: 'image/png' });
+        const file = new File([state.currentCmeBlob], 'Meditrue360-Card.png', { type: 'image/png' });
         if (navigator.canShare({ files: [file] })) {
-          try {
-            await navigator.share({ files: [file], title: 'Meditrue 360™ Clinical Evidence Card' });
-            return;
-          } catch (e) {}
+          try { await navigator.share({ files: [file], title: 'Meditrue 360™ Clinical Card' }); return; } catch (e) {}
         }
       }
       document.getElementById('btn-download-cme').click();
@@ -2695,12 +2854,10 @@
       if (existing > -1) state.compareList.splice(existing, 1);
       else if (state.compareList.length < 4) state.compareList.push(item);
       else showToast('Max 4 studies in Protocol Matrix');
-
       const trayBtn = document.getElementById('compare-tray-btn');
       document.getElementById('compare-count').textContent = state.compareList.length;
       if (state.compareList.length > 0) trayBtn.classList.remove('hidden');
       else trayBtn.classList.add('hidden');
-
       renderEvidenceFeed(state.currentItems);
     }
 
@@ -2715,40 +2872,16 @@
       const body = document.getElementById('compare-body');
       const cols = state.compareList;
       if (!cols.length) return;
-
       body.innerHTML = `
         <table class="w-full border-collapse text-left">
-          <thead>
-            <tr class="bg-slate-100 border-b border-slate-200">
-              <th class="p-3 font-extrabold text-slate-700 w-32">Parameter</th>
-              ${cols.map(c => `<th class="p-3 font-extrabold text-slate-900 min-w-[200px]">${c.title}</th>`).join('')}
-            </tr>
-          </thead>
+          <thead><tr class="bg-slate-100 border-b border-slate-200"><th class="p-3 font-extrabold text-slate-700 w-32">Parameter</th>${cols.map(c => `<th class="p-3 font-extrabold text-slate-900 min-w-[200px]">${c.title}</th>`).join('')}</tr></thead>
           <tbody class="divide-y divide-slate-200">
-            <tr>
-              <td class="p-3 font-bold text-slate-500 bg-slate-50">Evidence Grade</td>
-              ${cols.map(c => `<td class="p-3"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">${c.level} (${c.year})</span></td>`).join('')}
-            </tr>
-            <tr>
-              <td class="p-3 font-bold text-slate-500 bg-slate-50">Journal / Registry</td>
-              ${cols.map(c => `<td class="p-3 text-slate-700">${c.journal}</td>`).join('')}
-            </tr>
-            <tr>
-              <td class="p-3 font-bold text-slate-500 bg-slate-50">Sample Size (N)</td>
-              ${cols.map(c => `<td class="p-3 font-bold text-slate-900">${c.cohortN || 'N/A'}</td>`).join('')}
-            </tr>
-            <tr>
-              <td class="p-3 font-bold text-slate-500 bg-slate-50">Molecule &amp; Dose</td>
-              ${cols.map(c => `<td class="p-3 font-bold text-blue-900">${c.regimenDose || 'Protocol Regimen'}</td>`).join('')}
-            </tr>
-            <tr>
-              <td class="p-3 font-bold text-slate-500 bg-slate-50">Key Endpoints</td>
-              ${cols.map(c => `<td class="p-3 text-amber-900 bg-amber-50/40">${c.statEndpoints}</td>`).join('')}
-            </tr>
-            <tr>
-              <td class="p-3 font-bold text-slate-500 bg-slate-50">Clinical Takeaway</td>
-              ${cols.map(c => `<td class="p-3 font-semibold text-emerald-900 bg-emerald-50/40">${c.outcomeHighlight}</td>`).join('')}
-            </tr>
+            <tr><td class="p-3 font-bold text-slate-500 bg-slate-50">Evidence Grade</td>${cols.map(c => `<td class="p-3"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">${c.level} (${c.year})</span></td>`).join('')}</tr>
+            <tr><td class="p-3 font-bold text-slate-500 bg-slate-50">Journal / Registry</td>${cols.map(c => `<td class="p-3 text-slate-700">${c.journal}</td>`).join('')}</tr>
+            <tr><td class="p-3 font-bold text-slate-500 bg-slate-50">Sample Size (N)</td>${cols.map(c => `<td class="p-3 font-bold text-slate-900">${c.cohortN || 'N/A'}</td>`).join('')}</tr>
+            <tr><td class="p-3 font-bold text-slate-500 bg-slate-50">Molecule &amp; Dose</td>${cols.map(c => `<td class="p-3 font-bold text-blue-900">${c.regimenDose || 'Protocol Regimen'}</td>`).join('')}</tr>
+            <tr><td class="p-3 font-bold text-slate-500 bg-slate-50">Key Endpoints</td>${cols.map(c => `<td class="p-3 text-amber-900 bg-amber-50/40">${c.statEndpoints}</td>`).join('')}</tr>
+            <tr><td class="p-3 font-bold text-slate-500 bg-slate-50">Clinical Takeaway</td>${cols.map(c => `<td class="p-3 font-semibold text-emerald-900 bg-emerald-50/40">${c.outcomeHighlight}</td>`).join('')}</tr>
           </tbody>
         </table>
       `;

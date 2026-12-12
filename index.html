@@ -187,15 +187,15 @@
 
         <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
           <h1 class="text-xl sm:text-2xl font-extrabold leading-tight text-white">
-            Worldwide OB/GYN &amp; IVF<br class="sm:hidden" /> Clinical Evidence Desk
+            OB/GYN &amp; IVF Clinical<br class="sm:hidden" /> Evidence Desk
           </h1>
           <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-full bg-teal-950/90 text-teal-300 border border-teal-400/40 shrink-0">
-            🌎 ALL EARTH REGISTRIES
+            🧠 SMART EVIDENCE ENGINE
           </span>
         </div>
 
         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
-          India (CTRI) • China (ChiCTR) • Australia (ANZCTR) • Japan • Korea • Europe • US • Africa • Americas
+          Synonym-Expanded Multi-Registry Search • PICO A vs B • Outcomes • Visual CME Card Export
         </p>
 
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
@@ -263,7 +263,6 @@
           </button>
         </div>
 
-        <!-- Global Country / Registry Region Filter -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-3">
           <select id="region-filter" onchange="executeEvidenceSearch()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-800 bg-slate-50">
             <option value="">🌎 All Earth (Every Country &amp; Registry)</option>
@@ -370,22 +369,28 @@
     </div>
   </div>
 
-  <div id="cme-image-modal" class="fixed inset-0 bg-slate-900/75 z-50 hidden flex items-center justify-center p-4">
+  <!-- VISUAL CME EVIDENCE CARD MODAL (Matches Benchmark Screenshot 1000141220.jpg) -->
+  <div id="cme-image-modal" class="fixed inset-0 bg-slate-900/80 z-50 hidden flex items-center justify-center p-3 sm:p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full flex flex-col shadow-2xl overflow-hidden">
-      <div class="px-5 py-3 border-b border-slate-200 flex items-center justify-between bg-[#0a2840] text-white">
-        <span class="font-bold text-sm">🖼️ Visual CME Evidence Card (PNG)</span>
-        <button onclick="document.getElementById('cme-image-modal').classList.add('hidden')" class="text-slate-300 hover:text-white text-2xl leading-none">&times;</button>
-      </div>
-      <div class="p-4 bg-slate-100 flex items-center justify-center overflow-y-auto max-h-[70vh]">
-        <canvas id="cme-canvas" class="hidden"></canvas>
-        <img id="cme-preview-img" alt="CME Card Preview" class="w-full rounded-xl shadow-md border border-slate-200" />
-      </div>
-      <div class="px-5 py-3 border-t border-slate-200 bg-white flex items-center justify-between gap-2">
-        <button onclick="shareCmeImage()" id="btn-share-cme" class="flex-1 py-2.5 px-3 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-xl transition">
-          📤 Share Image (WhatsApp)
+      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-[#0a2840] text-white">
+        <span class="font-extrabold text-sm">Visual CME Evidence Card</span>
+        <button onclick="document.getElementById('cme-image-modal').classList.add('hidden')" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold text-white">
+          ✕ Close
         </button>
-        <a id="btn-download-cme" download="Meditrue360-CME-Card.png" href="#" class="flex-1 py-2.5 px-3 bg-[#0a2840] hover:bg-slate-800 text-white text-xs font-bold rounded-xl text-center transition">
-          ⬇ Download PNG
+      </div>
+      <p class="text-center text-xs text-slate-500 pt-3 px-4">
+        High-resolution graphic card ready to share on WhatsApp or insert into presentations.
+      </p>
+      <div class="p-4 flex items-center justify-center overflow-y-auto max-h-[68vh]">
+        <canvas id="cme-canvas" class="hidden"></canvas>
+        <img id="cme-preview-img" alt="Visual CME Evidence Card" class="w-full rounded-2xl shadow-lg border border-slate-200" />
+      </div>
+      <div class="px-4 py-3.5 border-t border-slate-200 bg-white grid grid-cols-2 gap-2.5">
+        <button onclick="shareCmeImage()" class="py-2.5 px-3 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 shadow-xs transition">
+          <span>📤</span> <span>Share Image Card</span>
+        </button>
+        <a id="btn-download-cme" download="Meditrue360-CME-Card.png" href="#" class="py-2.5 px-3 bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition">
+          <span>⬇</span> <span>Save PNG Image</span>
         </a>
       </div>
     </div>
@@ -402,7 +407,7 @@
   </div>
 
   <footer class="bg-white border-t border-slate-200 py-4 text-center text-[11px] text-slate-500">
-    Meditrue 360™ • Worldwide No-Cache OB/GYN &amp; IVF Clinical Evidence Engine • India, China, Australia, Japan, Korea, Europe, Americas &amp; Africa.
+    Meditrue 360™ • Scientific Evidence Desk • Worldwide OB/GYN &amp; IVF Clinical Intelligence.
   </footer>
 
   <script>
@@ -434,6 +439,8 @@
       "lps": '("Luteal Phase Support" OR Progesterone)'
     };
 
+    const OBGYN_REGEX = /(gynecolog|obstetric|pregnan|pcos|polycystic ovary|endometrios|infertilit|ivf|icsi|preeclampsia|gestational|placenta|ovarian|uterin|cervical|endometri|luteal|miscarriage|preterm|fetal|maternal|folate|lactoferrin|myo-inositol|dydrogesterone|progesterone|menopaus|fibroid)/i;
+
     let state = {
       sourceTab: 'ALL',
       mode: 'standard',
@@ -445,12 +452,10 @@
       savedList: JSON.parse(localStorage.getItem('meditrue_saved_evidence') || '[]'),
       compareList: [],
       activeModalCopyText: '',
-      currentCmeBlob: null,
-      activeController: null
+      currentCmeBlob: null
     };
 
-    // No-cache fetch helper with strict 6-second timeout so UI never hangs
-    async function noCacheFetch(url, timeoutMs = 6000) {
+    async function noCacheFetch(url, timeoutMs = 5500) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
@@ -472,13 +477,12 @@
       loadDoctorProfile();
       updateSavedCount();
       renderBriefings();
-      // Pre-load worldwide index immediately with no-cache
       try {
         const res = await noCacheFetch('./data/global_trials.json', 4000);
         if (res.ok) {
           const data = await res.json();
-          state.syncedWorldTrials = data.trials || [];
-          document.getElementById('home-sync-badge').textContent = `${state.syncedWorldTrials.length} Worldwide Trials Ready`;
+          state.syncedWorldTrials = (data.trials || []).filter(t => OBGYN_REGEX.test(`${t.title} ${t.abstractExcerpt}`));
+          document.getElementById('home-sync-badge').textContent = `${state.syncedWorldTrials.length} Worldwide OB/GYN Trials Ready`;
         }
       } catch (e) {}
     });
@@ -610,19 +614,29 @@
       }
     }
 
-    function extractClinicalOutcome(text, fallback) {
-      if (!text) return fallback;
+    // Extract Key Statistical Endpoints (p-values, CI, OR, doses) & Clinical Takeaway separately
+    function parseEndpointsAndTakeaway(text, fallbackOutcome) {
+      if (!text) return { stats: 'Primary clinical safety & efficacy endpoints evaluated.', takeaway: fallbackOutcome };
       const clean = text.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-      const conclusionMatch = clean.match(/(?:Conclusions?|Results?|Findings?)[:\s]+([^.]+(?:\.[^.]+)?\.)/i);
-      if (conclusionMatch && conclusionMatch[1].length > 25) {
-        return conclusionMatch[1].trim().slice(0, 210);
+      const sentences = clean.split(/(?<=[.!?])\s+/).filter(s => s.length > 22);
+
+      const statMatches = sentences.filter(s => /(p\s*[<>=]\s*0\.\d+|95%\s*CI|OR\s*=|RR\s*=|SMD\s*=|significantly|increased|reduced|improved)/i.test(s));
+      const stats = statMatches.length
+        ? statMatches.slice(0, 2).join(' ').slice(0, 230)
+        : (sentences[1] ? sentences[1].slice(0, 230) : clean.slice(0, 220));
+
+      const concMatch = clean.match(/(?:Conclusions?|Findings?|Takeaway)[:\s]+(.+)/i);
+      let takeaway = '';
+      if (concMatch && concMatch[1].length > 25) {
+        takeaway = concMatch[1].trim().slice(0, 230);
+      } else if (sentences.length > 1) {
+        takeaway = sentences[sentences.length - 1].slice(0, 230);
+      } else {
+        takeaway = fallbackOutcome;
       }
-      const sentences = clean.split('. ').filter(s => s.length > 35);
-      if (sentences.length > 1) return sentences[sentences.length - 1].slice(0, 210);
-      return clean.slice(0, 200) || fallback;
+      return { stats, takeaway };
     }
 
-    // INSTANT 0-MS RENDER + PARALLEL NO-CACHE LIVE MERGE
     async function executeEvidenceSearch() {
       const countLabel = document.getElementById('registry-count-label');
       const statusPill = document.getElementById('live-status-pill');
@@ -642,13 +656,12 @@
       }
 
       if (state.filters.obgyn) {
-        baseQuery = baseQuery ? `(Gynecology OR Obstetrics OR IVF OR Pregnancy) AND (${baseQuery})` : '(Gynecology OR Obstetrics OR IVF OR Pregnancy)';
+        baseQuery = baseQuery ? `(Gynecology OR Obstetrics OR IVF OR Pregnancy OR PCOS) AND (${baseQuery})` : '(Gynecology OR Obstetrics OR IVF OR Pregnancy OR PCOS)';
       }
       if (state.filters.guide) {
         baseQuery += ' AND (Guideline OR ACOG OR ESHRE OR FOGSI OR Consensus)';
       }
 
-      // STEP 1: INSTANTLY filter & render synced worldwide JSON in 0ms (never blocks UI)
       const rawKeyword = document.getElementById('search-input').value.trim().toLowerCase();
       let instantResults = state.syncedWorldTrials.filter(t => {
         const blob = `${t.title} ${t.abstractExcerpt} ${t.country} ${t.source}`.toLowerCase();
@@ -665,11 +678,9 @@
       }
 
       statusPill.textContent = '🔄 Fetching Live...';
-
-      // STEP 2: Fire ALL Live Global Endpoints in Parallel (No-Cache + Fast Lite Payload)
       const tasks = [];
 
-      // Task A: Europe PMC / PubMed + Worldwide Registry IDs (ChiCTR, ACTRN, CTRI, ISRCTN, jRCT, KCT, IRCT)
+      // Task A: Europe PMC / PubMed
       if (state.sourceTab !== 'ONGOING' && state.sourceTab !== 'FUTURE') {
         let pmcQ = baseQuery;
         if (state.sourceTab === 'WORLD_REG') pmcQ += ' AND (CTRI OR ChiCTR OR ACTRN OR ISRCTN OR jRCT OR KCT OR IRCT OR EUCTR)';
@@ -681,49 +692,56 @@
         const pmcUrl = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(pmcQ)}&resultType=core&sort=FIRST_PDATE_D%20desc&pageSize=12&format=json`;
         tasks.push(
           noCacheFetch(pmcUrl, 5500).then(r => r.json()).then(pmcData => {
-            return (pmcData.resultList?.result || []).map(art => {
-              const pubTypes = (art.pubTypeList?.pubType || []).join(' ');
-              let level = 'Level 2 • Clinical Study';
-              if (/Meta-Analysis|Systematic/i.test(`${pubTypes} ${art.title}`)) level = 'Level 1A • Meta-Analysis';
-              else if (/Randomized/i.test(`${pubTypes} ${art.title}`)) level = 'Level 1B • RCT';
-              else if (/Guideline/i.test(`${pubTypes} ${art.title}`)) level = 'Clinical Guideline';
+            return (pmcData.resultList?.result || [])
+              .filter(art => !state.filters.obgyn || OBGYN_REGEX.test(`${art.title} ${art.abstractText || ''}`))
+              .map(art => {
+                const pubTypes = (art.pubTypeList?.pubType || []).join(' ');
+                let level = 'Level 2 • Clinical Study';
+                if (/Meta-Analysis|Systematic/i.test(`${pubTypes} ${art.title}`)) level = 'Level 1A • Meta-Analysis';
+                else if (/Randomized/i.test(`${pubTypes} ${art.title}`)) level = 'Level 1B • RCT';
+                else if (/Guideline/i.test(`${pubTypes} ${art.title}`)) level = 'Clinical Guideline';
 
-              const rawAbstract = (art.abstractText || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-              const fullTextBlob = `${art.title} ${rawAbstract} ${art.affiliation || ''}`;
+                const rawAbstract = (art.abstractText || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+                const fullTextBlob = `${art.title} ${rawAbstract} ${art.affiliation || ''}`;
+                const parsed = parseEndpointsAndTakeaway(rawAbstract, 'Peer-reviewed clinical evidence available in full text.');
 
-              // Detect country/registry badge
-              let regionBadge = 'Global';
-              if (/ChiCTR|China|Beijing|Shanghai|Guangzhou/i.test(fullTextBlob)) regionBadge = '🇨🇳 China';
-              else if (/CTRI|India|Pune|Mumbai|Delhi|AIIMS/i.test(fullTextBlob)) regionBadge = '🇮🇳 India Cohort';
-              else if (/ACTRN|Australia|Melbourne|Sydney/i.test(fullTextBlob)) regionBadge = '🇦🇺 Australia/NZ';
-              else if (/jRCT|UMIN|Japan|Tokyo/i.test(fullTextBlob)) regionBadge = '🇯🇵 Japan';
-              else if (/KCT|Korea|Seoul/i.test(fullTextBlob)) regionBadge = '🇰🇷 South Korea';
-              else if (/IRCT|Iran|Tehran/i.test(fullTextBlob)) regionBadge = '🇮🇷 Iran';
-              else if (/ISRCTN|EUCTR|United Kingdom|Europe/i.test(fullTextBlob)) regionBadge = '🇪🇺 Europe/UK';
+                let regionBadge = 'Global';
+                if (/ChiCTR|China|Beijing|Shanghai|Guangzhou/i.test(fullTextBlob)) regionBadge = '🇨🇳 China';
+                else if (/CTRI|India|Pune|Mumbai|Delhi|AIIMS/i.test(fullTextBlob)) regionBadge = '🇮🇳 India Cohort';
+                else if (/ACTRN|Australia|Melbourne|Sydney/i.test(fullTextBlob)) regionBadge = '🇦🇺 Australia/NZ';
+                else if (/jRCT|UMIN|Japan|Tokyo/i.test(fullTextBlob)) regionBadge = '🇯🇵 Japan';
+                else if (/KCT|Korea|Seoul/i.test(fullTextBlob)) regionBadge = '🇰🇷 South Korea';
+                else if (/IRCT|Iran|Tehran/i.test(fullTextBlob)) regionBadge = '🇮🇷 Iran';
+                else if (/ISRCTN|EUCTR|United Kingdom|Europe/i.test(fullTextBlob)) regionBadge = '🇪🇺 Europe/UK';
 
-              return {
-                uid: `PMC-${art.id}`,
-                year: art.pubYear || '2026',
-                level,
-                badges: [
-                  art.isOpenAccess === 'Y' ? 'PMC Full Text' : 'PubMed Indexed',
-                  'Published',
-                  regionBadge
-                ],
-                title: art.title,
-                journal: art.journalTitle || 'Biomedical Journal',
-                authors: art.authorString ? art.authorString.split(',').slice(0, 3).join(', ') : 'Research Group',
-                outcomeHighlight: extractClinicalOutcome(rawAbstract, 'Peer-reviewed clinical evidence available.'),
-                abstractExcerpt: rawAbstract || 'Full abstract available via source record.',
-                url: `https://europepmc.org/article/${art.source}/${art.id}`,
-                source: 'PubMed / PMC'
-              };
-            });
+                const cleanId = String(art.id || '').startsWith('PMC') ? art.id : `PMID-${art.id}`;
+
+                return {
+                  uid: cleanId,
+                  pmid: art.pmid || '',
+                  year: art.pubYear || '2026',
+                  level,
+                  cohortDesign: art.isOpenAccess === 'Y' ? 'Published Full-Text Cohort' : 'Published Peer-Reviewed Study',
+                  badges: [
+                    art.isOpenAccess === 'Y' ? 'PMC Full Text' : 'PubMed Indexed',
+                    'Published',
+                    regionBadge
+                  ],
+                  title: art.title,
+                  journal: art.journalTitle || 'Biomedical Journal',
+                  authors: art.authorString ? art.authorString.split(',').slice(0, 3).join(', ') : 'Research Group',
+                  statEndpoints: parsed.stats,
+                  outcomeHighlight: parsed.takeaway,
+                  abstractExcerpt: rawAbstract || 'Full abstract available via source record.',
+                  url: `https://europepmc.org/article/${art.source}/${art.id}`,
+                  source: 'PubMed / PMC'
+                };
+              });
           }).catch(() => [])
         );
       }
 
-      // Task B: ClinicalTrials.gov v2 (Global All-Country Live Feed)
+      // Task B: ClinicalTrials.gov v2
       if (state.sourceTab !== 'PUBMED') {
         let ctUrl = `https://clinicaltrials.gov/api/v2/studies?query.cond=${encodeURIComponent(baseQuery)}&sort=LastUpdatePostDate:desc&pageSize=15`;
         if (state.sourceTab === 'ONGOING') ctUrl += '&filter.overallStatus=RECRUITING,ACTIVE_NOT_RECRUITING';
@@ -737,23 +755,29 @@
               const nct = p.identificationModule.nctId;
               const status = p.statusModule.overallStatus.replace(/_/g, ' ');
               const phases = (p.designModule?.phases || []).join(', ');
+              const enrollment = p.designModule?.enrollmentInfo?.count || '';
               const sponsor = p.sponsorCollaboratorsModule?.leadSponsor?.name || 'Clinical Sponsor';
               const locs = p.contactsLocationsModule?.locations || [];
               const countries = [...new Set(locs.map(l => l.country).filter(Boolean))];
               const countryLabel = countries.length ? countries.slice(0, 2).join(', ') : 'Global';
               const yr = (p.statusModule.lastUpdatePostDateStruct?.date || '2026').slice(0, 4);
-              const primaryMeasure = p.outcomesModule?.primaryOutcomes?.[0]?.measure || 'Primary clinical safety & efficacy endpoints';
+              const primaryObj = p.outcomesModule?.primaryOutcomes?.[0] || {};
+              const primaryMeasure = primaryObj.measure || 'Primary clinical safety & efficacy endpoints';
+              const summary = p.descriptionModule?.briefSummary || 'Full protocol details available.';
 
               return {
                 uid: nct,
+                pmid: '',
                 year: yr,
                 level: phases ? `${phases.replace('PHASE', 'Phase ')} Trial` : 'Clinical Registry Trial',
+                cohortDesign: enrollment ? `Target Enrollment: N = ${enrollment} • ${status}` : status,
                 badges: [nct, status, `🌎 ${countryLabel}`],
                 title: p.identificationModule.briefTitle,
                 journal: `ClinicalTrials.gov • ${countryLabel}`,
                 authors: sponsor,
-                outcomeHighlight: `Primary Endpoint: ${primaryMeasure}`,
-                abstractExcerpt: p.descriptionModule?.briefSummary || 'Full protocol details available.',
+                statEndpoints: `Primary Endpoint: ${primaryMeasure}` + (primaryObj.timeFrame ? ` (${primaryObj.timeFrame})` : ''),
+                outcomeHighlight: summary.slice(0, 230),
+                abstractExcerpt: summary,
                 url: `https://clinicaltrials.gov/study/${nct}`,
                 source: 'ClinicalTrials.gov'
               };
@@ -762,7 +786,6 @@
         );
       }
 
-      // Wait for all parallel live calls, merge & deduplicate with instant results
       const settled = await Promise.all(tasks);
       const liveMerged = settled.flat();
 
@@ -864,13 +887,16 @@
         <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-amber-100 text-amber-800">${item.level}</span>
       `;
       document.getElementById('detail-ext-link').href = item.url;
-      state.activeModalCopyText = `${item.title}\n${item.journal} (${item.year}) • ${item.authors}\n\nCLINICAL OUTCOME: ${item.outcomeHighlight}\n\nSUMMARY:\n${item.abstractExcerpt}\n\nSource: ${item.url}`;
+      state.activeModalCopyText = `${item.title}\n${item.journal} (${item.year}) • ${item.authors}\n\nKEY STATISTICAL ENDPOINTS: ${item.statEndpoints}\n\nCLINICAL TAKEAWAY: ${item.outcomeHighlight}\n\nSUMMARY:\n${item.abstractExcerpt}\n\nSource: ${item.url}`;
 
       document.getElementById('detail-body').innerHTML = `
         <h2 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">${item.title}</h2>
         <p class="text-xs text-slate-500">${item.journal} (${item.year}) • ${item.authors}</p>
+        <div class="bg-amber-50 border border-amber-200 p-3 rounded-xl text-xs text-slate-800">
+          <strong class="text-amber-900">KEY STATISTICAL ENDPOINTS:</strong> ${item.statEndpoints}
+        </div>
         <div class="bg-emerald-50 border-l-4 border-l-emerald-600 p-3.5 rounded-r-xl text-xs text-slate-800">
-          <strong class="text-emerald-800">CLINICAL OUTCOME:</strong> ${item.outcomeHighlight}
+          <strong class="text-emerald-800">CLINICAL TAKEAWAY:</strong> ${item.outcomeHighlight}
         </div>
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
           <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Full Abstract &amp; Protocol Details</div>
@@ -885,8 +911,8 @@
       if (!item) return;
       const bullets = [
         `• Study & Evidence Grade: ${item.level} (${item.year}) — ${item.journal}`,
-        `• Investigators / Sponsor: ${item.authors}`,
-        `• Key Clinical Takeaway: ${item.outcomeHighlight}`,
+        `• Key Endpoints: ${item.statEndpoints}`,
+        `• Clinical Takeaway: ${item.outcomeHighlight}`,
         `• Reference Link: ${item.url}`
       ].join('\n');
 
@@ -897,8 +923,8 @@
         <h3 class="font-extrabold text-slate-900 text-base">${item.title}</h3>
         <div class="bg-purple-50/70 border border-purple-200 rounded-xl p-4 space-y-2 text-xs sm:text-sm text-slate-800 font-medium">
           <p>• <strong>Evidence Level:</strong> ${item.level} (${item.year}) — ${item.journal}</p>
-          <p>• <strong>Authors / Sponsor:</strong> ${item.authors}</p>
-          <p>• <strong>Clinical Outcome:</strong> ${item.outcomeHighlight}</p>
+          <p>• <strong>Key Statistical Endpoints:</strong> ${item.statEndpoints}</p>
+          <p>• <strong>Clinical Takeaway:</strong> ${item.outcomeHighlight}</p>
         </div>
       `;
       document.getElementById('detail-modal').classList.remove('hidden');
@@ -945,7 +971,7 @@
     }
 
     function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
-      const words = text.split(' ');
+      const words = (text || '').split(' ');
       let line = '';
       let lineCount = 0;
       for (let n = 0; n < words.length; n++) {
@@ -967,6 +993,7 @@
       return y + lineHeight;
     }
 
+    // BENCHMARK-GRADE VISUAL CME CARD PNG GENERATOR (Matches Screenshot 1000141220.jpg)
     function generateVisualCmeCard(idx) {
       const item = state.currentItems[idx];
       if (!item) return;
@@ -975,76 +1002,129 @@
       const canvas = document.getElementById('cme-canvas');
       const ctx = canvas.getContext('2d');
       canvas.width = 1080;
-      canvas.height = 1240;
+      canvas.height = 1280;
 
-      ctx.fillStyle = '#f8fafc';
-      ctx.fillRect(0, 0, 1080, 1240);
+      // Clean White Card Canvas
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, 1080, 1280);
 
-      const grad = ctx.createLinearGradient(0, 0, 1080, 230);
+      // 1. Deep Navy Header Block
+      const grad = ctx.createLinearGradient(0, 0, 1080, 235);
       grad.addColorStop(0, '#061829');
       grad.addColorStop(1, '#0e3a58');
       ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 1080, 220);
+      ctx.fillRect(0, 0, 1080, 235);
 
       ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 44px Inter, Arial, sans-serif';
-      ctx.fillText('Meditrue 360™', 60, 95);
+      ctx.font = 'bold 46px Inter, Arial, sans-serif';
+      ctx.fillText('Meditrue', 56, 88);
 
-      ctx.fillStyle = '#5eead4';
-      ctx.font = 'bold 24px Inter, Arial, sans-serif';
-      ctx.fillText('WORLDWIDE OB/GYN & IVF EVIDENCE CARD', 60, 145);
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = 'bold 46px Inter, Arial, sans-serif';
+      ctx.fillText('360™', 265, 88);
 
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = 'bold 21px Inter, Arial, sans-serif';
+      ctx.fillText('CLINICAL EVIDENCE BRIEF  •  OB/GYN & IVF DESK', 56, 138);
+
+      // Metadata Identifier Line inside Header (e.g., PMC Full Text • PMC13403806 • PMID: 42510627)
+      const idLine = [
+        item.badges[0] || item.source,
+        item.uid,
+        item.pmid ? `PMID: ${item.pmid}` : null
+      ].filter(Boolean).join('  •  ');
+      ctx.fillStyle = '#7dd3fc';
+      ctx.font = '21px Inter, Arial, sans-serif';
+      ctx.fillText(idLine, 56, 184);
+
+      // 2. Amber Evidence Level Pill
       ctx.fillStyle = '#fef3c7';
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.roundRect(60, 255, 520, 54, 14);
+      ctx.roundRect(56, 272, 620, 50, 25);
       ctx.fill();
+      ctx.stroke();
+
       ctx.fillStyle = '#92400e';
-      ctx.font = 'bold 26px Inter, Arial, sans-serif';
-      ctx.fillText(`${item.year}  •  ${item.level}`, 85, 291);
+      ctx.font = 'bold 23px Inter, Arial, sans-serif';
+      ctx.fillText(`${item.level}  |  Published (${item.year})`, 84, 305);
 
+      // 3. Bold Study Title
       ctx.fillStyle = '#0f172a';
-      ctx.font = 'bold 38px Inter, Arial, sans-serif';
-      let nextY = wrapCanvasText(ctx, item.title, 60, 375, 960, 50, 4);
+      ctx.font = 'bold 36px Inter, Arial, sans-serif';
+      let nextY = wrapCanvasText(ctx, item.title, 56, 378, 968, 48, 3);
 
-      ctx.fillStyle = '#475569';
-      ctx.font = '25px Inter, Arial, sans-serif';
-      nextY = wrapCanvasText(ctx, `${item.journal} (${item.year}) • ${item.authors}`, 60, nextY + 18, 960, 36, 2);
-
-      const boxTop = nextY + 30;
-      ctx.fillStyle = '#ecfdf5';
-      ctx.beginPath();
-      ctx.roundRect(60, boxTop, 960, 260, 20);
-      ctx.fill();
-      ctx.fillStyle = '#059669';
-      ctx.fillRect(60, boxTop, 12, 260);
-
-      ctx.fillStyle = '#065f46';
-      ctx.font = 'bold 24px Inter, Arial, sans-serif';
-      ctx.fillText('KEY CLINICAL OUTCOME', 95, boxTop + 48);
-
-      ctx.fillStyle = '#0f172a';
-      ctx.font = '28px Inter, Arial, sans-serif';
-      wrapCanvasText(ctx, item.outcomeHighlight, 95, boxTop + 95, 895, 40, 4);
-
-      const sumTop = boxTop + 295;
+      // 4. Journal & Author Line
       ctx.fillStyle = '#64748b';
-      ctx.font = 'bold 22px Inter, Arial, sans-serif';
-      ctx.fillText('STUDY CONTEXT', 60, sumTop);
+      ctx.font = '24px Inter, Arial, sans-serif';
+      nextY = wrapCanvasText(ctx, `${item.journal} (${item.year}) • ${item.authors}`, 56, nextY + 12, 968, 34, 1);
+
+      // 5. COHORT / DESIGN Strip
+      const cohortTop = nextY + 24;
+      ctx.fillStyle = '#f1f5f9';
+      ctx.beginPath();
+      ctx.roundRect(56, cohortTop, 968, 56, 12);
+      ctx.fill();
 
       ctx.fillStyle = '#334155';
+      ctx.font = 'bold 21px Inter, Arial, sans-serif';
+      ctx.fillText(`COHORT / DESIGN:  ${item.cohortDesign || 'Published Clinical Cohort'}`, 80, cohortTop + 36);
+
+      // 6. KEY STATISTICAL ENDPOINTS Box (Warm Amber/Gold Box)
+      const statTop = cohortTop + 80;
+      ctx.fillStyle = '#fffbeb';
+      ctx.strokeStyle = '#fde68a';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(56, statTop, 968, 200, 16);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#b45309';
+      ctx.font = 'bold 20px Inter, Arial, sans-serif';
+      ctx.fillText('KEY STATISTICAL ENDPOINTS', 82, statTop + 40);
+
+      ctx.fillStyle = '#1e293b';
       ctx.font = '25px Inter, Arial, sans-serif';
-      wrapCanvasText(ctx, item.abstractExcerpt, 60, sumTop + 42, 960, 36, 4);
+      wrapCanvasText(ctx, item.statEndpoints || item.outcomeHighlight, 82, statTop + 82, 916, 36, 3);
 
-      ctx.fillStyle = '#0a2840';
-      ctx.fillRect(0, 1135, 1080, 105);
-      ctx.fillStyle = '#e2e8f0';
-      ctx.font = 'bold 24px Inter, Arial, sans-serif';
-      const footerLeft = docProfile.name ? `Shared by ${docProfile.name}` : 'Meditrue 360™ Worldwide Evidence Engine';
-      ctx.fillText(footerLeft, 60, 1196);
+      // 7. CLINICAL TAKEAWAY Box (Teal/Mint Bordered Box)
+      const takeTop = statTop + 224;
+      ctx.fillStyle = '#f0fdfa';
+      ctx.strokeStyle = '#5eead4';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(56, takeTop, 968, 200, 16);
+      ctx.fill();
+      ctx.stroke();
 
-      ctx.fillStyle = '#5eead4';
-      ctx.font = '22px Inter, Arial, sans-serif';
-      ctx.fillText(item.uid, 840, 1196);
+      ctx.fillStyle = '#0f766e';
+      ctx.font = 'bold 20px Inter, Arial, sans-serif';
+      ctx.fillText('CLINICAL TAKEAWAY', 82, takeTop + 40);
+
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 25px Inter, Arial, sans-serif';
+      wrapCanvasText(ctx, item.outcomeHighlight, 82, takeTop + 82, 916, 36, 3);
+
+      // 8. Clean Light Footer
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(56, 1165);
+      ctx.lineTo(1024, 1165);
+      ctx.stroke();
+
+      ctx.fillStyle = '#1e293b';
+      ctx.font = 'bold 22px Inter, Arial, sans-serif';
+      const footerTitle = docProfile.name
+        ? `Meditrue 360™ Scientific Evidence Desk • ${docProfile.name}`
+        : 'Meditrue 360™ Scientific Evidence Desk';
+      ctx.fillText(footerTitle, 56, 1208);
+
+      ctx.fillStyle = '#0284c7';
+      ctx.font = '21px Inter, Arial, sans-serif';
+      ctx.fillText('meditrue360.github.io', 56, 1242);
 
       const dataUrl = canvas.toDataURL('image/png');
       document.getElementById('cme-preview-img').src = dataUrl;
@@ -1089,7 +1169,8 @@
           <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">${c.level} • ${c.year}</span>
           <h4 class="font-extrabold text-slate-900 text-sm mt-2">${c.title}</h4>
           <p class="text-slate-500 mt-1">${c.journal} • ${c.authors}</p>
-          <p class="text-emerald-800 font-semibold mt-2">${c.outcomeHighlight}</p>
+          <p class="text-amber-800 font-medium mt-2">${c.statEndpoints}</p>
+          <p class="text-emerald-800 font-semibold mt-1.5">${c.outcomeHighlight}</p>
         </div>
       `).join('');
       document.getElementById('compare-modal').classList.remove('hidden');

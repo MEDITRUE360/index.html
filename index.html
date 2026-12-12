@@ -38,11 +38,6 @@
       color: #fde68a;
       box-shadow: 0 2px 12px rgba(245, 158, 11, 0.12);
     }
-    .glass-stat {
-      background: rgba(255, 255, 255, 0.04);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-    }
     .hero-card-glow {
       box-shadow: 0 24px 60px -15px rgba(7, 19, 38, 0.12), 0 4px 16px -2px rgba(7, 19, 38, 0.04);
     }
@@ -83,154 +78,106 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- ==================== 1. ULTRA-PREMIUM EXECUTIVE LANDING PAGE ==================== -->
+  <!-- ==================== 1. DECLUTTERED MOBILE-FIRST EXECUTIVE LANDING ==================== -->
   <div id="home-view" class="flex-1 flex flex-col">
-    <header class="ultra-obsidian text-white pt-6 pb-24 px-4 sm:px-6 relative overflow-hidden">
+    <header class="ultra-obsidian text-white pt-5 pb-16 px-4 sm:px-6 relative overflow-hidden">
       <div class="subtle-grid absolute inset-0 pointer-events-none"></div>
 
       <div class="max-w-4xl mx-auto relative z-10">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-300 via-sky-400 to-teal-400 p-[1.5px] shadow-lg shadow-sky-950/50">
-              <div class="w-full h-full bg-[#040b18] rounded-[10px] flex items-center justify-center font-extrabold tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-amber-200 to-sky-300 text-sm">
+        <!-- Brand Header + Physician Edition Pill + Personalize -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5 mb-5">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-300 via-sky-400 to-teal-400 p-[1.5px] shadow-md">
+              <div class="w-full h-full bg-[#040b18] rounded-[9px] flex items-center justify-center font-extrabold tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-amber-200 to-sky-300 text-xs">
                 M3
               </div>
             </div>
             <div>
               <div class="flex items-center gap-1.5">
-                <span class="text-2xl font-extrabold tracking-tight text-white">Meditrue</span>
-                <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full border border-sky-400/50 bg-sky-400/10 text-sky-300 font-extrabold text-sm italic">
+                <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">Meditrue</span>
+                <span class="inline-flex items-center justify-center px-2 py-0.5 rounded-full border border-sky-400/50 bg-sky-400/10 text-sky-300 font-extrabold text-xs sm:text-sm italic">
                   360
                 </span>
                 <sup class="text-[10px] text-slate-400 font-semibold -ml-1">TM</sup>
               </div>
-              <div class="text-[10px] font-semibold tracking-[0.18em] uppercase text-slate-400 -mt-0.5">
+              <div class="text-[10px] font-semibold tracking-[0.14em] uppercase text-slate-400 -mt-0.5">
                 By Meditrue Pharmaceuticals
               </div>
             </div>
           </div>
 
-          <span class="champagne-pill inline-flex items-center gap-1.5 text-[10px] font-extrabold tracking-[0.16em] uppercase px-3.5 py-1.5 rounded-full">
-            <span>✦</span> <span>PHYSICIAN EDITION • ZERO LOGIN</span>
-          </span>
-        </div>
-
-        <div class="max-w-2xl">
-          <div class="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-teal-300 mb-3">
-            <span class="w-6 h-[1px] bg-teal-400/60"></span>
-            <span>REPRODUCTIVE MEDICINE &amp; MATERNAL-FETAL INTELLIGENCE</span>
-          </div>
-
-          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.12]">
-            Evidence-Based Decisions.<br />
-            <span class="font-editorial italic font-normal text-4xl sm:text-6xl text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-sky-200 to-teal-300">
-              In Seconds, Not Hours.
+          <div class="flex items-center gap-2">
+            <span class="champagne-pill inline-flex items-center gap-1 text-[10px] font-bold tracking-[0.12em] uppercase px-3 py-1 rounded-full">
+              <span>Physician Edition • Zero Login</span>
             </span>
-          </h1>
-
-          <p class="text-slate-300/90 text-xs sm:text-sm mt-4 leading-relaxed max-w-xl font-normal">
-            An executive clinical intelligence terminal curated exclusively for Gynecologists &amp; IVF Specialists—synthesizing worldwide trial registries across 220+ countries, all 18 WHO Primary Registries, posted outcome tables, and Level-1 PubMed evidence into instant bedside protocols.
-          </p>
+            <button onclick="openPersonalizeModal()" id="home-personalize-btn" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white text-[11px] font-bold transition">
+              <span>✎</span> <span id="home-doc-badge">Personalize</span>
+            </button>
+          </div>
         </div>
 
-        <div class="grid grid-cols-3 gap-2.5 sm:gap-4 mt-8">
-          <div class="glass-stat rounded-2xl p-3 sm:p-4">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-sky-300 mb-0.5">All Countries</div>
-            <div class="text-sm sm:text-base font-extrabold text-white">220+ Nations</div>
-            <div class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">NIH • CTRI • 18/18 WHO</div>
-          </div>
-          <div class="glass-stat rounded-2xl p-3 sm:p-4">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-amber-300 mb-0.5">Evidence Grade</div>
-            <div class="text-sm sm:text-base font-extrabold text-white">Level 1A / 1B</div>
-            <div class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">Posted Results &amp; Safety</div>
-          </div>
-          <div class="glass-stat rounded-2xl p-3 sm:p-4">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-300 mb-0.5">Chamber Export</div>
-            <div class="text-sm sm:text-base font-extrabold text-white">1-Tap CME</div>
-            <div class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">PNG • WA • Citations</div>
-          </div>
+        <!-- Concise Headline & Short Subheadline -->
+        <div class="max-w-2xl">
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-[1.15]">
+            Evidence-Based OB/GYN &amp; IVF Decisions in Seconds.
+          </h1>
+          <p class="text-slate-300 text-xs sm:text-sm mt-2.5 leading-relaxed">
+            Synthesizing NIH, CTRI, PubMed &amp; 18 WHO registries into instant bedside dosing protocols and CME cards.
+          </p>
         </div>
       </div>
     </header>
 
-    <main class="max-w-4xl w-full mx-auto px-4 sm:px-6 -mt-14 pb-16 flex-1 relative z-20">
-      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-lg shadow-slate-900/5 border border-slate-200/80 flex items-center justify-between gap-3 mb-6">
-        <div class="flex items-center gap-3.5">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#061326] to-[#12335c] text-amber-200 border border-amber-300/30 flex items-center justify-center font-editorial italic text-xl shadow-xs shrink-0">
-            Dr.
-          </div>
-          <div>
-            <div class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-400">Your Clinical Chamber</div>
-            <div id="doctor-display" class="text-xs sm:text-sm font-bold text-slate-900 mt-0.5">
-              Consultant OB/GYN &amp; IVF Specialist • <span class="text-teal-700 font-semibold">Live Global &amp; Indian Feed</span>
-            </div>
-          </div>
-        </div>
-        <button onclick="openPersonalizeModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-xs transition shrink-0">
-          <span>✎</span> <span>Personalize</span>
-        </button>
-      </div>
-
-      <div class="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 hero-card-glow mb-8 relative overflow-hidden">
+    <main class="max-w-4xl w-full mx-auto px-4 sm:px-6 -mt-10 pb-12 flex-1 relative z-20">
+      <!-- Primary Above-the-Fold Action Card -->
+      <div class="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-7 hero-card-glow mb-6 relative overflow-hidden">
         <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 via-sky-500 to-teal-500"></div>
 
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <span class="inline-flex items-center gap-2 text-[10px] font-extrabold tracking-[0.14em] uppercase px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/90">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-            MODULE 01 • LIVE &amp; ACTIVE
-          </span>
-          <span class="text-[11px] font-bold text-slate-400 tracking-wide">
-            PubMed • ClinicalTrials.gov • CTRI • 18/18 WHO ICTRP • OpenAlex
-          </span>
-        </div>
-
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
-          Clinical Trials &amp; Evidence Desk
-        </h2>
-        <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed max-w-2xl">
-          Interrogate worldwide &amp; Indian clinical trials across every major registry on Earth—with Exact Compound Precision, Posted Results &amp; Adverse Event tables, 12 Landmark OB/GYN Trials, side-by-side dosing matrices, WhatsApp peer briefs, and instant CME graphic cards.
-        </p>
-
-        <div class="mt-5 pt-5 border-t border-slate-100">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-400">
-              1-Tap Clinical Briefings (24 Specialties Available Inside)
-            </span>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="launchBriefingFromHome('PCOS & Myo-Inositol')" class="group bg-slate-50 hover:bg-[#071326] border border-slate-200/90 hover:border-[#071326] rounded-xl px-3.5 py-2 text-xs font-bold text-slate-800 hover:text-white transition">
-              🧬 PCOS &amp; Myo-Inositol
-            </button>
-            <button onclick="launchBriefingFromHome('Anemia & Lactoferrin')" class="group bg-slate-50 hover:bg-[#071326] border border-slate-200/90 hover:border-[#071326] rounded-xl px-3.5 py-2 text-xs font-bold text-slate-800 hover:text-white transition">
-              🩸 Anemia &amp; Lactoferrin
-            </button>
-            <button onclick="launchBriefingFromHome('IVF Luteal Support')" class="group bg-slate-50 hover:bg-[#071326] border border-slate-200/90 hover:border-[#071326] rounded-xl px-3.5 py-2 text-xs font-bold text-slate-800 hover:text-white transition">
-              🔬 IVF Luteal Support
-            </button>
-            <button onclick="launchBriefingFromHome('Diminished Ovarian Reserve (DOR)')" class="group bg-slate-50 hover:bg-[#071326] border border-slate-200/90 hover:border-[#071326] rounded-xl px-3.5 py-2 text-xs font-bold text-slate-800 hover:text-white transition">
-              🥚 DOR &amp; POSEIDON
-            </button>
-            <button onclick="launchBriefingFromHome('Recurrent Implantation Failure (RIF)')" class="group bg-slate-50 hover:bg-[#071326] border border-slate-200/90 hover:border-[#071326] rounded-xl px-3.5 py-2 text-xs font-bold text-slate-800 hover:text-white transition">
-              🎯 RIF Endometrium
-            </button>
-          </div>
-        </div>
-
-        <button onclick="openEvidenceDesk()" class="cta-luxury mt-7 w-full py-4 px-6 rounded-2xl text-white font-extrabold text-sm sm:text-base flex items-center justify-between transition duration-200">
-          <div class="flex items-center gap-2.5">
-            <span>Enter Clinical Evidence Desk</span>
-          </div>
-          <span class="bg-white/15 border border-white/20 px-3.5 py-1.5 rounded-xl text-xs font-bold tracking-wide">
-            Open Trials →
-          </span>
+        <button onclick="openEvidenceDesk()" class="cta-luxury w-full py-3.5 sm:py-4 px-5 sm:px-6 rounded-2xl text-white font-extrabold text-sm sm:text-base flex items-center justify-between transition duration-200">
+          <span>Open Clinical Evidence Desk</span>
+          <span class="bg-white/15 border border-white/20 px-3 py-1 rounded-xl text-xs font-bold">→</span>
         </button>
+
+        <!-- Single-Line Trust Bar Directly Below Primary Button -->
+        <div class="mt-3 px-1 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-slate-600">
+          <span>220+ Nations</span>
+          <span class="text-slate-300">•</span>
+          <span>Level 1A–1B</span>
+          <span class="text-slate-300">•</span>
+          <span>1-Tap CME</span>
+        </div>
+
+        <!-- Immediate Horizontal 1-Tap Clinical Briefings Row -->
+        <div class="mt-4 pt-4 border-t border-slate-100">
+          <div class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400 mb-2">
+            1-Tap Clinical Briefings
+          </div>
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <button onclick="launchBriefingFromHome('PCOS & Myo-Inositol')" class="shrink-0 bg-slate-50 hover:bg-[#071326] border border-slate-200/90 hover:border-[#071326] rounded-xl px-3 py-2 text-xs font-bold text-slate-800 hover:text-white transition">
+              PCOS &amp; Myo-Inositol
+            </button>
+            <button onclick="launchBriefingFromHome('Anemia & Lactoferrin')" class="shrink-0 bg-slate-50 hover:bg-[#071326] border border-slate-200/90 hover:border-[#071326] rounded-xl px-3 py-2 text-xs font-bold text-slate-800 hover:text-white transition">
+              Anemia &amp; Lactoferrin
+            </button>
+            <button onclick="launchBriefingFromHome('IVF Luteal Support')" class="shrink-0 bg-slate-50 hover:bg-[#071326] border border-slate-200/90 hover:border-[#071326] rounded-xl px-3 py-2 text-xs font-bold text-slate-800 hover:text-white transition">
+              IVF Luteal Support
+            </button>
+            <button onclick="launchBriefingFromHome('Diminished Ovarian Reserve (DOR)')" class="shrink-0 bg-slate-50 hover:bg-[#071326] border border-slate-200/90 hover:border-[#071326] rounded-xl px-3 py-2 text-xs font-bold text-slate-800 hover:text-white transition">
+              DOR &amp; POSEIDON
+            </button>
+            <button onclick="launchBriefingFromHome('Recurrent Implantation Failure (RIF)')" class="shrink-0 bg-slate-50 hover:bg-[#071326] border border-slate-200/90 hover:border-[#071326] rounded-xl px-3 py-2 text-xs font-bold text-slate-800 hover:text-white transition">
+              RIF Endometrium
+            </button>
+          </div>
+        </div>
       </div>
 
+      <!-- Suite Roadmap -->
       <div class="mb-3 px-1 flex items-center justify-between">
         <span class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-slate-500">
           Meditrue 360™ Suite Roadmap
         </span>
-        <span class="text-[11px] font-semibold text-slate-400">Releasing in Upcoming Phases</span>
+        <span class="text-[11px] font-semibold text-slate-400">Upcoming Modules</span>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -276,7 +223,7 @@
     </main>
   </div>
 
-  <!-- ==================== 2. OB/GYN & IVF CLINICAL EVIDENCE DESK ==================== -->
+  <!-- ==================== 2. STREAMLINED OB/GYN & IVF CLINICAL EVIDENCE DESK ==================== -->
   <div id="evidence-desk" class="hidden flex-1 flex flex-col">
     <header class="ultra-obsidian text-white pt-3.5 pb-6 px-4 sm:px-6 shadow-md">
       <div class="max-w-4xl mx-auto">
@@ -284,21 +231,24 @@
           <button onclick="backToHome()" class="text-emerald-300 hover:text-emerald-200 font-bold flex items-center gap-1">
             ← Meditrue 360™ Home
           </button>
-          <span class="champagne-pill text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">🌎 220+ COUNTRIES • 18/18 WHO REGISTRIES</span>
+          <div class="flex items-center gap-2">
+            <button onclick="openPersonalizeModal()" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 text-sky-200 border border-white/15">
+              ✎ Personalize
+            </button>
+            <span class="champagne-pill text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">220+ COUNTRIES • 18/18 WHO</span>
+          </div>
         </div>
 
-        <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
-          <h1 class="text-xl sm:text-2xl font-extrabold leading-tight text-white">
-            OB/GYN &amp; IVF Clinical<br class="sm:hidden" /> Evidence Desk
-          </h1>
-          <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-full bg-teal-950/90 text-teal-300 border border-teal-400/40 shrink-0">
-            🎯 EXACT COMPOUND &amp; OB/GYN LOCKED
-          </span>
+        <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold leading-tight text-white">
+              Clinical Evidence Desk
+            </h1>
+            <p class="text-xs text-slate-300 mt-0.5">
+              NIH ClinicalTrials.gov • CTRI India • PubMed / Europe PMC • OpenAlex • 18/18 WHO ICTRP Registries
+            </p>
+          </div>
         </div>
-
-        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
-          CTRI (India) • NIH (Global) • EU-CTIS • ISRCTN • ChiCTR • ANZCTR • jRCT • CRiS • DRKS • IRCT • PACTR • ReBEC • TCTR • SLCTR • REPEC • RPCEC • LBCTR • ITMCTR • PubMed &amp; OpenAlex
-        </p>
 
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
           <button onclick="setSourceTab(this, 'ALL')" class="src-pill pill-active shrink-0 text-xs font-bold px-3.5 py-1.5 rounded-full bg-white/10 text-slate-200 border border-white/15 transition">
@@ -308,13 +258,13 @@
             PubMed / OpenAlex
           </button>
           <button onclick="setSourceTab(this, 'ONGOING')" class="src-pill shrink-0 text-xs font-bold px-3.5 py-1.5 rounded-full bg-white/10 text-slate-200 border border-white/15 transition">
-            Recruiting / Readouts Radar
+            Recruiting / Readouts
           </button>
           <button onclick="setSourceTab(this, 'FUTURE')" class="src-pill shrink-0 text-xs font-bold px-3.5 py-1.5 rounded-full bg-white/10 text-slate-200 border border-white/15 transition">
             Upcoming
           </button>
           <button onclick="setSourceTab(this, 'WORLD_REG')" class="src-pill shrink-0 text-xs font-bold px-3.5 py-1.5 rounded-full bg-white/10 text-slate-200 border border-white/15 transition">
-            WHO ICTRP (18/18 National Regs)
+            WHO ICTRP (18/18)
           </button>
           <button onclick="showSavedItems()" class="src-pill shrink-0 text-xs font-bold px-3.5 py-1.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 transition">
             ★ Saved (<span id="saved-count">0</span>)
@@ -325,6 +275,7 @@
 
     <main class="max-w-4xl w-full mx-auto px-4 sm:px-6 -mt-3 pb-12 flex-1">
       <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-4 sm:p-5 mb-4">
+        <!-- Mode Toggle + Status Pill -->
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div class="flex gap-2">
             <button id="btn-mode-std" onclick="setSearchMode('standard')" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#071326] text-white transition">
@@ -335,17 +286,18 @@
             </button>
           </div>
           <span id="live-status-pill" class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
-            ⚡ Live Feed
+            ⚡ Ready
           </span>
         </div>
 
         <div id="synonym-banner" class="text-[11px] font-bold text-teal-700 mb-2 flex items-center flex-wrap gap-1.5">
-          <span>Auto-Matches UK/US Spellings &amp; Clinical Aliases (Anemia/Anaemia, Folic Acid/5-MTHF, RIF, DOR, PIH, RPL)</span>
+          <span>Auto-Matches UK/US Spellings &amp; Aliases (Anemia/Anaemia, Folic Acid/5-MTHF, RIF, DOR, PIH, RPL)</span>
           <span id="expanded-terms-label" class="font-normal text-slate-500"></span>
         </div>
 
+        <!-- Standard Search Bar -->
         <div id="standard-search-box" class="flex gap-2 mb-3">
-          <input type="text" id="search-input" placeholder="Search exact compound (Folic Acid, Lactoferrin, Myo-Inositol, Dydrogesterone...)"
+          <input type="text" id="search-input" placeholder="Search ingredient, molecule, PCOS, IVF, Anemia, CTRI..."
             class="flex-1 px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-600"
             onkeydown="if(event.key==='Enter') { state.activeBriefing = null; renderBriefings(); executeEvidenceSearch(); }" />
           <button onclick="state.activeBriefing = null; renderBriefings(); executeEvidenceSearch();" class="px-5 py-2.5 bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm rounded-xl transition shrink-0">
@@ -353,155 +305,167 @@
           </button>
         </div>
 
-        <div id="pico-search-box" class="hidden space-y-2 mb-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+        <!-- PICO Search Box + 4 1-Tap Presets -->
+        <div id="pico-search-box" class="hidden space-y-2.5 mb-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <input type="text" id="pico-a" placeholder="Arm A (e.g., Lactoferrin)" class="px-3 py-2 border border-slate-300 rounded-lg text-xs bg-white" />
-            <input type="text" id="pico-b" placeholder="Arm B (e.g., Ferrous Sulfate)" class="px-3 py-2 border border-slate-300 rounded-lg text-xs bg-white" />
-            <input type="text" id="pico-cond" placeholder="Condition (e.g., Pregnancy Anemia)" class="px-3 py-2 border border-slate-300 rounded-lg text-xs bg-white" />
+            <input type="text" id="pico-a" placeholder="Arm A (e.g., Myo-Inositol)" class="px-3 py-2 border border-slate-300 rounded-lg text-xs bg-white" />
+            <input type="text" id="pico-b" placeholder="Arm B (e.g., Metformin)" class="px-3 py-2 border border-slate-300 rounded-lg text-xs bg-white" />
+            <input type="text" id="pico-cond" placeholder="Condition (e.g., PCOS)" class="px-3 py-2 border border-slate-300 rounded-lg text-xs bg-white" />
           </div>
           <button onclick="state.activeBriefing = null; executeEvidenceSearch();" class="w-full py-2 bg-[#071326] text-white font-bold text-xs rounded-lg">
             Run Head-to-Head A vs B Evidence Search
           </button>
+
+          <!-- 4 1-Tap PICO Comparison Presets -->
+          <div class="pt-1">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">
+              1-Tap PICO Comparison Presets
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="applyPicoPreset('Myo-Inositol', 'Metformin', 'PCOS')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-teal-50 border border-teal-200 text-[11px] font-bold text-teal-900 transition">
+                Myo-Inositol vs Metformin (PCOS)
+              </button>
+              <button onclick="applyPicoPreset('Lactoferrin', 'Ferrous Sulfate', 'Pregnancy Anemia')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-teal-50 border border-teal-200 text-[11px] font-bold text-teal-900 transition">
+                Oral Lactoferrin vs Ferrous Sulfate (Anemia)
+              </button>
+              <button onclick="applyPicoPreset('Dydrogesterone', 'Micronized Progesterone', 'IVF Luteal Phase')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-teal-50 border border-teal-200 text-[11px] font-bold text-teal-900 transition">
+                Dydrogesterone vs Micronized Progesterone (Luteal)
+              </button>
+              <button onclick="applyPicoPreset('Letrozole', 'Clomiphene', 'Ovulation Induction')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-teal-50 border border-teal-200 text-[11px] font-bold text-teal-900 transition">
+                Letrozole vs Clomiphene (Ovulation)
+              </button>
+            </div>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-3">
-          <select id="region-filter" onchange="executeEvidenceSearch()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-800 bg-slate-50">
-            <option value="">🌎 All Countries on Earth (Global)</option>
-            <optgroup label="South Asia">
-              <option value="India">🇮🇳 India (CTRI)</option>
-              <option value="Pakistan">🇵🇰 Pakistan</option>
-              <option value="Bangladesh">🇧🇩 Bangladesh</option>
-              <option value="Sri Lanka">🇱🇰 Sri Lanka (SLCTR)</option>
-              <option value="Nepal">🇳🇵 Nepal</option>
-            </optgroup>
-            <optgroup label="East & Southeast Asia">
-              <option value="China">🇨🇳 China (ChiCTR)</option>
-              <option value="Japan">🇯🇵 Japan (jRCT / UMIN)</option>
-              <option value="South Korea">🇰🇷 South Korea (CRIS / KCT)</option>
-              <option value="Taiwan">🇹🇼 Taiwan</option>
-              <option value="Singapore">🇸🇬 Singapore</option>
-              <option value="Thailand">🇹🇭 Thailand (TCTR)</option>
-              <option value="Malaysia">🇲🇾 Malaysia</option>
-              <option value="Indonesia">🇮🇩 Indonesia</option>
-              <option value="Vietnam">🇻🇳 Vietnam</option>
-            </optgroup>
-            <optgroup label="Europe & UK">
-              <option value="United Kingdom">🇬🇧 United Kingdom (ISRCTN)</option>
-              <option value="Germany">🇩🇪 Germany (DRKS)</option>
-              <option value="France">🇫🇷 France</option>
-              <option value="Italy">🇮🇹 Italy</option>
-              <option value="Spain">🇪🇸 Spain</option>
-              <option value="Netherlands">🇳🇱 Netherlands (NTR)</option>
-              <option value="Sweden">🇸🇪 Sweden</option>
-              <option value="Denmark">🇩🇰 Denmark</option>
-              <option value="Switzerland">🇨🇭 Switzerland</option>
-              <option value="Belgium">🇧🇪 Belgium</option>
-              <option value="Poland">🇵🇱 Poland</option>
-              <option value="Greece">🇬🇷 Greece</option>
-            </optgroup>
-            <optgroup label="Americas">
-              <option value="United States">🇺🇸 United States (NIH)</option>
-              <option value="Canada">🇨🇦 Canada</option>
-              <option value="Brazil">🇧🇷 Brazil (ReBEC)</option>
-              <option value="Mexico">🇲🇽 Mexico</option>
-              <option value="Argentina">🇦🇷 Argentina</option>
-              <option value="Colombia">🇨🇴 Colombia</option>
-              <option value="Chile">🇨🇱 Chile</option>
-              <option value="Peru">🇵🇪 Peru (REPEC)</option>
-              <option value="Cuba">🇨🇺 Cuba (RPCEC)</option>
-            </optgroup>
-            <optgroup label="Middle East & North Africa">
-              <option value="Iran">🇮🇷 Iran (IRCT)</option>
-              <option value="Egypt">🇪🇬 Egypt</option>
-              <option value="Turkey">🇹🇷 Turkey</option>
-              <option value="Saudi Arabia">🇸🇦 Saudi Arabia</option>
-              <option value="United Arab Emirates">🇦🇪 UAE</option>
-              <option value="Israel">🇮🇱 Israel</option>
-              <option value="Jordan">🇯🇴 Jordan</option>
-              <option value="Lebanon">🇱🇧 Lebanon (LBCTR)</option>
-            </optgroup>
-            <optgroup label="Oceania">
-              <option value="Australia">🇦🇺 Australia (ANZCTR)</option>
-              <option value="New Zealand">🇳🇿 New Zealand (ANZCTR)</option>
-            </optgroup>
-            <optgroup label="Sub-Saharan Africa (PACTR)">
-              <option value="South Africa">🇿🇦 South Africa (PACTR)</option>
-              <option value="Nigeria">🇳🇬 Nigeria</option>
-              <option value="Kenya">🇰🇪 Kenya</option>
-              <option value="Ethiopia">🇪🇹 Ethiopia</option>
-              <option value="Ghana">🇬🇭 Ghana</option>
-              <option value="Uganda">🇺🇬 Uganda</option>
-            </optgroup>
-          </select>
-
-          <select id="sort-filter" onchange="applyCurrentSortAndRender()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-800 bg-slate-50">
-            <option value="PYRAMID">🏆 Sort: Exact Match + Pyramid (1A → 1B)</option>
-            <option value="RELEVANCE">🎯 Sort: Strictest Title Match</option>
-            <option value="NEWEST">📅 Sort: Newest First</option>
-          </select>
-
-          <select id="portal-jump" onchange="jumpOfficialRegistry(this)" class="px-3 py-2 rounded-xl border border-amber-300 text-xs font-bold text-amber-900 bg-amber-50/90">
-            <option value="">🌐 Verify on Official Registry ↗</option>
-            <optgroup label="WHO ICTRP &amp; 18/18 Primary Registries">
-              <option value="WHO">🌐 WHO ICTRP (All 18 Primary Regs)</option>
-              <option value="CTRI">🇮🇳 CTRI India Portal</option>
-              <option value="CTIS">🇪🇺 EU CTIS (European Union)</option>
-              <option value="ISRCTN">🇬🇧 ISRCTN Registry (UK/Global)</option>
-              <option value="ANZCTR">🇦🇺 ANZCTR (Australia &amp; NZ)</option>
-              <option value="CHICTR">🇨🇳 ChiCTR (China)</option>
-              <option value="JRCT">🇯🇵 jRCT (Japan)</option>
-              <option value="CRIS">🇰🇷 CRiS (South Korea)</option>
-              <option value="DRKS">🇩🇪 DRKS (Germany)</option>
-              <option value="REBEC">🇧🇷 ReBEC (Brazil)</option>
-              <option value="IRCT">🇮🇷 IRCT (Iran)</option>
-              <option value="PACTR">🇿🇦 PACTR (Pan-African)</option>
-              <option value="TCTR">🇹🇭 TCTR (Thailand)</option>
-              <option value="SLCTR">🇱🇰 SLCTR (Sri Lanka)</option>
-              <option value="REPEC">🇵🇪 REPEC (Peru)</option>
-              <option value="RPCEC">🇨🇺 RPCEC (Cuba)</option>
-              <option value="LBCTR">🇱🇧 LBCTR (Lebanon)</option>
-              <option value="ITMCTR">🌿 ITMCTR (Traditional Medicine)</option>
-            </optgroup>
-            <optgroup label="OB/GYN &amp; Gynecologic Oncology Networks">
-              <option value="CENTERWATCH">🩺 CenterWatch (OB/GYN &amp; Women's Health)</option>
-              <option value="GOG">🎗️ GOG Foundation (Gyn Oncology Trials)</option>
-              <option value="GCIG">🌍 GCIG / IGCS (Global Gyn Oncology)</option>
-              <option value="KOLGOTRG">🇮🇳 KolGOTrg (India Gyn Oncology Network)</option>
-            </optgroup>
-          </select>
-        </div>
-
+        <!-- Top Quick-Filter Chips ("All", "With Results Only", "Level-1 RCT", "India CTRI") -->
         <div class="flex flex-wrap items-center gap-2 mb-3">
-          <button id="tog-obgyn" onclick="toggleQuickFilter('obgyn')" class="filter-active text-xs px-3 py-1.5 rounded-full border border-slate-200 transition">
-            OB/GYN &amp; Pregnancy Only
+          <button id="tog-all-quick" onclick="selectTopQuickFilter('ALL')" class="filter-active text-xs px-3 py-1.5 rounded-full border border-slate-200 transition">
+            All
           </button>
-          <button id="tog-results" onclick="toggleQuickFilter('results')" class="text-xs font-semibold text-slate-700 px-3 py-1.5 rounded-full border border-slate-200 hover:bg-slate-50 transition">
-            ✓ With Results Only
+          <button id="tog-results" onclick="selectTopQuickFilter('RESULTS')" class="text-xs font-semibold text-slate-700 px-3 py-1.5 rounded-full border border-slate-200 hover:bg-slate-50 transition">
+            With Results Only
           </button>
-          <button id="tog-rct" onclick="toggleQuickFilter('rct')" class="text-xs font-semibold text-slate-700 px-3 py-1.5 rounded-full border border-slate-200 hover:bg-slate-50 transition">
-            Level-1 RCT / Meta-Analysis
+          <button id="tog-rct" onclick="selectTopQuickFilter('RCT')" class="text-xs font-semibold text-slate-700 px-3 py-1.5 rounded-full border border-slate-200 hover:bg-slate-50 transition">
+            Level-1 RCT
           </button>
-          <button id="tog-guide" onclick="toggleQuickFilter('guide')" class="text-xs font-semibold text-slate-700 px-3 py-1.5 rounded-full border border-slate-200 hover:bg-slate-50 transition">
-            Guidelines (ACOG/ESHRE/FOGSI)
+          <button id="tog-ctri" onclick="selectTopQuickFilter('CTRI')" class="text-xs font-semibold text-slate-700 px-3 py-1.5 rounded-full border border-slate-200 hover:bg-slate-50 transition">
+            India CTRI
           </button>
-          <select id="phase-filter" onchange="executeEvidenceSearch()" class="px-3 py-1.5 rounded-full border border-slate-200 text-xs font-semibold text-slate-700 bg-white">
-            <option value="">All Phases</option>
-            <option value="PHASE3,PHASE4">Phase 3 &amp; 4</option>
-            <option value="PHASE2">Phase 2</option>
-            <option value="PHASE1">Phase 1</option>
-          </select>
-          <select id="year-filter" onchange="executeEvidenceSearch()" class="px-3 py-1.5 rounded-full border border-slate-200 text-xs font-semibold text-slate-700 bg-white">
-            <option value="">Any Year</option>
-            <option value="2026">2026 Only</option>
-            <option value="2025">2025 – 2026</option>
-          </select>
         </div>
 
-        <!-- 12 LANDMARK OB/GYN & IVF TRIALS WITH CATEGORY FILTER -->
-        <div class="pt-3 pb-3 border-t border-slate-100">
+        <!-- Collapsible "Filters & Regions ▾" Accordion (Collapsed by default on mobile) -->
+        <div class="border-t border-slate-100 pt-2.5 mb-2.5">
+          <button onclick="toggleFiltersAccordion()" id="filters-accordion-btn" class="w-full flex items-center justify-between py-1 text-xs font-extrabold text-slate-800 hover:text-teal-800">
+            <span id="filters-accordion-label">Filters &amp; Regions ▾</span>
+            <span class="text-[11px] font-semibold text-slate-400">50+ Countries • Phase • Year • Sort</span>
+          </button>
+
+          <div id="filters-accordion-panel" class="hidden pt-2.5 space-y-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <select id="region-filter" onchange="executeEvidenceSearch()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-800 bg-slate-50">
+                <option value="">All Countries on Earth (Global)</option>
+                <optgroup label="South Asia">
+                  <option value="India">India (CTRI)</option>
+                  <option value="Pakistan">Pakistan</option>
+                  <option value="Bangladesh">Bangladesh</option>
+                  <option value="Sri Lanka">Sri Lanka (SLCTR)</option>
+                  <option value="Nepal">Nepal</option>
+                </optgroup>
+                <optgroup label="East & Southeast Asia">
+                  <option value="China">China (ChiCTR)</option>
+                  <option value="Japan">Japan (jRCT / UMIN)</option>
+                  <option value="South Korea">South Korea (CRIS / KCT)</option>
+                  <option value="Taiwan">Taiwan</option>
+                  <option value="Singapore">Singapore</option>
+                  <option value="Thailand">Thailand (TCTR)</option>
+                  <option value="Malaysia">Malaysia</option>
+                  <option value="Indonesia">Indonesia</option>
+                  <option value="Vietnam">Vietnam</option>
+                </optgroup>
+                <optgroup label="Europe & UK">
+                  <option value="United Kingdom">United Kingdom (ISRCTN)</option>
+                  <option value="Germany">Germany (DRKS)</option>
+                  <option value="France">France</option>
+                  <option value="Italy">Italy</option>
+                  <option value="Spain">Spain</option>
+                  <option value="Netherlands">Netherlands (NTR)</option>
+                  <option value="Sweden">Sweden</option>
+                  <option value="Denmark">Denmark</option>
+                  <option value="Switzerland">Switzerland</option>
+                  <option value="Belgium">Belgium</option>
+                  <option value="Poland">Poland</option>
+                  <option value="Greece">Greece</option>
+                </optgroup>
+                <optgroup label="Americas">
+                  <option value="United States">United States (NIH)</option>
+                  <option value="Canada">Canada</option>
+                  <option value="Brazil">Brazil (ReBEC)</option>
+                  <option value="Mexico">Mexico</option>
+                  <option value="Argentina">Argentina</option>
+                  <option value="Colombia">Colombia</option>
+                  <option value="Chile">Chile</option>
+                  <option value="Peru">Peru (REPEC)</option>
+                  <option value="Cuba">Cuba (RPCEC)</option>
+                </optgroup>
+                <optgroup label="Middle East & North Africa">
+                  <option value="Iran">Iran (IRCT)</option>
+                  <option value="Egypt">Egypt</option>
+                  <option value="Turkey">Turkey</option>
+                  <option value="Saudi Arabia">Saudi Arabia</option>
+                  <option value="United Arab Emirates">UAE</option>
+                  <option value="Israel">Israel</option>
+                  <option value="Jordan">Jordan</option>
+                  <option value="Lebanon">Lebanon (LBCTR)</option>
+                </optgroup>
+                <optgroup label="Oceania">
+                  <option value="Australia">Australia (ANZCTR)</option>
+                  <option value="New Zealand">New Zealand (ANZCTR)</option>
+                </optgroup>
+                <optgroup label="Sub-Saharan Africa (PACTR)">
+                  <option value="South Africa">South Africa (PACTR)</option>
+                  <option value="Nigeria">Nigeria</option>
+                  <option value="Kenya">Kenya</option>
+                  <option value="Ethiopia">Ethiopia</option>
+                  <option value="Ghana">Ghana</option>
+                  <option value="Uganda">Uganda</option>
+                </optgroup>
+              </select>
+
+              <select id="sort-filter" onchange="applyCurrentSortAndRender()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-800 bg-slate-50">
+                <option value="PYRAMID">Sort: Exact Match + Pyramid (1A → 1B)</option>
+                <option value="RELEVANCE">Sort: Strictest Title Match</option>
+                <option value="NEWEST">Sort: Newest First</option>
+              </select>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="tog-obgyn" onclick="toggleQuickFilter('obgyn')" class="filter-active text-xs px-3 py-1.5 rounded-full border border-slate-200 transition">
+                OB/GYN &amp; Pregnancy Lock
+              </button>
+              <button id="tog-guide" onclick="toggleQuickFilter('guide')" class="text-xs font-semibold text-slate-700 px-3 py-1.5 rounded-full border border-slate-200 hover:bg-slate-50 transition">
+                Guidelines (ACOG/ESHRE/FOGSI)
+              </button>
+              <select id="phase-filter" onchange="executeEvidenceSearch()" class="px-3 py-1.5 rounded-full border border-slate-200 text-xs font-semibold text-slate-700 bg-white">
+                <option value="">All Phases</option>
+                <option value="PHASE3,PHASE4">Phase 3 &amp; 4</option>
+                <option value="PHASE2">Phase 2</option>
+                <option value="PHASE1">Phase 1</option>
+              </select>
+              <select id="year-filter" onchange="executeEvidenceSearch()" class="px-3 py-1.5 rounded-full border border-slate-200 text-xs font-semibold text-slate-700 bg-white">
+                <option value="">Any Year</option>
+                <option value="2026">2026 Only</option>
+                <option value="2025">2025 – 2026</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- 12 Landmark OB/GYN & IVF Trials Strip -->
+        <div class="pt-2.5 pb-2.5 border-t border-slate-100">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <span class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-amber-800">
-              ⭐ 12 Landmark OB/GYN &amp; IVF Trials (1-Tap Instant Dossier)
+              12 Landmark OB/GYN &amp; IVF Trials
             </span>
             <div class="flex items-center gap-1">
               <button onclick="setLandmarkCategory('ALL', this)" class="lm-cat-btn lm-tab-active text-[10px] font-bold px-2 py-0.5 rounded-full border border-amber-200 bg-amber-50 text-amber-900">All (12)</button>
@@ -513,20 +477,22 @@
           <div id="landmark-strip" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
         </div>
 
-        <div class="pt-3 border-t border-slate-100">
-          <div class="flex items-center justify-between mb-2.5">
+        <!-- 24 Clinical Briefings -->
+        <div class="pt-2.5 border-t border-slate-100">
+          <div class="flex items-center justify-between mb-2">
             <button onclick="toggleBriefingsLayout()" id="briefings-toggle-btn" class="text-xs font-extrabold text-teal-800 hover:text-teal-900 flex items-center gap-1">
               <span id="briefings-toggle-label">Show All 24 Briefings ▾</span>
             </button>
-            <span class="text-[11px] text-slate-500 font-semibold">24 OB/GYN, IVF &amp; Maternal Briefings</span>
+            <span class="text-[11px] text-slate-500 font-semibold">24 Briefings</span>
           </div>
           <div id="briefings-container" class="flex flex-wrap gap-2"></div>
         </div>
       </div>
 
+      <!-- Evidence Snapshot Bar + Compare Tray -->
       <div id="results-anchor" class="mb-3 px-1 space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div id="registry-count-label" class="text-xs sm:text-sm font-extrabold text-slate-800">Live Worldwide OB/GYN Evidence Feed</div>
+          <div id="registry-count-label" class="text-xs sm:text-sm font-extrabold text-slate-800">High-Impact OB/GYN &amp; IVF Evidence</div>
           <button onclick="openCompareDrawer()" id="compare-tray-btn" class="hidden text-xs font-bold bg-[#071326] text-white px-3.5 py-1.5 rounded-full shadow-xs">
             ⇄ Protocol Matrix (<span id="compare-count">0</span>)
           </button>
@@ -534,7 +500,60 @@
         <div id="evidence-snapshot-bar" class="hidden flex flex-wrap items-center gap-1.5 text-[11px] font-bold"></div>
       </div>
 
+      <!-- Results Feed -->
       <div id="evidence-feed" class="space-y-4"></div>
+
+      <!-- Collapsible "Verify on Official Registries ▾" Drawer Below Results -->
+      <div class="mt-6 bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs">
+        <button onclick="toggleRegistriesDrawer()" id="registries-drawer-btn" class="w-full flex items-center justify-between text-xs font-extrabold text-slate-800 hover:text-teal-800">
+          <span id="registries-drawer-label">Verify on Official Registries ▾</span>
+          <span class="text-[11px] font-semibold text-slate-400">WHO ICTRP • CTRI • CTIS • 22 Portals</span>
+        </button>
+
+        <div id="registries-drawer-panel" class="hidden mt-3 pt-3 border-t border-slate-100 space-y-3">
+          <div>
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">18/18 WHO Primary &amp; Partner Registries</div>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <button onclick="openExternalRegistry('WHO')" class="px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 font-semibold text-slate-800">WHO ICTRP ↗</button>
+              <button onclick="openExternalRegistry('CTRI')" class="px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 font-semibold text-slate-800">CTRI India ↗</button>
+              <button onclick="openExternalRegistry('CTIS')" class="px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 font-semibold text-slate-800">EU CTIS ↗</button>
+              <button onclick="openExternalRegistry('ISRCTN')" class="px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 font-semibold text-slate-800">ISRCTN ↗</button>
+              <button onclick="openExternalRegistry('ANZCTR')" class="px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 font-semibold text-slate-800">ANZCTR ↗</button>
+              <button onclick="openExternalRegistry('CHICTR')" class="px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 font-semibold text-slate-800">ChiCTR ↗</button>
+              <button onclick="openExternalRegistry('JRCT')" class="px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 font-semibold text-slate-800">jRCT ↗</button>
+              <button onclick="openExternalRegistry('CRIS')" class="px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 font-semibold text-slate-800">CRiS Korea ↗</button>
+              <button onclick="openExternalRegistry('DRKS')" class="px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 font-semibold text-slate-800">DRKS ↗</button>
+              <button onclick="openExternalRegistry('REBEC')" class="px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 font-semibold text-slate-800">ReBEC ↗</button>
+              <button onclick="openExternalRegistry('IRCT')" class="px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 font-semibold text-slate-800">IRCT ↗</button>
+              <button onclick="openExternalRegistry('PACTR')" class="px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 font-semibold text-slate-800">PACTR ↗</button>
+              <button onclick="openExternalRegistry('TCTR')" class="px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 font-semibold text-slate-800">TCTR ↗</button>
+              <button onclick="openExternalRegistry('SLCTR')" class="px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 font-semibold text-slate-800">SLCTR ↗</button>
+              <button onclick="openExternalRegistry('REPEC')" class="px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 font-semibold text-slate-800">REPEC ↗</button>
+              <button onclick="openExternalRegistry('RPCEC')" class="px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 font-semibold text-slate-800">RPCEC ↗</button>
+              <button onclick="openExternalRegistry('LBCTR')" class="px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 font-semibold text-slate-800">LBCTR ↗</button>
+              <button onclick="openExternalRegistry('ITMCTR')" class="px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 font-semibold text-slate-800">ITMCTR ↗</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">Specialized OB/GYN &amp; Gyn-Oncology Networks</div>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <button onclick="openExternalRegistry('CENTERWATCH')" class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 font-semibold text-amber-950">CenterWatch OB/GYN ↗</button>
+              <button onclick="openExternalRegistry('GOG')" class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 font-semibold text-amber-950">GOG Foundation ↗</button>
+              <button onclick="openExternalRegistry('GCIG')" class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 font-semibold text-amber-950">GCIG / IGCS ↗</button>
+              <button onclick="openExternalRegistry('KOLGOTRG')" class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 font-semibold text-amber-950">KolGOTrg India ↗</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dismissible Mobile "Add to Home Screen" Tip Bar -->
+      <div id="a2hs-tip-bar" class="mt-4 bg-sky-950 text-sky-100 rounded-2xl px-4 py-3 flex items-center justify-between gap-3 text-xs shadow-xs">
+        <span>💡 Tip: Tap your browser's Share/Menu icon → 'Add to Home Screen' for 1-tap clinic access.</span>
+        <button onclick="dismissA2hsTip()" aria-label="Dismiss tip" class="px-2 py-0.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold shrink-0">
+          ✕
+        </button>
+      </div>
     </main>
   </div>
 
@@ -562,20 +581,47 @@
   <div id="personalize-modal" class="fixed inset-0 bg-slate-900/60 z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
       <h3 class="text-lg font-extrabold text-slate-900">Personalize Your Clinical Chamber</h3>
-      <p class="text-xs text-slate-500 mt-1 mb-4">Your name appears on your chamber header and generated CME Visual Cards (saved locally on your device).</p>
+      <p class="text-xs text-slate-500 mt-1 mb-4">Your name appears on generated CME Visual Cards (saved locally on your device).</p>
       <div class="space-y-3 text-sm">
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1">Doctor Name</label>
           <input type="text" id="doc-name-input" placeholder="e.g., Dr. Ananya Deshmukh" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">Clinic / Hospital &amp; Reg. No.</label>
-          <input type="text" id="doc-reg-input" placeholder="e.g., Blossom IVF & Fertility Center • MMC 2014/05/1234" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+          <label class="block text-xs font-bold text-slate-600 mb-1">Clinic / Hospital Name</label>
+          <input type="text" id="doc-reg-input" placeholder="e.g., Blossom IVF & Fertility Center" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
         </div>
       </div>
       <div class="mt-5 flex justify-end gap-2">
         <button onclick="closePersonalizeModal()" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">Cancel</button>
         <button onclick="saveDoctorProfile()" class="px-4 py-2 text-xs font-bold bg-[#071326] text-white rounded-xl">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Seamless First-Time CME Card Personalization Prompt Modal -->
+  <div id="cme-prompt-modal" class="fixed inset-0 bg-slate-900/65 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+        Stamp this CME Card with your Name &amp; Clinic? (Optional — saved only on your device)
+      </h3>
+      <div class="space-y-3 text-sm mt-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Doctor Name</label>
+          <input type="text" id="cme-prompt-name" placeholder="e.g., Dr. Rajesh Kulkarni" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Clinic / Hospital Name</label>
+          <input type="text" id="cme-prompt-clinic" placeholder="e.g., Sahyadri Women's Clinic, Pune" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+        </div>
+      </div>
+      <div class="mt-5 flex items-center justify-end gap-2.5">
+        <button onclick="skipCmeStampAndGenerate()" class="px-4 py-2 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
+          Skip
+        </button>
+        <button onclick="saveCmeStampAndGenerate()" class="px-4 py-2 text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl transition">
+          Save &amp; Generate Card
+        </button>
       </div>
     </div>
   </div>
@@ -641,8 +687,12 @@
 
   <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-[#071326] text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl z-50 hidden"></div>
 
-  <footer class="bg-white border-t border-slate-200 py-5 text-center text-[11px] text-slate-500">
-    <span class="font-bold text-slate-700">Meditrue 360™</span> • By Meditrue Pharmaceuticals • Executive OB/GYN &amp; IVF Clinical Evidence Workstation.
+  <!-- Medical Compliance Footer -->
+  <footer class="bg-white border-t border-slate-200 py-5 px-4 text-center text-[11px] text-slate-500 leading-relaxed max-w-4xl w-full mx-auto">
+    <div class="font-bold text-slate-700 mb-1">Meditrue 360™ • By Meditrue Pharmaceuticals</div>
+    <p>
+      For Registered Medical Practitioners only. Synthesized from public registries (NIH, CTRI, PubMed, WHO ICTRP) for academic and clinical reference; verify official prescribing information before clinical application.
+    </p>
   </footer>
 
   <script>
@@ -653,7 +703,7 @@
         level: 'Level 1B • Landmark RCT', evidenceRank: 1.5, hasResults: true, isSignificant: true,
         sponsorType: 'Academic / Multi-Center', cohortN: 'N = 1,776 high-risk singleton pregnancies',
         regimenDose: 'Aspirin 150 mg/day at bedtime (11–14 wks to 36 wks) vs Placebo',
-        badges: ['NEJM Landmark', 'Results Published', '🇪🇺 Europe Multi-Center'],
+        badges: ['NEJM Landmark', 'Results Published', 'Europe Multi-Center'],
         title: 'ASPRE Trial: Aspirin versus Placebo in Pregnancies at High Risk for Preterm Preeclampsia',
         journal: 'New England Journal of Medicine (NEJM)', authors: 'Rolnik DL, Wright D, Poon LC, Nicolaides KH et al.',
         statEndpoints: 'Preterm preeclampsia (<37 wks): 1.6% Aspirin vs 4.3% Placebo (Adjusted OR 0.38; 95% CI 0.20–0.74; p = 0.004). 62% relative risk reduction.',
@@ -666,7 +716,7 @@
         level: 'Level 1B • Phase 3 RCT', evidenceRank: 1.5, hasResults: true, isSignificant: true,
         sponsorType: 'Global Multi-Center Phase 3', cohortN: 'N = 2,065 IVF patients (LOTUS I + II)',
         regimenDose: 'Oral Dydrogesterone 10 mg TID (30 mg/day) vs Micronized Vaginal Progesterone',
-        badges: ['Human Reproduction', 'Results Published', '🌎 Global + India Sites'],
+        badges: ['Human Reproduction', 'Results Published', 'Global + India Sites'],
         title: 'LOTUS I & II Trials: Oral Dydrogesterone versus Micronized Vaginal Progesterone for Luteal Phase Support in IVF',
         journal: 'Human Reproduction', authors: 'Tournaye H, Sukhikh GT, Kahler E, Griesinger G et al.',
         statEndpoints: 'Ongoing pregnancy at 12 wks: 37.6%–38.7% Oral Dydrogesterone vs 33.1%–35.0% Vaginal Progesterone (Non-inferiority met; pooled live birth rate OR 1.24, p < 0.05).',
@@ -679,7 +729,7 @@
         level: 'Level 1B • Landmark RCT', evidenceRank: 1.5, hasResults: true, isSignificant: true,
         sponsorType: 'Academic / NIHR UK', cohortN: 'N = 4,153 women with early pregnancy bleeding',
         regimenDose: 'Micronized Vaginal Progesterone 400 mg BID up to 16 weeks vs Placebo',
-        badges: ['NEJM Landmark', 'Results Published', '🇬🇧 UK Multi-Center'],
+        badges: ['NEJM Landmark', 'Results Published', 'UK Multi-Center'],
         title: 'PRISM Trial: A Randomized Trial of Progesterone in Women with Bleeding in Early Pregnancy',
         journal: 'New England Journal of Medicine (NEJM)', authors: 'Coomarasamy A, Devall AJ, Cheed V et al.',
         statEndpoints: 'Overall live birth ≥34 wks: 75% vs 72% (RR 1.03, p=0.08). Subgroup with ≥3 prior miscarriages: 72% vs 57% (RR 1.28; 95% CI 1.08–1.51; p=0.004).',
@@ -692,7 +742,7 @@
         level: 'Level 1B • Landmark RCT', evidenceRank: 1.5, hasResults: true, isSignificant: true,
         sponsorType: 'Academic / Global', cohortN: 'N = 20,060 women with Postpartum Hemorrhage',
         regimenDose: 'Tranexamic Acid 1 g IV immediately (+ 2nd 1 g dose if bleeding continues)',
-        badges: ['The Lancet', 'Results Published', '🌍 21 Countries (Inc. India)'],
+        badges: ['The Lancet', 'Results Published', '21 Countries (Inc. India)'],
         title: 'WOMAN Trial: Effect of Early Tranexamic Acid Administration on Mortality, Hysterectomy, and Morbidity in Women with Postpartum Haemorrhage',
         journal: 'The Lancet', authors: 'WOMAN Trial Collaborators (Shakur H, Roberts I et al.)',
         statEndpoints: 'Death due to bleeding within 3 hrs of birth: 1.2% TXA vs 1.7% Placebo (RR 0.69; 95% CI 0.52–0.91; p = 0.008). No increase in thromboembolic events.',
@@ -705,7 +755,7 @@
         level: 'Level 1B • Landmark RCT', evidenceRank: 1.5, hasResults: true, isSignificant: false,
         sponsorType: 'Academic / UK & Netherlands', cohortN: 'N = 836 women with unexplained RPL',
         regimenDose: 'Vaginal Micronized Progesterone 400 mg BID from positive test to 12 wks',
-        badges: ['NEJM Landmark', 'Results Published', '🇪🇺 UK & Netherlands'],
+        badges: ['NEJM Landmark', 'Results Published', 'UK & Netherlands'],
         title: 'PROMISE Trial: A Randomized Trial of Progesterone in Women with Recurrent Miscarriages',
         journal: 'New England Journal of Medicine (NEJM)', authors: 'Coomarasamy A, Williams H, Truchanowicz E et al.',
         statEndpoints: 'Live birth ≥24 weeks: 65.8% Progesterone vs 63.3% Placebo (RR 1.04; 95% CI 0.94–1.15; p = 0.45). No difference in congenital anomalies.',
@@ -718,7 +768,7 @@
         level: 'Level 1B • Landmark RCT', evidenceRank: 1.5, hasResults: true, isSignificant: true,
         sponsorType: 'Academic / 33 Countries', cohortN: 'N = 10,141 women with preeclampsia',
         regimenDose: 'Magnesium Sulfate (Pritchard IM or Zuspan IV regimen) vs Placebo',
-        badges: ['The Lancet', 'Results Published', '🌍 33 Countries (Inc. India)'],
+        badges: ['The Lancet', 'Results Published', '33 Countries (Inc. India)'],
         title: 'MAGPIE Trial: Do Women with Pre-eclampsia, and Their Babies, Benefit from Magnesium Sulphate?',
         journal: 'The Lancet', authors: 'Altman D, Carroli G, Duley L et al. (MAGPIE Trial Collaborative Group)',
         statEndpoints: 'Eclampsia incidence: 0.8% MgSO4 vs 1.9% Placebo (58% lower risk; 95% CI 40–71%; p < 0.0001). Maternal mortality also lower (RR 0.55).',
@@ -731,7 +781,7 @@
         level: 'Level 1B • Landmark RCT', evidenceRank: 1.5, hasResults: true, isSignificant: true,
         sponsorType: 'Academic / NIH RMN', cohortN: 'N = 750 infertile women with PCOS',
         regimenDose: 'Letrozole 2.5–7.5 mg/day vs Clomiphene Citrate 50–150 mg/day (Days 3–7)',
-        badges: ['NEJM Landmark', 'Results Published', '🇺🇸 NIH RMN Multi-Center'],
+        badges: ['NEJM Landmark', 'Results Published', 'NIH RMN Multi-Center'],
         title: 'PPCOS II Trial: Letrozole versus Clomiphene for Infertility in the Polycystic Ovary Syndrome',
         journal: 'New England Journal of Medicine (NEJM)', authors: 'Legro RS, Brzyski RG, Diamond MP et al.',
         statEndpoints: 'Cumulative live birth rate: 27.5% Letrozole vs 19.1% Clomiphene (Rate ratio 1.44; 95% CI 1.10–1.87; p = 0.007). Higher ovulation rate (61.7% vs 48.3%).',
@@ -744,7 +794,7 @@
         level: 'Level 1B • Landmark RCT', evidenceRank: 1.5, hasResults: true, isSignificant: true,
         sponsorType: 'Academic / NICHD MFMU', cohortN: 'N = 6,106 low-risk nulliparous women',
         regimenDose: 'Elective Induction of Labor at 39+0 to 39+4 weeks vs Expectant Management',
-        badges: ['NEJM Landmark', 'Results Published', '🇺🇸 41 Hospitals'],
+        badges: ['NEJM Landmark', 'Results Published', '41 Hospitals'],
         title: 'ARRIVE Trial: Labor Induction versus Expectant Management in Low-Risk Nulliparous Women',
         journal: 'New England Journal of Medicine (NEJM)', authors: 'Grobman WA, Rice MM, Reddy UM et al.',
         statEndpoints: 'Cesarean delivery: 18.6% Induction vs 22.2% Expectant (RR 0.84; 95% CI 0.76–0.93; p < 0.001). Hypertensive disorders: 9.1% vs 14.1% (p < 0.001).',
@@ -757,7 +807,7 @@
         level: 'Level 1B • Landmark RCT', evidenceRank: 1.5, hasResults: true, isSignificant: true,
         sponsorType: 'Academic / NHLBI', cohortN: 'N = 2,408 pregnant women with mild chronic HTN',
         regimenDose: 'Antihypertensive target <140/90 mmHg (Labetalol/Nifedipine) vs treat only if ≥160/105',
-        badges: ['NEJM Landmark', 'Results Published', '🇺🇸 61 Centers'],
+        badges: ['NEJM Landmark', 'Results Published', '61 Centers'],
         title: 'CHAP Trial: Treatment for Mild Chronic Hypertension during Pregnancy',
         journal: 'New England Journal of Medicine (NEJM)', authors: 'Tita AT, Szychowski JM, Boggess K et al.',
         statEndpoints: 'Primary composite (preeclampsia, preterm <35w, abruption, fetal death): 30.2% Active vs 37.0% Control (aRR 0.82; p < 0.001). No increase in SGA <10th percentile.',
@@ -770,7 +820,7 @@
         level: 'Level 1B • Landmark RCT', evidenceRank: 1.5, hasResults: true, isSignificant: true,
         sponsorType: 'Academic / NICHD', cohortN: 'N = 1,228 women with 1–2 prior losses',
         regimenDose: 'Low-dose Aspirin 81 mg/day + Folic Acid 400 mcg preconception vs Placebo',
-        badges: ['The Lancet', 'Results Published', '🇺🇸 Multi-Center'],
+        badges: ['The Lancet', 'Results Published', 'Multi-Center'],
         title: 'EAGeR Trial: Preconception Low-Dose Aspirin and Pregnancy Outcomes in Women with Prior Pregnancy Loss',
         journal: 'The Lancet', authors: 'Schisterman EF, Silver RM, Lesher LL et al.',
         statEndpoints: 'Single recent loss (<20 wks) stratum live birth: 62% Aspirin vs 53% Placebo (p = 0.0446). Overall live birth: 58% vs 53% (p = 0.098).',
@@ -783,7 +833,7 @@
         level: 'Level 2 • Landmark Cohort', evidenceRank: 1.8, hasResults: true, isSignificant: true,
         sponsorType: 'Academic / 9 Countries', cohortN: 'N = 25,505 pregnant women',
         regimenDose: '75-g 2-Hour OGTT at 24–32 weeks gestation',
-        badges: ['NEJM Landmark', 'IADPSG / WHO Basis', '🌍 15 Centers Worldwide'],
+        badges: ['NEJM Landmark', 'IADPSG / WHO Basis', '15 Centers Worldwide'],
         title: 'HAPO Study: Hyperglycemia and Adverse Pregnancy Outcomes',
         journal: 'New England Journal of Medicine (NEJM)', authors: 'Metzger BE, Lowe LP, Dyer AR et al. (HAPO Study Cooperative Research Group)',
         statEndpoints: 'Continuous linear association between maternal fasting/1h/2h glucose and birth weight >90th percentile, primary cesarean, neonatal hypoglycemia, and cord C-peptide (p < 0.001).',
@@ -796,7 +846,7 @@
         level: 'Level 1B • Landmark RCT', evidenceRank: 1.5, hasResults: true, isSignificant: false,
         sponsorType: 'Academic / 40 Hospitals', cohortN: 'N = 326 women with RPL + inherited thrombophilia',
         regimenDose: 'Low-Molecular-Weight Heparin (LMWH) daily vs Standard Surveillance',
-        badges: ['The Lancet', 'Results Published', '🇪🇺 Europe & UK'],
+        badges: ['The Lancet', 'Results Published', 'Europe & UK'],
         title: 'ALIFE2 Trial: Heparin for Women with Recurrent Miscarriage and Inherited Thrombophilia',
         journal: 'The Lancet', authors: 'Quenby S, Booth K, Hiller L et al.',
         statEndpoints: 'Live birth rate: 72% LMWH vs 71% Standard Surveillance (Adjusted OR 1.08; 95% CI 0.65–1.78; p = 0.77).',
@@ -833,7 +883,6 @@
       { label: "Hyperemesis Gravidarum", pmcQuery: 'TITLE:("hyperemesis gravidarum" OR "nausea and vomiting of pregnancy")', ctQuery: 'Hyperemesis Gravidarum', oaQuery: 'hyperemesis gravidarum pregnancy clinical trial', fallbackCt: 'Hyperemesis Gravidarum', boost: /hyperemesis|nausea and vomiting of pregnancy/i }
     ];
 
-    // UK/US SPELLINGS + CLINICAL MOLECULE ALIASES
     const CLINICAL_SYNONYMS = {
       "rif": '("Recurrent Implantation Failure" OR "Implantation Failure")',
       "dor": '("Diminished Ovarian Reserve" OR "Poor Ovarian Responder")',
@@ -927,11 +976,14 @@
 
     let state = {
       sourceTab: 'ALL',
+      quickChip: 'ALL',
       mode: 'standard',
       filters: { obgyn: true, results: false, rct: false, guide: false },
       activeBriefing: null,
       landmarkCategory: 'ALL',
       showAllBriefings: false,
+      filtersAccordionOpen: false,
+      registriesDrawerOpen: false,
       viewingSaved: false,
       syncedWorldTrials: [],
       currentItems: [],
@@ -941,6 +993,8 @@
       activeModalCopyText: '',
       activeDossierCopyText: '',
       currentCmeBlob: null,
+      pendingCmeIdx: null,
+      cmePromptDeclinedSession: false,
       savedScrollY: 0
     };
 
@@ -969,17 +1023,104 @@
       }
     }
 
+    // Build immediate high-impact OB/GYN & IVF feed with posted results on desk open
+    function getDefaultInstantFeed() {
+      const syncedWithResults = (state.syncedWorldTrials || [])
+        .filter(t => isStrictlyObGyn(t) && t.hasResults)
+        .slice(0, 4)
+        .map(t => {
+          const snap = extractClinicianSnapshot(t.abstractExcerpt, t.outcomeHighlight);
+          return {
+            ...t,
+            evidenceRank: /Meta-Analysis/i.test(t.level) ? 2 : (/RCT/i.test(t.level) ? 3 : 4.5),
+            hasResults: true,
+            isSignificant: snap.isSignificant,
+            cohortN: t.cohortDesign || snap.cohortN,
+            regimenDose: snap.regimenDose,
+            statEndpoints: t.statEndpoints || snap.stats
+          };
+        });
+
+      const featuredLandmarks = LANDMARK_TRIALS.filter(t => t.hasResults).slice(0, 6);
+      return mergeDedupe([...syncedWithResults, ...featuredLandmarks]).slice(0, 8);
+    }
+
     window.addEventListener('DOMContentLoaded', async () => {
       loadDoctorProfile();
       updateSavedCount();
       renderLandmarkStrip();
       renderBriefings();
+      if (localStorage.getItem('meditrue_a2hs_dismissed') === '1') {
+        const bar = document.getElementById('a2hs-tip-bar');
+        if (bar) bar.classList.add('hidden');
+      }
       try {
         const res = await cleanFetch('./data/global_trials.json', 3500);
         const data = await res.json();
         state.syncedWorldTrials = (data.trials || []).filter(t => isStrictlyObGyn(t));
       } catch (e) {}
     });
+
+    function dismissA2hsTip() {
+      localStorage.setItem('meditrue_a2hs_dismissed', '1');
+      const bar = document.getElementById('a2hs-tip-bar');
+      if (bar) bar.classList.add('hidden');
+    }
+
+    function toggleFiltersAccordion() {
+      state.filtersAccordionOpen = !state.filtersAccordionOpen;
+      const panel = document.getElementById('filters-accordion-panel');
+      const label = document.getElementById('filters-accordion-label');
+      if (state.filtersAccordionOpen) {
+        panel.classList.remove('hidden');
+        label.textContent = 'Filters & Regions ▴';
+      } else {
+        panel.classList.add('hidden');
+        label.textContent = 'Filters & Regions ▾';
+      }
+    }
+
+    function toggleRegistriesDrawer() {
+      state.registriesDrawerOpen = !state.registriesDrawerOpen;
+      const panel = document.getElementById('registries-drawer-panel');
+      const label = document.getElementById('registries-drawer-label');
+      if (state.registriesDrawerOpen) {
+        panel.classList.remove('hidden');
+        label.textContent = 'Verify on Official Registries ▴';
+      } else {
+        panel.classList.add('hidden');
+        label.textContent = 'Verify on Official Registries ▾';
+      }
+    }
+
+    function openExternalRegistry(target) {
+      const q = encodeURIComponent(document.getElementById('search-input').value.trim() || 'Gynecology');
+      const urls = {
+        WHO: `https://trialsearch.who.int/?SearchTerm=${q}`,
+        CTRI: `https://ctri.nic.in/Clinicaltrials/advancesearchmain.php`,
+        CTIS: `https://euclinicaltrials.eu/search-for-clinical-trials/?lang=en&SearchTerm=${q}`,
+        ISRCTN: `https://www.isrctn.com/search?q=${q}`,
+        ANZCTR: `https://www.anzctr.org.au/TrialSearch.aspx`,
+        CHICTR: `https://www.chictr.org.cn/searchprojEN.html`,
+        JRCT: `https://jrct.niph.go.jp/search`,
+        CRIS: `https://cris.nih.go.kr/cris/search/listDetail.do`,
+        DRKS: `https://drks.de/search/en`,
+        REBEC: `https://ensaiosclinicos.gov.br/rg/?q=${q}`,
+        IRCT: `https://irct.behdasht.gov.ir/search/result?query=${q}`,
+        PACTR: `https://pactr.samrc.ac.za/Search.aspx`,
+        TCTR: `https://www.thaiclinicaltrials.org/`,
+        SLCTR: `https://slctr.lk/trials`,
+        REPEC: `https://ensayosclinicos-repec.ins.gob.pe/en/`,
+        RPCEC: `https://rpcec.sld.cu/en/home`,
+        LBCTR: `https://lbctr.moph.gov.lb/`,
+        ITMCTR: `http://itmctr.ccebtcm.org.cn/en-US`,
+        CENTERWATCH: `https://www.centerwatch.com/clinical-trials/listings/therapeutic-area/11/obstetrics-gynecology-womens-health`,
+        GOG: `https://www.gog.org/gog-partners/trial-search/`,
+        GCIG: `https://igcs.org/ecn-gcig/`,
+        KOLGOTRG: `https://www.kolgotrg.org/trials/`
+      };
+      if (urls[target]) window.open(urls[target], '_blank');
+    }
 
     function setLandmarkCategory(cat, btn) {
       state.landmarkCategory = cat;
@@ -1017,8 +1158,9 @@
 
     function loadDoctorProfile() {
       const saved = JSON.parse(localStorage.getItem('meditrue_doc_profile') || 'null');
-      if (saved && saved.name) {
-        document.getElementById('doctor-display').textContent = saved.reg ? `${saved.name} • ${saved.reg}` : saved.name;
+      const badge = document.getElementById('home-doc-badge');
+      if (badge) {
+        badge.textContent = (saved && saved.name) ? saved.name : 'Personalize';
       }
     }
     function openPersonalizeModal() {
@@ -1036,6 +1178,7 @@
       localStorage.setItem('meditrue_doc_profile', JSON.stringify({ name, reg }));
       loadDoctorProfile();
       closePersonalizeModal();
+      showToast('Saved clinical profile');
     }
 
     function openEvidenceDesk() {
@@ -1043,8 +1186,17 @@
       document.getElementById('full-reader-page').classList.add('hidden');
       document.getElementById('evidence-desk').classList.remove('hidden');
       window.scrollTo(0, 0);
+
+      // Pre-load instant evidence with posted results immediately on desk open
+      const instantItems = getDefaultInstantFeed();
+      state.currentItems = instantItems;
+      document.getElementById('registry-count-label').textContent = `High-Impact OB/GYN & IVF Evidence • ${instantItems.length} Studies with Results (Live Syncing...)`;
+      updateEvidenceSnapshotBar(instantItems);
+      renderEvidenceFeed(instantItems);
+
       executeEvidenceSearch();
     }
+
     function launchBriefingFromHome(label) {
       openEvidenceDesk();
       const idx = ALL_BRIEFINGS.findIndex(b => b.label === label);
@@ -1053,6 +1205,7 @@
         selectBriefing(idx);
       }
     }
+
     function backToHome() {
       document.getElementById('evidence-desk').classList.add('hidden');
       document.getElementById('full-reader-page').classList.add('hidden');
@@ -1124,12 +1277,79 @@
       }
     }
 
+    function applyPicoPreset(armA, armB, condition) {
+      state.mode = 'pico';
+      state.viewingSaved = false;
+      state.activeBriefing = null;
+      renderBriefings();
+      document.getElementById('pico-a').value = armA;
+      document.getElementById('pico-b').value = armB;
+      document.getElementById('pico-cond').value = condition;
+      executeEvidenceSearch();
+      const anchor = document.getElementById('results-anchor');
+      if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function syncQuickChipStyles() {
+      const ids = {
+        ALL: 'tog-all-quick',
+        RESULTS: 'tog-results',
+        RCT: 'tog-rct',
+        CTRI: 'tog-ctri'
+      };
+      Object.entries(ids).forEach(([key, elId]) => {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        if (state.quickChip === key) {
+          el.classList.add('filter-active');
+          el.classList.remove('text-slate-700', 'font-semibold');
+        } else {
+          el.classList.remove('filter-active');
+          el.classList.add('text-slate-700', 'font-semibold');
+        }
+      });
+    }
+
+    function selectTopQuickFilter(chip) {
+      state.viewingSaved = false;
+      state.quickChip = chip;
+      if (chip === 'ALL') {
+        state.filters.results = false;
+        state.filters.rct = false;
+        document.getElementById('region-filter').value = '';
+      } else if (chip === 'RESULTS') {
+        state.filters.results = true;
+        state.filters.rct = false;
+        document.getElementById('region-filter').value = '';
+      } else if (chip === 'RCT') {
+        state.filters.rct = true;
+        state.filters.results = false;
+        document.getElementById('region-filter').value = '';
+      } else if (chip === 'CTRI') {
+        state.filters.results = false;
+        state.filters.rct = false;
+        document.getElementById('region-filter').value = 'India';
+      }
+      syncQuickChipStyles();
+      executeEvidenceSearch();
+    }
+
     function toggleQuickFilter(key) {
       state.viewingSaved = false;
       state.filters[key] = !state.filters[key];
       const el = document.getElementById(`tog-${key}`);
-      if (state.filters[key]) el.classList.add('filter-active');
-      else el.classList.remove('filter-active');
+      if (el) {
+        if (state.filters[key]) el.classList.add('filter-active');
+        else el.classList.remove('filter-active');
+      }
+      if (key === 'results' && !state.filters.results && state.quickChip === 'RESULTS') {
+        state.quickChip = 'ALL';
+        syncQuickChipStyles();
+      }
+      if (key === 'rct' && !state.filters.rct && state.quickChip === 'RCT') {
+        state.quickChip = 'ALL';
+        syncQuickChipStyles();
+      }
       executeEvidenceSearch();
     }
 
@@ -1155,57 +1375,35 @@
       return expanded;
     }
 
-    function jumpOfficialRegistry(selectEl) {
-      const target = selectEl.value;
-      if (!target) return;
-      const q = encodeURIComponent(document.getElementById('search-input').value.trim() || 'Gynecology');
-      const urls = {
-        WHO: `https://trialsearch.who.int/?SearchTerm=${q}`,
-        CTRI: `https://ctri.nic.in/Clinicaltrials/advancesearchmain.php`,
-        CTIS: `https://euclinicaltrials.eu/search-for-clinical-trials/?lang=en&SearchTerm=${q}`,
-        ISRCTN: `https://www.isrctn.com/search?q=${q}`,
-        ANZCTR: `https://www.anzctr.org.au/TrialSearch.aspx`,
-        CHICTR: `https://www.chictr.org.cn/searchprojEN.html`,
-        JRCT: `https://jrct.niph.go.jp/search`,
-        CRIS: `https://cris.nih.go.kr/cris/search/listDetail.do`,
-        DRKS: `https://drks.de/search/en`,
-        REBEC: `https://ensaiosclinicos.gov.br/rg/?q=${q}`,
-        IRCT: `https://irct.behdasht.gov.ir/search/result?query=${q}`,
-        PACTR: `https://pactr.samrc.ac.za/Search.aspx`,
-        TCTR: `https://www.thaiclinicaltrials.org/`,
-        SLCTR: `https://slctr.lk/trials`,
-        REPEC: `https://ensayosclinicos-repec.ins.gob.pe/en/`,
-        RPCEC: `https://rpcec.sld.cu/en/home`,
-        LBCTR: `https://lbctr.moph.gov.lb/`,
-        ITMCTR: `http://itmctr.ccebtcm.org.cn/en-US`,
-        CENTERWATCH: `https://www.centerwatch.com/clinical-trials/listings/therapeutic-area/11/obstetrics-gynecology-womens-health`,
-        GOG: `https://www.gog.org/gog-partners/trial-search/`,
-        GCIG: `https://igcs.org/ecn-gcig/`,
-        KOLGOTRG: `https://www.kolgotrg.org/trials/`
-      };
-      if (urls[target]) window.open(urls[target], '_blank');
-      selectEl.value = '';
+    function detectWorldRegistryBadge(blob) {
+      if (/\bCTRI\/\d+/i.test(blob) || /India|Pune|Mumbai|Delhi|AIIMS|Bengaluru|Chennai|Hyderabad/i.test(blob)) return 'CTRI / India';
+      if (/\bChiCTR/i.test(blob) || /China|Beijing|Shanghai|Guangzhou|Wuhan/i.test(blob)) return 'ChiCTR / China';
+      if (/\bACTRN/i.test(blob) || /Australia|New Zealand|Melbourne|Sydney/i.test(blob)) return 'ANZCTR';
+      if (/\bISRCTN/i.test(blob) || /United Kingdom|London|Oxford|Cambridge/i.test(blob)) return 'ISRCTN / UK';
+      if (/\bEUCTR|\bCTIS/i.test(blob) || /Germany|France|Italy|Spain|Netherlands|Sweden|Denmark|Belgium|Europe/i.test(blob)) return 'EU-CTR / Europe';
+      if (/\bjRCT|\bUMIN/i.test(blob) || /Japan|Tokyo|Osaka/i.test(blob)) return 'jRCT / Japan';
+      if (/\bKCT\d+|\bCRiS/i.test(blob) || /Korea|Seoul/i.test(blob)) return 'CRiS / Korea';
+      if (/\bIRCT/i.test(blob) || /Iran|Tehran/i.test(blob)) return 'IRCT / Iran';
+      if (/\bPACTR/i.test(blob) || /South Africa|Nigeria|Kenya|Ethiopia|Egypt|Ghana/i.test(blob)) return 'PACTR / Africa';
+      if (/\bRBR-|\bReBEC/i.test(blob) || /Brazil|Mexico|Argentina|Colombia|Chile/i.test(blob)) return 'ReBEC / LatAm';
+      if (/\bDRKS/i.test(blob)) return 'DRKS / Germany';
+      if (/\bTCTR/i.test(blob) || /Thailand|Singapore|Malaysia/i.test(blob)) return 'TCTR / SE Asia';
+      if (/\bSLCTR/i.test(blob) || /Sri Lanka/i.test(blob)) return 'SLCTR / Sri Lanka';
+      if (/\bREPEC|\bPER-\d+/i.test(blob) || /Peru|Lima/i.test(blob)) return 'REPEC / Peru';
+      if (/\bRPCEC/i.test(blob) || /Cuba|Havana/i.test(blob)) return 'RPCEC / Cuba';
+      if (/\bLBCTR/i.test(blob) || /Lebanon|Beirut/i.test(blob)) return 'LBCTR / Lebanon';
+      if (/\bITMCTR/i.test(blob)) return 'ITMCTR / Trad. Med';
+      return 'Global Cohort';
     }
 
-    function detectWorldRegistryBadge(blob) {
-      if (/\bCTRI\/\d+/i.test(blob) || /India|Pune|Mumbai|Delhi|AIIMS|Bengaluru|Chennai|Hyderabad/i.test(blob)) return '🇮🇳 CTRI / India';
-      if (/\bChiCTR/i.test(blob) || /China|Beijing|Shanghai|Guangzhou|Wuhan/i.test(blob)) return '🇨🇳 ChiCTR / China';
-      if (/\bACTRN/i.test(blob) || /Australia|New Zealand|Melbourne|Sydney/i.test(blob)) return '🇦🇺 ANZCTR';
-      if (/\bISRCTN/i.test(blob) || /United Kingdom|London|Oxford|Cambridge/i.test(blob)) return '🇬🇧 ISRCTN / UK';
-      if (/\bEUCTR|\bCTIS/i.test(blob) || /Germany|France|Italy|Spain|Netherlands|Sweden|Denmark|Belgium|Europe/i.test(blob)) return '🇪🇺 EU-CTR / Europe';
-      if (/\bjRCT|\bUMIN/i.test(blob) || /Japan|Tokyo|Osaka/i.test(blob)) return '🇯🇵 jRCT / Japan';
-      if (/\bKCT\d+|\bCRiS/i.test(blob) || /Korea|Seoul/i.test(blob)) return '🇰🇷 CRiS / Korea';
-      if (/\bIRCT/i.test(blob) || /Iran|Tehran/i.test(blob)) return '🇮🇷 IRCT / Iran';
-      if (/\bPACTR/i.test(blob) || /South Africa|Nigeria|Kenya|Ethiopia|Egypt|Ghana/i.test(blob)) return '🌍 PACTR / Africa';
-      if (/\bRBR-|\bReBEC/i.test(blob) || /Brazil|Mexico|Argentina|Colombia|Chile/i.test(blob)) return '🇧🇷 ReBEC / LatAm';
-      if (/\bDRKS/i.test(blob)) return '🇩🇪 DRKS / Germany';
-      if (/\bTCTR/i.test(blob) || /Thailand|Singapore|Malaysia/i.test(blob)) return '🇹🇭 TCTR / SE Asia';
-      if (/\bSLCTR/i.test(blob) || /Sri Lanka/i.test(blob)) return '🇱🇰 SLCTR / Sri Lanka';
-      if (/\bREPEC|\bPER-\d+/i.test(blob) || /Peru|Lima/i.test(blob)) return '🇵🇪 REPEC / Peru';
-      if (/\bRPCEC/i.test(blob) || /Cuba|Havana/i.test(blob)) return '🇨🇺 RPCEC / Cuba';
-      if (/\bLBCTR/i.test(blob) || /Lebanon|Beirut/i.test(blob)) return '🇱🇧 LBCTR / Lebanon';
-      if (/\bITMCTR/i.test(blob)) return '🌿 ITMCTR / Trad. Med';
-      return '🌎 Global Cohort';
+    function formatRegistryIdentifier(item) {
+      const uid = item.uid || '';
+      if (/^PMID-/i.test(uid)) return `PMID: ${uid.replace(/^PMID-/i, '')}`;
+      if (/^PMC\d+/i.test(uid)) return item.pmid ? `PMID: ${item.pmid} (${uid})` : uid;
+      if (/^NCT\d+/i.test(uid)) return uid;
+      const ctriMatch = `${item.title || ''} ${item.abstractExcerpt || ''}`.match(/\bCTRI\/\d+\/\d+\/\d+\b/i);
+      if (ctriMatch) return ctriMatch[0].toUpperCase();
+      return uid || item.source;
     }
 
     function extractClinicianSnapshot(text, fallbackOutcome) {
@@ -1326,11 +1524,11 @@
           const badges = [
             nct,
             hasResults ? '✓ Results Posted' : status,
-            hasIndia ? '🇮🇳 Active India Site' : `🌎 ${countryLabel}`,
+            hasIndia ? 'Active India Site' : countryLabel,
             sponsorType
           ];
           if (isRecruiting && completionDate && completionDate >= '2025-01') {
-            badges.push(`📅 Readout: ${completionDate}`);
+            badges.push(`Readout: ${completionDate}`);
           }
 
           return {
@@ -1373,7 +1571,7 @@
             isRecruiting: false, isIndia, completionDate: '',
             sponsorType: 'Global Academic', cohortN: snap.cohortN,
             regimenDose: snap.regimenDose, cohortDesign: snap.cohortN,
-            badges: [w.open_access?.is_oa ? 'Open Access' : 'Global Journal', 'Results Published', isIndia ? '🇮🇳 India Cohort' : `🌎 ${cLabel}`],
+            badges: [w.open_access?.is_oa ? 'Open Access' : 'Global Journal', 'Results Published', isIndia ? 'India Cohort' : cLabel],
             title: w.title,
             journal: w.primary_location?.source?.display_name || 'International Clinical Journal',
             authors: (w.authorships || []).slice(0, 3).map(a => a.author?.display_name).filter(Boolean).join(', ') || 'Global Research Group',
@@ -1397,10 +1595,10 @@
       const indCnt = items.filter(i => i.isIndia || /India|CTRI/i.test((i.badges || []).join(' '))).length;
 
       bar.innerHTML = `
-        <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">📊 ${metaCnt} Meta-Analyses</span>
-        <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900">🧪 ${rctCnt} RCTs</span>
-        <span class="px-2.5 py-1 rounded-full bg-sky-100 text-sky-900">🔄 ${recCnt} Recruiting</span>
-        <span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-900">🇮🇳 ${indCnt} Indian Data</span>
+        <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">${metaCnt} Meta-Analyses</span>
+        <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900">${rctCnt} RCTs</span>
+        <span class="px-2.5 py-1 rounded-full bg-sky-100 text-sky-900">${recCnt} Recruiting</span>
+        <span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-900">${indCnt} Indian Data</span>
       `;
       bar.classList.remove('hidden');
     }
@@ -1539,17 +1737,17 @@
         };
       });
 
-      if (pool.length > 0) {
+      if (pool.length > 0 && (rawInput || activeBriefObj || regionVal || yearVal || phaseVal || state.sourceTab !== 'ALL')) {
         state.currentItems = sortItems(pool, activeBriefObj?.boost || null, rawInput);
         countLabel.textContent = `${topicHeading} • ${pool.length} studies (streaming worldwide...)`;
         updateEvidenceSnapshotBar(state.currentItems);
         renderEvidenceFeed(state.currentItems);
-      } else {
+      } else if (!state.currentItems.length) {
         document.getElementById('evidence-snapshot-bar').classList.add('hidden');
-        feed.innerHTML = `<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-600 text-xs sm:text-sm font-semibold">🎯 Searching exact OB/GYN &amp; Pregnancy trials for <strong>${activeBriefObj ? activeBriefObj.label : (rawInput || 'OB/GYN trials')}</strong>...</div>`;
+        feed.innerHTML = `<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-600 text-xs sm:text-sm font-semibold">Searching exact OB/GYN &amp; Pregnancy trials...</div>`;
       }
 
-      statusPill.textContent = '🔄 Streaming Exact...';
+      statusPill.textContent = '🔄 Streaming...';
       const boostRegex = activeBriefObj ? activeBriefObj.boost : null;
 
       const pushProgressive = (newItems, allowWeakMatch = false) => {
@@ -1664,7 +1862,7 @@
     function shareWhatsAppBrief(idx) {
       const item = state.currentItems[idx];
       if (!item) return;
-      const text = `🩺 *Meditrue 360™ Clinical Brief*\n\n*${item.title}*\n• *Evidence:* ${item.level} (${item.year}) — ${item.journal}\n• *Cohort & Dose:* ${item.cohortN} | ${item.regimenDose}\n• *Key Takeaway:* ${item.outcomeHighlight}\n\n🔗 ${item.url}`;
+      const text = `*Meditrue 360™ Clinical Brief*\n\n*${item.title}*\n• *Evidence:* ${item.level} (${item.year}) — ${item.journal}\n• *Cohort & Dose:* ${item.cohortN} | ${item.regimenDose}\n• *Key Takeaway:* ${item.outcomeHighlight}\n\n${item.url}`;
       if (navigator.share) {
         navigator.share({ text }).catch(() => {
           window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
@@ -1692,13 +1890,14 @@
         const isSaved = state.savedList.some(s => s.uid === item.uid);
         const savedNote = state.savedNotes[item.uid] || '';
         const safeUid = item.uid.replace(/'/g, "\\'");
+        const verifiedId = formatRegistryIdentifier(item);
 
         return `
           <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs hover:shadow-md transition">
             <div class="flex items-center justify-between gap-2 mb-2.5">
               <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-md bg-[#071326] text-white">
-                  ${item.year}
+                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-md bg-sky-950 text-sky-200 border border-sky-800">
+                  ${verifiedId} • ${item.year}
                 </span>
                 <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200">
                   ${item.level}
@@ -1729,9 +1928,9 @@
             <p class="text-xs text-slate-500 mt-1 mb-2.5">${item.journal} (${item.year}) • ${item.authors}</p>
 
             <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold text-slate-700 bg-slate-100/90 px-3 py-2 rounded-xl mb-3">
-              <span>👥 ${item.cohortN || 'Clinical Cohort'}</span>
+              <span>${item.cohortN || 'Clinical Cohort'}</span>
               <span class="text-slate-300">|</span>
-              <span class="text-blue-900">💊 ${item.regimenDose || 'Standard Regimen'}</span>
+              <span class="text-blue-900">${item.regimenDose || 'Standard Regimen'}</span>
             </div>
 
             <div class="bg-emerald-50/80 border-l-4 border-l-emerald-600 rounded-r-xl p-3 mb-3">
@@ -1763,7 +1962,7 @@
                 ❝ Cite
               </button>
               <button onclick="shareWhatsAppBrief(${idx})" class="py-2 px-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 font-bold text-xs text-center transition">
-                💬 WA Brief
+                WA Brief
               </button>
               <button onclick="openSlideBullets(${idx})" class="py-2 px-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-900 font-bold text-xs text-center transition">
                 Slide Bullets
@@ -1771,8 +1970,8 @@
               <button onclick="toggleSaveEvidence(${idx})" class="py-2 px-2 rounded-xl border ${isSaved ? 'bg-amber-50 border-amber-300 text-amber-800' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'} font-bold text-xs text-center transition">
                 ${isSaved ? '★ Saved' : '☆ Save'}
               </button>
-              <button onclick="generateVisualCmeCard(${idx})" class="py-2 px-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs flex items-center justify-center gap-1 shadow-2xs transition">
-                <span>🖼️</span> <span>CME Card</span>
+              <button onclick="requestVisualCmeCard(${idx})" class="py-2 px-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs flex items-center justify-center gap-1 shadow-2xs transition">
+                <span>CME Card</span>
               </button>
             </div>
           </div>
@@ -1877,7 +2076,7 @@
         `).join('');
         safetyHtml = `
           <div class="mt-3 p-3.5 bg-rose-50/50 rounded-xl border border-rose-200">
-            <div class="text-xs font-extrabold text-rose-900 mb-1.5">⚠️ Posted Adverse Events Summary</div>
+            <div class="text-xs font-extrabold text-rose-900 mb-1.5">Posted Adverse Events Summary</div>
             <table class="w-full text-xs text-left">
               <thead><tr class="text-[10px] uppercase text-slate-500"><th class="pb-1">Arm</th><th class="pb-1">Serious AEs</th><th class="pb-1">Other AEs</th></tr></thead>
               <tbody>${aeRows}</tbody>
@@ -1918,7 +2117,7 @@
           <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">${item.title}</h1>
           <p class="text-xs text-slate-500 mt-1.5">${item.journal} (${item.year}) • ${item.authors}</p>
           <div class="mt-4 bg-sky-50 border border-sky-200 rounded-xl p-4 text-xs font-bold text-sky-900">
-            ⏳ Loading complete start-to-end trial protocol, posted outcome tables, patient selection criteria &amp; dosing regimens...
+            Loading complete start-to-end trial protocol, posted outcome tables, patient selection criteria &amp; dosing regimens...
           </div>
         </div>
       `;
@@ -1953,7 +2152,7 @@
 
           const interventionsHtml = (p.armsInterventionsModule?.interventions || []).map(i => `
             <div class="p-3 bg-white rounded-xl border border-slate-200 text-xs">
-              <span class="font-extrabold text-slate-900">💊 ${i.name}</span> <span class="text-slate-500">(${i.type || 'Intervention'})</span>
+              <span class="font-extrabold text-slate-900">${i.name}</span> <span class="text-slate-500">(${i.type || 'Intervention'})</span>
               <p class="text-slate-700 mt-1 leading-relaxed">${i.description || 'Administered per study schedule.'}</p>
             </div>
           `).join('') || '';
@@ -2055,7 +2254,7 @@
                   Open Official ClinicalTrials.gov Record ↗
                 </a>
                 <button onclick="findNewerRelatedTrials('${safeTitleArg}')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-200 font-bold text-xs">
-                  🔄 Find Newer 2025–2026 Related Trials
+                  Find Newer 2025–2026 Related Trials
                 </button>
               </div>
             </div>
@@ -2122,7 +2321,7 @@
                   relatedOpenAccessHtml = `
                     <div id="sec-fulltext" class="scroll-mt-28 bg-white rounded-2xl border border-teal-200 p-5 shadow-xs">
                       <div class="text-xs font-extrabold uppercase tracking-wider text-teal-800 mb-1">
-                        📄 Free Open-Access Full-Text Papers on This Exact Topic
+                        Free Open-Access Full-Text Papers on This Exact Topic
                       </div>
                       <p class="text-xs text-slate-500 mb-3">
                         Because <strong>${item.uid}</strong> is hosted behind a publisher subscription, here are free PMC full-text studies you can read right now:
@@ -2172,9 +2371,9 @@
           <p class="text-xs text-slate-500 mt-1.5">${item.journal} (${item.year}) • ${item.authors}</p>
 
           <div class="mt-3 flex flex-wrap items-center gap-2 text-xs font-bold text-slate-700 bg-slate-100 px-3.5 py-2.5 rounded-xl">
-            <span>👥 ${item.cohortN}</span>
+            <span>${item.cohortN}</span>
             <span class="text-slate-300">|</span>
-            <span class="text-blue-900">💊 ${item.regimenDose}</span>
+            <span class="text-blue-900">${item.regimenDose}</span>
           </div>
         </div>
 
@@ -2200,7 +2399,7 @@
         ${fullTextSectionsHtml ? `
           <div id="sec-fulltext" class="scroll-mt-28 space-y-4">
             <div class="px-1 text-xs font-extrabold uppercase tracking-wider text-teal-800">
-              📄 Complete Full-Text Manuscript (Introduction • Patients &amp; Methods • Results • Discussion)
+              Complete Full-Text Manuscript (Introduction • Patients &amp; Methods • Results • Discussion)
             </div>
             ${fullTextSectionsHtml}
           </div>
@@ -2209,7 +2408,7 @@
         <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap gap-2">
             <button onclick="findNewerRelatedTrials('${safeTitleArg}')" class="px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-200 font-bold text-xs">
-              🔄 Find Newer 2025–2026 Trials
+              Find Newer 2025–2026 Trials
             </button>
             <button onclick="copyVancouverCitation(${idx})" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs">
               ❝ Copy Citation
@@ -2234,7 +2433,7 @@
       ].join('\n');
 
       state.activeModalCopyText = `SLIDE SUMMARY: ${item.title}\n\n${bullets}`;
-      document.getElementById('detail-badges').innerHTML = `<span class="text-xs font-extrabold px-2.5 py-0.5 rounded bg-purple-100 text-purple-900">📊 CME Slide Bullets</span>`;
+      document.getElementById('detail-badges').innerHTML = `<span class="text-xs font-extrabold px-2.5 py-0.5 rounded bg-purple-100 text-purple-900">CME Slide Bullets</span>`;
       document.getElementById('detail-ext-link').href = item.url;
       document.getElementById('detail-body').innerHTML = `
         <h3 class="font-extrabold text-slate-900 text-base">${item.title}</h3>
@@ -2307,6 +2506,45 @@
       return y + lineHeight;
     }
 
+    // Trigger skippable stamp modal on first CME card click if Doctor Name is empty
+    function requestVisualCmeCard(idx) {
+      const saved = JSON.parse(localStorage.getItem('meditrue_doc_profile') || '{}');
+      const hasName = Boolean(saved && saved.name && saved.name.trim());
+      if (!hasName && !state.cmePromptDeclinedSession) {
+        state.pendingCmeIdx = idx;
+        document.getElementById('cme-prompt-name').value = '';
+        document.getElementById('cme-prompt-clinic').value = saved.reg || '';
+        document.getElementById('cme-prompt-modal').classList.remove('hidden');
+        return;
+      }
+      generateVisualCmeCard(idx);
+    }
+
+    function saveCmeStampAndGenerate() {
+      const name = document.getElementById('cme-prompt-name').value.trim();
+      const clinic = document.getElementById('cme-prompt-clinic').value.trim();
+      if (name || clinic) {
+        localStorage.setItem('meditrue_doc_profile', JSON.stringify({ name, reg: clinic }));
+        loadDoctorProfile();
+      }
+      document.getElementById('cme-prompt-modal').classList.add('hidden');
+      if (state.pendingCmeIdx !== null) {
+        const idx = state.pendingCmeIdx;
+        state.pendingCmeIdx = null;
+        generateVisualCmeCard(idx);
+      }
+    }
+
+    function skipCmeStampAndGenerate() {
+      state.cmePromptDeclinedSession = true;
+      document.getElementById('cme-prompt-modal').classList.add('hidden');
+      if (state.pendingCmeIdx !== null) {
+        const idx = state.pendingCmeIdx;
+        state.pendingCmeIdx = null;
+        generateVisualCmeCard(idx);
+      }
+    }
+
     function generateVisualCmeCard(idx) {
       const item = state.currentItems[idx];
       if (!item) return;
@@ -2339,9 +2577,8 @@
       ctx.fillText('CLINICAL EVIDENCE BRIEF  •  OB/GYN & IVF DESK', 56, 138);
 
       const idLine = [
-        item.badges[0] || item.source,
-        item.uid,
-        item.pmid ? `PMID: ${item.pmid}` : null
+        formatRegistryIdentifier(item),
+        item.year
       ].filter(Boolean).join('  •  ');
       ctx.fillStyle = '#7dd3fc';
       ctx.font = '21px Inter, Arial, sans-serif';
@@ -2420,8 +2657,9 @@
 
       ctx.fillStyle = '#1e293b';
       ctx.font = 'bold 22px Inter, Arial, sans-serif';
-      const footerTitle = docProfile.name
-        ? `Meditrue 360™ Scientific Evidence Desk • ${docProfile.name}`
+      const stampParts = [docProfile.name, docProfile.reg].filter(Boolean).join(' • ');
+      const footerTitle = stampParts
+        ? `Meditrue 360™ Scientific Evidence Desk • ${stampParts}`
         : 'Meditrue 360™ Scientific Evidence Desk';
       ctx.fillText(footerTitle, 56, 1208);
 

@@ -1,0 +1,726 @@
+{
+  "last_updated": "2026-12-12 09:41 UTC",
+  "total_indexed": 80,
+  "trials": [
+    {
+      "id": "43153621",
+      "registry": "WHO / International",
+      "title": "Efficacy of Add-on Ayurveda and Yoga Intervention on Reproductive and Metabolic Outcomes in Women With Polyendocrine Metabolic Ovarian Syndrome Undergoing Ovulation Induction Cycles: Protocol for a Multicenter, Open-Label, Assessor-Blinded Randomized Controlled Trial.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-12-08",
+      "url": "https://europepmc.org/article/MED/43153621"
+    },
+    {
+      "id": "43152425",
+      "registry": "WHO / International",
+      "title": "Interventions to treat obesity or insulin resistance during progestin therapy for the primary management of atypical hyperplasia and endometrial cancer.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-12-08",
+      "url": "https://europepmc.org/article/MED/43152425"
+    },
+    {
+      "id": "43147877",
+      "registry": "WHO / International",
+      "title": "Gestational Weight Gain and maternal under and over-nutrition in India: A systematic review and quantitative synthesis protocol.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-12-07",
+      "url": "https://europepmc.org/article/MED/43147877"
+    },
+    {
+      "id": "43132083",
+      "registry": "WHO / International",
+      "title": "High-dose or low-dose oxytocin for induction of labour in nulliparous women in the UK (iHOLDs): a double-blind, randomised controlled trial.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-12-03",
+      "url": "https://europepmc.org/article/MED/43132083"
+    },
+    {
+      "id": "43130916",
+      "registry": "WHO / International",
+      "title": "Immunogenicity of Two-visit, Two-site Subcutaneous Anti-rabies Vaccine as Pre-Exposure Prophylaxis in Children: An Exploratory Study.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-12-03",
+      "url": "https://europepmc.org/article/MED/43130916"
+    },
+    {
+      "id": "43133196",
+      "registry": "WHO / International",
+      "title": "Multi-organ POCUS as an early predictor of outcomes in ICU patients with chronic liver disease: a prospective cohort study employing regression and explainable machine learning models.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-12-02",
+      "url": "https://europepmc.org/article/MED/43133196"
+    },
+    {
+      "id": "43152797",
+      "registry": "WHO / International",
+      "title": "Comparison of episiotomy outcomes and obstetric anal sphincter injury (OASIS) using Episcissors-60 vs. Busch scissors: A randomised controlled trial.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-12-01",
+      "url": "https://europepmc.org/article/MED/43152797"
+    },
+    {
+      "id": "PMC13826522",
+      "registry": "WHO / International",
+      "title": "Morphological and Functional Adaptations of the Triceps Surae Complex to Eccentric Quasi-Isometric versus Eccentric Resistance Exercise in Healthy, Regularly Trained Adults: A Randomised Controlled Trial",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-12-01",
+      "url": "https://europepmc.org/article/PMC/PMC13826522"
+    },
+    {
+      "id": "PMC13823756",
+      "registry": "WHO / International",
+      "title": "Acute Effects of Single Dose Second-generation Antipsychotic Medication on Saccades and Smooth Pursuit Eye Movements in Drug-free Schizophrenia Spectrum Disorder",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-30",
+      "url": "https://europepmc.org/article/PMC/PMC13823756"
+    },
+    {
+      "id": "43116949",
+      "registry": "WHO / International",
+      "title": "Efficacy and Safety of the Ayurveda Formulation \"Trikatu\" in Dyslipidemia: Protocol for a Prospective, Single-Center, Randomized, Double-Blind, Placebo-Controlled Trial.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-30",
+      "url": "https://europepmc.org/article/MED/43116949"
+    },
+    {
+      "id": "43108946",
+      "registry": "WHO / International",
+      "title": "Effect of Theta Burst rTMS on Cognitive Deficits in Schizophrenia: A Double-blind Sham-controlled Study.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-28",
+      "url": "https://europepmc.org/article/MED/43108946"
+    },
+    {
+      "id": "43140406",
+      "registry": "WHO / International",
+      "title": "Accurate gestational age estimation with a deep learning model using ultrasound images to enhance detection of fetal growth restriction and small-for-gestational-age fetuses in late pregnancy: a prospective cohort study.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-26",
+      "url": "https://europepmc.org/article/MED/43140406"
+    },
+    {
+      "id": "43099518",
+      "registry": "WHO / International",
+      "title": "Treatment outcomes among obese and non-obese women at high-risk of gestational diabetes: secondary analysis of the CDC4G clinical trial.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-24",
+      "url": "https://europepmc.org/article/MED/43099518"
+    },
+    {
+      "id": "43076474",
+      "registry": "WHO / International",
+      "title": "Sildenafil for Fetal Growth Restriction - An Individual Participant Meta-Analysis.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-24",
+      "url": "https://europepmc.org/article/MED/43076474"
+    },
+    {
+      "id": "43072843",
+      "registry": "WHO / International",
+      "title": "Best systemic treatments for adults with atopic eczema over the long term (BEACON): a phase IV superiority adaptive multiarm multistage assessor-blind UK multisite randomised controlled trial protocol.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-23",
+      "url": "https://europepmc.org/article/MED/43072843"
+    },
+    {
+      "id": "42692793",
+      "registry": "WHO / International",
+      "title": "Needle aspiration &lt;i&gt;versus&lt;/i&gt; intercostal chest drain for secondary spontaneous pneumothorax (the PRINCE-SSP trial): a pragmatic, open-label, multicentre, non-inferiority, randomised controlled trial.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-23",
+      "url": "https://europepmc.org/article/MED/42692793"
+    },
+    {
+      "id": "43069646",
+      "registry": "WHO / International",
+      "title": "External validation of the fullPIERS model for predicting adverse maternal outcomes among Swedish women with preeclampsia.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-22",
+      "url": "https://europepmc.org/article/MED/43069646"
+    },
+    {
+      "id": "43065175",
+      "registry": "WHO / International",
+      "title": "Trial Discontinuation, Including Unknown Status, and Non-Publication in Randomized Trials of Non-Specific Low Back Pain: A Cross-Sectional Study.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-21",
+      "url": "https://europepmc.org/article/MED/43065175"
+    },
+    {
+      "id": "43142015",
+      "registry": "WHO / International",
+      "title": "Comparison of efficacy of vaporiser off, fresh gas flow off, and standby techniques during tracheal intubation in adult patients undergoing elective surgery: A triple-arm randomised controlled trial.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-20",
+      "url": "https://europepmc.org/article/MED/43142015"
+    },
+    {
+      "id": "43067911",
+      "registry": "WHO / International",
+      "title": "Application of Artificial Intelligence in Cancer: A Comprehensive Review From Basic Research to Clinical Practice.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-20",
+      "url": "https://europepmc.org/article/MED/43067911"
+    },
+    {
+      "id": "43064374",
+      "registry": "WHO / International",
+      "title": "moreRESPECT: a randomised controlled trial of a sexual health promotion intervention for people with severe mental illness delivered in community mental health settings-a study protocol.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-20",
+      "url": "https://europepmc.org/article/MED/43064374"
+    },
+    {
+      "id": "43091096",
+      "registry": "WHO / International",
+      "title": "Oxidative Stress in Idiopathic Non-Obstructive Azoospermia: Evidence, Measurement Constraints, and Implications for Antioxidant Pretreatment.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-19",
+      "url": "https://europepmc.org/article/MED/43091096"
+    },
+    {
+      "id": "43056610",
+      "registry": "WHO / International",
+      "title": "Apixaban reduces hepatic decompensation in patients with cirrhosis (ApiHep): A randomized controlled trial.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-19",
+      "url": "https://europepmc.org/article/MED/43056610"
+    },
+    {
+      "id": "43089890",
+      "registry": "WHO / International",
+      "title": "D-Optimal Mixture Design for Development of Millet-Wheat Composite Flour Balancing Iron, Zinc and Calcium with Sensory Acceptability of Four Traditional Indian Foods.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-18",
+      "url": "https://europepmc.org/article/MED/43089890"
+    },
+    {
+      "id": "43121674",
+      "registry": "WHO / International",
+      "title": "IRIS: a randomized controlled trial in India comparing efficacy and safety of individualized follitropin delta dosing with conventional follitropin alfa during first ovarian stimulation cycle for &lt;i&gt;in vitro&lt;/i&gt; fertilization.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-17",
+      "url": "https://europepmc.org/article/MED/43121674"
+    },
+    {
+      "id": "43054885",
+      "registry": "WHO / International",
+      "title": "Efficacy, Safety, and Immunogenicity of Biosimilar versus Reference Adalimumab in Methotrexate-Refractory Rheumatoid Arthritis: A Phase III Comparative Study.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-14",
+      "url": "https://europepmc.org/article/MED/43054885"
+    },
+    {
+      "id": "43082722",
+      "registry": "WHO / International",
+      "title": "Tumor-Driven Innervation: Neoneurogenesis, Neural Mimicry, and Neuro-Immune Crosstalk in the Tumor Microenvironment.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-12",
+      "url": "https://europepmc.org/article/MED/43082722"
+    },
+    {
+      "id": "43017772",
+      "registry": "WHO / International",
+      "title": "Efficacy of Repetitive Transcranial Magnetic Stimulation in Preventing Poststroke Spasticity: A Sham-Controlled Trial.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-12",
+      "url": "https://europepmc.org/article/MED/43017772"
+    },
+    {
+      "id": "43011454",
+      "registry": "WHO / International",
+      "title": "A Curcumin-Based Polyherbal Slow-Dissolving Buccal Lozenge (CBFP-ODS) and Changes in Gingival Inflammation, Plaque Accumulation, Bleeding on Probing and Oral Malodour: A 12-Week Prospective Single-Arm Interventional Study in Young Adults.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-10",
+      "url": "https://europepmc.org/article/MED/43011454"
+    },
+    {
+      "id": "43036805",
+      "registry": "WHO / International",
+      "title": "Interventions to prevent suicide and suicidal thoughts or behaviours in the perinatal period: a global mixed-methods systematic review.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-09",
+      "url": "https://europepmc.org/article/MED/43036805"
+    },
+    {
+      "id": "43022896",
+      "registry": "WHO / International",
+      "title": "Higher-dose maternal vitamin B₁₂ supplementation and infant neurodevelopmental subdomains: a secondary analysis of the MATCOBIND randomised controlled trial from India and Nepal.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-09",
+      "url": "https://europepmc.org/article/MED/43022896"
+    },
+    {
+      "id": "43005906",
+      "registry": "WHO / International",
+      "title": "Effect of the Occlusal Splint Therapy on Mandibular Condylar Position in Patients With Myofascial Pain and an Average Skeletal Growth Pattern: A CBCT-Based Randomized Controlled Trial.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-09",
+      "url": "https://europepmc.org/article/MED/43005906"
+    },
+    {
+      "id": "43004565",
+      "registry": "WHO / International",
+      "title": "Longitudinal methylation analysis for risk stratification of CIN2 lesions by HPV genotype.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-09",
+      "url": "https://europepmc.org/article/MED/43004565"
+    },
+    {
+      "id": "43066172",
+      "registry": "WHO / International",
+      "title": "Impact of &lt;i&gt;Lactiplantibacillus plantarum&lt;/i&gt; UBLP-40 intervention on iron status indicators in iron-deficient women of reproductive age: a double-blind, randomized controlled trial.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-06",
+      "url": "https://europepmc.org/article/MED/43066172"
+    },
+    {
+      "id": "43028182",
+      "registry": "WHO / International",
+      "title": "Adjunctive Resveratrol or Omeprazole in Patients with Non-Transfusion-Dependent Thalassemia with Iron Overload: A Randomized, Double-Blind, Placebo-Controlled Trial.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-06",
+      "url": "https://europepmc.org/article/MED/43028182"
+    },
+    {
+      "id": "42993769",
+      "registry": "WHO / International",
+      "title": "Efficacy of diadynamic currents versus transcutaneous electrical nerve stimulation for transcutaneous tibial nerve stimulation in subjects with overactive bladder syndrome: A double-blind randomized controlled trial.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-06",
+      "url": "https://europepmc.org/article/MED/42993769"
+    },
+    {
+      "id": "42993692",
+      "registry": "WHO / International",
+      "title": "Development, validation, and testing of an agriculture support exoskeleton in adjunct to conventional physiotherapy for farm labourers with chronic low back pain: A two-phase, mixed-methods, quasi-experimental pilot study protocol.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-06",
+      "url": "https://europepmc.org/article/MED/42993692"
+    },
+    {
+      "id": "43144406",
+      "registry": "WHO / International",
+      "title": "Effect of Intraoperative Lung-Protective Ventilation on Postoperative Pulmonary Complications in Adult Patients Undergoing Elective Craniotomy: A Double-Blind Randomized Controlled Trial.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-05",
+      "url": "https://europepmc.org/article/MED/43144406"
+    },
+    {
+      "id": "43032382",
+      "registry": "WHO / International",
+      "title": "Preeclampsia prevention by risk-stratified timed birth: a post-hoc Bayesian analysis of the PREVENT-PE randomised trial.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-05",
+      "url": "https://europepmc.org/article/MED/43032382"
+    },
+    {
+      "id": "42987300",
+      "registry": "WHO / International",
+      "title": "Effects of &lt;i&gt;Lactobacillus crispatus&lt;/i&gt;-Containing Probiotics and Metformin on Insulin Resistance, Inflammation, and Gut Microbiome in Polycystic Ovary Syndrome: Protocol for an Open-Label Randomized Controlled Trial.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-05",
+      "url": "https://europepmc.org/article/MED/42987300"
+    },
+    {
+      "id": "43034840",
+      "registry": "WHO / International",
+      "title": "Community engagement and context in setting up a multi-faceted longitudinal intervention in rural India: The Healthy Life Trajectories Initiative.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-04",
+      "url": "https://europepmc.org/article/MED/43034840"
+    },
+    {
+      "id": "43030291",
+      "registry": "WHO / International",
+      "title": "Effects of a Targeted Nutritional Intervention on Auditory-Visual Event-Related Potentials in South-Indian Infants: An Exploratory Analysis of a Cluster Randomized Trial.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-04",
+      "url": "https://europepmc.org/article/MED/43030291"
+    },
+    {
+      "id": "43140857",
+      "registry": "WHO / International",
+      "title": "Oral Health-Related Quality of Life and Patient Satisfaction Following Non-surgical Endodontic Therapy With Different Root Canal Sealers: A Randomized Clinical Trial.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-03",
+      "url": "https://europepmc.org/article/MED/43140857"
+    },
+    {
+      "id": "42976775",
+      "registry": "WHO / International",
+      "title": "Timing of vaginal misoprostol administration for cervical priming among women undergoing vaginoscopic hysteroscopy: a randomized controlled trial.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-03",
+      "url": "https://europepmc.org/article/MED/42976775"
+    },
+    {
+      "id": "42976214",
+      "registry": "WHO / International",
+      "title": "Effects of music medicine on anxiety among primigravida mothers of preterm neonates: The CalM MOM randomised controlled trial protocol.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-03",
+      "url": "https://europepmc.org/article/MED/42976214"
+    },
+    {
+      "id": "42976121",
+      "registry": "WHO / International",
+      "title": "Vivaray Hb pro non-invasive hemoglobin device: A prospective diagnostic accuracy study measuring agreement with a calibrated blood cell counter.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-03",
+      "url": "https://europepmc.org/article/MED/42976121"
+    },
+    {
+      "id": "42975740",
+      "registry": "WHO / International",
+      "title": "Robotic-assisted versus laparoscopic hysterectomy in Stage I endometrial cancer: a real-world causal mediation analysis of operating time and length of hospital stay.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-03",
+      "url": "https://europepmc.org/article/MED/42975740"
+    },
+    {
+      "id": "43106968",
+      "registry": "WHO / International",
+      "title": "Efficacy and safety of denosumab administered at 6-monthly versus 9-monthly intervals in postmenopausal osteoporosis: Protocol for a randomized, open-label, blinded endpoint clinical trial.",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-02",
+      "url": "https://europepmc.org/article/MED/43106968"
+    },
+    {
+      "id": "42969100",
+      "registry": "WHO / International",
+      "title": "Sex Hormones as Regulators of the Age- and Sex-Dependent Benefits of Caloric Restriction: An Emerging Research Protocol of a Controlled Dietary Intervention (The GendAge Weight Loss Study).",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-02",
+      "url": "https://europepmc.org/article/MED/42969100"
+    },
+    {
+      "id": "PMC13847089",
+      "registry": "WHO / International",
+      "title": "Comparison of activated versus nonactivated irrigation on bacterial load reduction and postoperative pain: A randomized controlled trial",
+      "condition": "Obstetrics & Gynecology",
+      "country": "Global",
+      "updated": "2026-11-01",
+      "url": "https://europepmc.org/article/PMC/PMC13847089"
+    },
+    {
+      "id": "NCT07977151",
+      "registry": "ClinicalTrials.gov (India Site)",
+      "title": "Perinatal Risk Algorithms for Antibiotic Decisions in Asymptomatic Preterm Infants",
+      "condition": "Premature Birth of Newborn, Neonatal Sepsis, Early-Onset",
+      "country": "India",
+      "updated": "2026-12-11",
+      "url": "https://clinicaltrials.gov/study/NCT07977151"
+    },
+    {
+      "id": "NCT07801027",
+      "registry": "ClinicalTrials.gov (India Site)",
+      "title": "A Trial of Pembrolizumab With Chemotherapy or Chemoradiotherapy in Participants From India With Different Types of Cancer (MK-3475-G44/KEYNOTE-G44)",
+      "condition": "Neoplasm Malignant, Gastric Neoplasms",
+      "country": "India",
+      "updated": "2026-12-10",
+      "url": "https://clinicaltrials.gov/study/NCT07801027"
+    },
+    {
+      "id": "NCT07220083",
+      "registry": "ClinicalTrials.gov (India Site)",
+      "title": "A Study to Find Out if BI 764198 Helps Adults and Adolescents With a Kidney Condition Called Focal Segmental Glomerulosclerosis (FSGS)",
+      "condition": "Focal Segmental Glomerulosclerosis",
+      "country": "India",
+      "updated": "2026-12-10",
+      "url": "https://clinicaltrials.gov/study/NCT07220083"
+    },
+    {
+      "id": "NCT05504863",
+      "registry": "ClinicalTrials.gov (India Site)",
+      "title": "RAPIDIRON Trial Follow-up Study: RAPIDIRON-KIDS Study",
+      "condition": "Iron Deficiency Anemia, Neurodevelopmental Abnormality",
+      "country": "India",
+      "updated": "2026-12-09",
+      "url": "https://clinicaltrials.gov/study/NCT05504863"
+    },
+    {
+      "id": "NCT06240715",
+      "registry": "ClinicalTrials.gov (India Site)",
+      "title": "Comparative Outcomes Related to Delivery-room Cord Milking In Low-resourced Kountries- PreTerm",
+      "condition": "Preterm, Infant Death",
+      "country": "India",
+      "updated": "2026-12-08",
+      "url": "https://clinicaltrials.gov/study/NCT06240715"
+    },
+    {
+      "id": "NCT05268289",
+      "registry": "ClinicalTrials.gov (India Site)",
+      "title": "Study of Efficacy and Safety of LNP023 in Participants With Active Lupus Nephritis Class III-IV, +/- V",
+      "condition": "Lupus Nephritis",
+      "country": "India",
+      "updated": "2026-12-07",
+      "url": "https://clinicaltrials.gov/study/NCT05268289"
+    },
+    {
+      "id": "NCT07648628",
+      "registry": "ClinicalTrials.gov (India Site)",
+      "title": "Comparative Analysis of Oral Iron With Injectable Ferric Carboxymaltose for Post Partum Iron Deficiency Anaemia",
+      "condition": "Anemia, Anemia, Postpartum",
+      "country": "India",
+      "updated": "2026-12-07",
+      "url": "https://clinicaltrials.gov/study/NCT07648628"
+    },
+    {
+      "id": "NCT06256432",
+      "registry": "ClinicalTrials.gov (India Site)",
+      "title": "Endothelin Receptor Antagonism With Ambrisentan to Treat Hepatorenal Syndrome",
+      "condition": "Hepatorenal Syndrome, Liver Cirrhosis",
+      "country": "India",
+      "updated": "2026-12-07",
+      "url": "https://clinicaltrials.gov/study/NCT06256432"
+    },
+    {
+      "id": "NCT07241390",
+      "registry": "ClinicalTrials.gov (India Site)",
+      "title": "A Study of Orforglipron (LY3502970) on Cardiovascular Outcomes in Adults With Atherosclerotic Cardiovascular Disease and/or Chronic Kidney Disease (ATTAIN-Outcomes)",
+      "condition": "Atherosclerosis Cardiovascular Disease, Chronic Kidney Disease",
+      "country": "India",
+      "updated": "2026-12-04",
+      "url": "https://clinicaltrials.gov/study/NCT07241390"
+    },
+    {
+      "id": "NCT06819007",
+      "registry": "ClinicalTrials.gov (India Site)",
+      "title": "Study of Trastuzumab Deruxtecan With Bevacizumab Versus Bevacizumab Monotherapy for First-line Maintenance in HER2-Expressing Ovarian Cancer (DESTINY-Ovarian01)",
+      "condition": "Ovarian Cancer",
+      "country": "India",
+      "updated": "2026-12-03",
+      "url": "https://clinicaltrials.gov/study/NCT06819007"
+    },
+    {
+      "id": "NCT06168019",
+      "registry": "ClinicalTrials.gov (India Site)",
+      "title": "Influenza & COVID-19 Obstetric and Perinatal Epidemiology Study in India",
+      "condition": "Influenza, COVID-19",
+      "country": "India",
+      "updated": "2026-12-03",
+      "url": "https://clinicaltrials.gov/study/NCT06168019"
+    },
+    {
+      "id": "NCT05126277",
+      "registry": "ClinicalTrials.gov (India Site)",
+      "title": "Safety, Efficacy and Tolerability of Ianalumab Versus Placebo, Combination With SoC Therapy, in Participants With Active Lupus Nephritis",
+      "condition": "Lupus Nephritis",
+      "country": "India",
+      "updated": "2026-12-03",
+      "url": "https://clinicaltrials.gov/study/NCT05126277"
+    },
+    {
+      "id": "NCT06711887",
+      "registry": "ClinicalTrials.gov (India Site)",
+      "title": "Phase III Extension Study of Efficacy and Safety of Ianalumab With or Without Study Treatment Withdrawal in Participants With Lupus Nephritis (SIRIUS-LN Extension)",
+      "condition": "Lupus Nephritis",
+      "country": "India",
+      "updated": "2026-12-03",
+      "url": "https://clinicaltrials.gov/study/NCT06711887"
+    },
+    {
+      "id": "NCT06058585",
+      "registry": "ClinicalTrials.gov (India Site)",
+      "title": "The Chronic Kidney Disease Adaptive Platform Trial Investigating Various Agents for Therapeutic Effect",
+      "condition": "Chronic Kidney Diseases",
+      "country": "India",
+      "updated": "2026-12-03",
+      "url": "https://clinicaltrials.gov/study/NCT06058585"
+    },
+    {
+      "id": "NCT05908682",
+      "registry": "ClinicalTrials.gov (India Site)",
+      "title": "Safety of Pregnant Subjects Exposed to Ibrexafungerp Including Infant Outcomes",
+      "condition": "Vulvovaginitis, Candidal, Vulvovaginal Candidiasis",
+      "country": "India",
+      "updated": "2026-12-03",
+      "url": "https://clinicaltrials.gov/study/NCT05908682"
+    },
+    {
+      "id": "NCT07022483",
+      "registry": "ClinicalTrials.gov (India Site)",
+      "title": "A Study of Trastuzumab Deruxtecan Versus Standard of Care Chemotherapy for HER2-Expressing (IHC 3+/2+) Endometrial Cancer in Adjuvant Setting",
+      "condition": "Endometrial Cancer",
+      "country": "India",
+      "updated": "2026-12-02",
+      "url": "https://clinicaltrials.gov/study/NCT07022483"
+    },
+    {
+      "id": "NCT07966621",
+      "registry": "ClinicalTrials.gov (India Site)",
+      "title": "Delayed Versus Early Umbilical Cord Clamping in Late Preterm Neonates",
+      "condition": "Premature Birth, Anemia, Neonatal",
+      "country": "India",
+      "updated": "2026-12-01",
+      "url": "https://clinicaltrials.gov/study/NCT07966621"
+    },
+    {
+      "id": "NCT05755386",
+      "registry": "ClinicalTrials.gov (India Site)",
+      "title": "Study of Efficacy and Safety of Iptacopan in Participants With IC-MPGN",
+      "condition": "IC-MPGN",
+      "country": "India",
+      "updated": "2026-11-30",
+      "url": "https://clinicaltrials.gov/study/NCT05755386"
+    },
+    {
+      "id": "NCT04557462",
+      "registry": "ClinicalTrials.gov (India Site)",
+      "title": "A Rollover Extension Program (REP) to Evaluate the Long-term Safety and Tolerability of Open Label Iptacopan/LNP023 in Participants With Primary IgA Nephropathy",
+      "condition": "Primary IgA Nephropathy",
+      "country": "India",
+      "updated": "2026-11-30",
+      "url": "https://clinicaltrials.gov/study/NCT04557462"
+    },
+    {
+      "id": "NCT06531824",
+      "registry": "ClinicalTrials.gov (India Site)",
+      "title": "EASi-KIDNEY™ (The Studies of Heart & Kidney Protection With BI 690517 in Combination With Empagliflozin)",
+      "condition": "Kidney Disease, Chronic",
+      "country": "India",
+      "updated": "2026-11-30",
+      "url": "https://clinicaltrials.gov/study/NCT06531824"
+    },
+    {
+      "id": "NCT07216703",
+      "registry": "ClinicalTrials.gov (India Site)",
+      "title": "A Clinical Study of Sacituzumab Tirumotecan (MK-2870) in Combination With Pembrolizumab (MK-3475) as First-line Maintenance Treatment of Cervical Cancer (MK-2870-036/TroFuse-036/GOG-3123/ENGOT-cx22)",
+      "condition": "Cervical Cancer",
+      "country": "India",
+      "updated": "2026-11-27",
+      "url": "https://clinicaltrials.gov/study/NCT07216703"
+    },
+    {
+      "id": "NCT03633708",
+      "registry": "ClinicalTrials.gov (India Site)",
+      "title": "A Trial of Etelcalcetide in Pediatric Participants With Secondary Hyperparathyroidism and Chronic Kidney Disease on Hemodialysis",
+      "condition": "Secondary Hyperparathyroidism, Chronic Kidney Disease",
+      "country": "India",
+      "updated": "2026-11-27",
+      "url": "https://clinicaltrials.gov/study/NCT03633708"
+    },
+    {
+      "id": "NCT07931547",
+      "registry": "ClinicalTrials.gov (India Site)",
+      "title": "A Research Study Investigating How Well Zenagamtide Lowers Blood Sugar and Body Weight Compared to Placebo in People With Type 2 Diabetes and Chronic Kidney Disease Treated With Once Daily Basal Insulin Alone or in Combination With Metformin, SGLT2i, or Both",
+      "condition": "Type 2 Diabetes, Chronic Kidney Disease",
+      "country": "India",
+      "updated": "2026-11-27",
+      "url": "https://clinicaltrials.gov/study/NCT07931547"
+    },
+    {
+      "id": "NCT06383390",
+      "registry": "ClinicalTrials.gov (India Site)",
+      "title": "The Effect of Retatrutide Once Weekly on Cardiovascular Outcomes and Kidney Outcomes in Adults Living With Obesity (TRIUMPH-Outcomes)",
+      "condition": "Atherosclerotic Cardiovascular Disease (ASCVD), Chronic Kidney Disease (CKD)",
+      "country": "India",
+      "updated": "2026-11-23",
+      "url": "https://clinicaltrials.gov/study/NCT06383390"
+    },
+    {
+      "id": "NCT01524276",
+      "registry": "ClinicalTrials.gov (India Site)",
+      "title": "Product Surveillance Registry",
+      "condition": "Cardiac Rhythm Disorders, Urological Disorders",
+      "country": "India",
+      "updated": "2026-11-19",
+      "url": "https://clinicaltrials.gov/study/NCT01524276"
+    },
+    {
+      "id": "NCT06913075",
+      "registry": "ClinicalTrials.gov (India Site)",
+      "title": "FET in Adenomyosis",
+      "condition": "Adenomyosis",
+      "country": "India",
+      "updated": "2026-11-17",
+      "url": "https://clinicaltrials.gov/study/NCT06913075"
+    },
+    {
+      "id": "NCT07626359",
+      "registry": "ClinicalTrials.gov (India Site)",
+      "title": "Randomized Non-inferiority Within-Patient Trial of Density Gradient Processing of Sequential Ejaculates Versus Centrifugation-free Sperm Separation Device for ICSI in Men With Elevated Sperm DNA Fragmentation.",
+      "condition": "Male",
+      "country": "India",
+      "updated": "2026-11-17",
+      "url": "https://clinicaltrials.gov/study/NCT07626359"
+    },
+    {
+      "id": "NCT06431919",
+      "registry": "ClinicalTrials.gov (India Site)",
+      "title": "Carvedilol + Simvastatin vs. Carvedilol Alone for Cirrhosis and Cirrhotic Cardiomyopathy and Impact on Hepatic Decompensation and Survival",
+      "condition": "Decompensated Cirrhosis, Cirrhotic Cardiomyopathy",
+      "country": "India",
+      "updated": "2026-11-17",
+      "url": "https://clinicaltrials.gov/study/NCT06431919"
+    },
+    {
+      "id": "NCT00358943",
+      "registry": "ClinicalTrials.gov (India Site)",
+      "title": "International Collaborative Gaucher Group (ICGG) Gaucher Disease Registry & Pregnancy Sub-registry",
+      "condition": "Gaucher Disease, Cerebroside Lipidosis Syndrome",
+      "country": "India",
+      "updated": "2026-11-17",
+      "url": "https://clinicaltrials.gov/study/NCT00358943"
+    },
+    {
+      "id": "NCT00196742",
+      "registry": "ClinicalTrials.gov (India Site)",
+      "title": "Fabry Disease Registry & Pregnancy Sub-registry",
+      "condition": "Fabry Disease",
+      "country": "India",
+      "updated": "2026-11-17",
+      "url": "https://clinicaltrials.gov/study/NCT00196742"
+    }
+  ]
+}

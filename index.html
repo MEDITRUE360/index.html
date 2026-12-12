@@ -182,7 +182,7 @@
           <button onclick="backToHome()" class="text-emerald-300 hover:text-emerald-200 font-bold flex items-center gap-1">
             ← Meditrue 360™ Home
           </button>
-          <span class="text-emerald-300 font-bold text-[11px]">⚡ LIVE GLOBAL &amp; CTRI ENGINE</span>
+          <span class="text-emerald-300 font-bold text-[11px]">⚡ STRICT HUMAN CLINICAL FILTER</span>
         </div>
 
         <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
@@ -246,19 +246,19 @@
         <div id="standard-search-box" class="flex gap-2 mb-3">
           <input type="text" id="search-input" placeholder="Search molecule, dose, IVF, PCOS, RIF, DOR, CTRI..."
             class="flex-1 px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-600"
-            onkeydown="if(event.key==='Enter') executeEvidenceSearch()" />
-          <button onclick="executeEvidenceSearch()" class="px-5 py-2.5 bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm rounded-xl transition shrink-0">
+            onkeydown="if(event.key==='Enter') { state.activeBriefing = null; renderBriefings(); executeEvidenceSearch(); }" />
+          <button onclick="state.activeBriefing = null; renderBriefings(); executeEvidenceSearch();" class="px-5 py-2.5 bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm rounded-xl transition shrink-0">
             Search
           </button>
         </div>
 
         <div id="pico-search-box" class="hidden space-y-2 mb-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <input type="text" id="pico-a" placeholder="Arm A (e.g., Myo-Inositol)" class="px-3 py-2 border border-slate-300 rounded-lg text-xs bg-white" />
-            <input type="text" id="pico-b" placeholder="Arm B (e.g., Metformin)" class="px-3 py-2 border border-slate-300 rounded-lg text-xs bg-white" />
-            <input type="text" id="pico-cond" placeholder="Condition (e.g., PCOS Ovulation)" class="px-3 py-2 border border-slate-300 rounded-lg text-xs bg-white" />
+            <input type="text" id="pico-a" placeholder="Arm A (e.g., Lactoferrin)" class="px-3 py-2 border border-slate-300 rounded-lg text-xs bg-white" />
+            <input type="text" id="pico-b" placeholder="Arm B (e.g., Ferrous Sulfate)" class="px-3 py-2 border border-slate-300 rounded-lg text-xs bg-white" />
+            <input type="text" id="pico-cond" placeholder="Condition (e.g., Pregnancy Anemia)" class="px-3 py-2 border border-slate-300 rounded-lg text-xs bg-white" />
           </div>
-          <button onclick="executeEvidenceSearch()" class="w-full py-2 bg-[#0a2840] text-white font-bold text-xs rounded-lg">
+          <button onclick="state.activeBriefing = null; executeEvidenceSearch();" class="w-full py-2 bg-[#0a2840] text-white font-bold text-xs rounded-lg">
             Run Head-to-Head A vs B Evidence Search
           </button>
         </div>
@@ -285,7 +285,7 @@
 
         <div class="flex flex-wrap items-center gap-2 mb-3">
           <button id="tog-obgyn" onclick="toggleQuickFilter('obgyn')" class="filter-active text-xs px-3 py-1.5 rounded-full border border-slate-200 transition">
-            OB/GYN Only
+            OB/GYN Human Only
           </button>
           <button id="tog-rct" onclick="toggleQuickFilter('rct')" class="text-xs font-semibold text-slate-700 px-3 py-1.5 rounded-full border border-slate-200 hover:bg-slate-50 transition">
             Level-1 RCT / Meta-Analysis
@@ -311,9 +311,10 @@
         </div>
       </div>
 
-      <div class="mb-3 px-1">
-        <div class="flex items-center justify-between">
-          <div id="registry-count-label" class="text-xs font-bold text-slate-700">Live Global &amp; Indian Evidence Feed</div>
+      <!-- Active Topic & Match Counter Bar -->
+      <div id="results-anchor" class="mb-3 px-1">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div id="registry-count-label" class="text-xs sm:text-sm font-extrabold text-slate-800">Live Global &amp; Indian Evidence Feed</div>
           <button onclick="openCompareDrawer()" id="compare-tray-btn" class="hidden text-xs font-bold bg-[#0a2840] text-white px-3 py-1 rounded-full">
             Compare Selected (<span id="compare-count">0</span>)
           </button>
@@ -326,7 +327,6 @@
 
   <!-- ==================== 3. FULL-PAGE CLINICAL TRIAL & MANUSCRIPT READER ==================== -->
   <div id="full-reader-page" class="hidden flex-1 flex flex-col bg-slate-100">
-    <!-- Sticky Top Action Bar -->
     <header class="hero-gradient text-white px-4 py-3.5 sticky top-0 z-40 shadow-md">
       <div class="max-w-4xl mx-auto flex items-center justify-between gap-2">
         <button onclick="closeFullReader()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs transition">
@@ -341,10 +341,7 @@
       </div>
     </header>
 
-    <!-- Full-Page Structured Reader Body -->
-    <main id="full-reader-body" class="max-w-4xl w-full mx-auto px-4 sm:px-6 py-5 space-y-4 flex-1">
-      <!-- Populated dynamically with complete start-to-end trial breakdown -->
-    </main>
+    <main id="full-reader-body" class="max-w-4xl w-full mx-auto px-4 sm:px-6 py-5 space-y-4 flex-1"></main>
   </div>
 
   <!-- ==================== MODALS ==================== -->
@@ -432,19 +429,80 @@
   </footer>
 
   <script>
+    // 1. 12 Briefings with BOTH exact API search queries AND strict local/result validation patterns
     const TWELVE_BRIEFINGS = [
-      { label: "PCOS & Myo-Inositol", query: "(Polycystic Ovary Syndrome OR PCOS) AND (Myo-inositol OR D-chiro-inositol)" },
-      { label: "Anemia & Lactoferrin", query: "(Pregnancy Anemia OR Iron Deficiency) AND (Lactoferrin OR Ferric Pyrophosphate)" },
-      { label: "Active Folate (5-MTHF)", query: "(Pregnancy OR Preconception) AND (5-MTHF OR Methylfolate OR L-methylfolate)" },
-      { label: "DHA + Choline Brain", query: "(Pregnancy OR Fetal Neurodevelopment) AND (DHA OR Choline)" },
-      { label: "Recurrent Pregnancy Loss", query: "Recurrent Pregnancy Loss OR Recurrent Miscarriage OR RPL" },
-      { label: "Gestational Diabetes", query: "Gestational Diabetes Mellitus OR GDM" },
-      { label: "Preeclampsia / PIH", query: "Preeclampsia OR Pregnancy Induced Hypertension OR Aspirin Pregnancy" },
-      { label: "Magnesium in Pregnancy", query: "(Pregnancy OR Leg Cramps OR Preeclampsia) AND (Magnesium Bisglycinate OR Magnesium)" },
-      { label: "IVF Luteal Support", query: "(IVF OR Frozen Embryo Transfer) AND (Luteal Phase Support OR Progesterone OR Dydrogesterone)" },
-      { label: "Endometriosis", query: "Endometriosis OR Adenomyosis" },
-      { label: "Preterm Birth", query: "Preterm Birth OR Cervical Insufficiency OR Preterm Labor" },
-      { label: "Vaginal Microbiome", query: "(Vaginal Microbiome OR Bacterial Vaginosis OR Lactobacillus) AND (Pregnancy OR Fertility)" }
+      {
+        label: "PCOS & Myo-Inositol",
+        apiQuery: '(TITLE:"PCOS" OR TITLE:"Polycystic Ovary") AND (Myo-inositol OR D-chiro-inositol OR Inositol)',
+        ctQuery: 'Polycystic Ovary Syndrome AND Myo-inositol',
+        mustMatch: /myo-inositol|d-chiro-inositol|inositol/i
+      },
+      {
+        label: "Anemia & Lactoferrin",
+        apiQuery: '(Lactoferrin OR "Ferric Pyrophosphate" OR "Liposomal Iron") AND (Anemia OR Anaemia OR Iron OR Pregnancy OR Hemoglobin OR Ferritin)',
+        ctQuery: 'Lactoferrin AND Anemia',
+        mustMatch: /lactoferrin|ferric pyrophosphate|liposomal iron|hepcidin/i
+      },
+      {
+        label: "Active Folate (5-MTHF)",
+        apiQuery: '("5-MTHF" OR "Methylfolate" OR "L-methylfolate" OR "Quatrefolic" OR "Methyltetrahydrofolate") AND (Pregnancy OR Preconception OR Folate OR Homocysteine)',
+        ctQuery: 'Methylfolate OR 5-MTHF AND Pregnancy',
+        mustMatch: /5-mthf|methylfolate|methyltetrahydrofolate|quatrefolic/i
+      },
+      {
+        label: "DHA + Choline Brain",
+        apiQuery: '("Docosahexaenoic" OR "DHA") AND ("Choline") AND (Pregnancy OR Fetal OR Infant OR Neurodevelopment)',
+        ctQuery: 'DHA AND Choline AND Pregnancy',
+        mustMatch: /choline|docosahexaenoic|dha/i
+      },
+      {
+        label: "Recurrent Pregnancy Loss",
+        apiQuery: '("Recurrent Pregnancy Loss" OR "Recurrent Miscarriage" OR "Recurrent Spontaneous Abortion")',
+        ctQuery: 'Recurrent Pregnancy Loss OR Recurrent Miscarriage',
+        mustMatch: /recurrent pregnancy loss|recurrent miscarriage|recurrent spontaneous abortion|rpl/i
+      },
+      {
+        label: "Gestational Diabetes",
+        apiQuery: '(TITLE:"Gestational Diabetes" OR TITLE:"GDM") AND (Pregnancy OR Insulin OR Metformin OR Inositol)',
+        ctQuery: 'Gestational Diabetes Mellitus',
+        mustMatch: /gestational diabetes|gdm/i
+      },
+      {
+        label: "Preeclampsia / PIH",
+        apiQuery: '(TITLE:"Preeclampsia" OR TITLE:"Pre-eclampsia" OR TITLE:"Pregnancy-Induced Hypertension")',
+        ctQuery: 'Preeclampsia',
+        mustMatch: /preeclampsia|pre-eclampsia|pregnancy-induced hypertension|eclampsia/i
+      },
+      {
+        label: "Magnesium in Pregnancy",
+        apiQuery: '("Magnesium" OR "Magnesium Bisglycinate" OR "Magnesium Citrate") AND (Pregnancy OR "Leg Cramps" OR Preeclampsia OR Preterm)',
+        ctQuery: 'Magnesium AND Pregnancy',
+        mustMatch: /magnesium/i
+      },
+      {
+        label: "IVF Luteal Support",
+        apiQuery: '("Luteal Phase Support" OR "Luteal Support" OR Dydrogesterone OR "Vaginal Progesterone") AND (IVF OR "Frozen Embryo Transfer" OR ICSI)',
+        ctQuery: 'Luteal Phase Support AND IVF',
+        mustMatch: /luteal|dydrogesterone|progesterone/i
+      },
+      {
+        label: "Endometriosis",
+        apiQuery: '(TITLE:"Endometriosis" OR TITLE:"Adenomyosis") AND (Treatment OR Pain OR Fertility OR Dienogest OR GnRH)',
+        ctQuery: 'Endometriosis',
+        mustMatch: /endometriosis|adenomyosis/i
+      },
+      {
+        label: "Preterm Birth",
+        apiQuery: '(TITLE:"Preterm Birth" OR TITLE:"Preterm Labor" OR TITLE:"Cervical Insufficiency") AND (Progesterone OR Cerclage OR Pessary)',
+        ctQuery: 'Preterm Birth',
+        mustMatch: /preterm birth|preterm labor|preterm labour|cervical insufficiency/i
+      },
+      {
+        label: "Vaginal Microbiome",
+        apiQuery: '("Vaginal Microbiome" OR "Vaginal Microbiota" OR "Lactobacillus crispatus" OR "Bacterial Vaginosis") AND (Pregnancy OR Fertility OR IVF)',
+        ctQuery: 'Vaginal Microbiome OR Bacterial Vaginosis',
+        mustMatch: /vaginal microbio|bacterial vaginosis|lactobacillus/i
+      }
     ];
 
     const CLINICAL_SYNONYMS = {
@@ -460,7 +518,8 @@
       "lps": '("Luteal Phase Support" OR Progesterone)'
     };
 
-    const OBGYN_REGEX = /(gynecolog|obstetric|pregnan|pcos|polycystic ovary|endometrios|infertilit|ivf|icsi|preeclampsia|gestational|placenta|ovarian|uterin|cervical|endometri|luteal|miscarriage|preterm|fetal|maternal|folate|lactoferrin|myo-inositol|dydrogesterone|progesterone|menopaus|fibroid)/i;
+    const OBGYN_REGEX = /(gynecolog|obstetric|pregnan|pcos|polycystic ovary|endometrios|infertilit|ivf|icsi|preeclampsia|gestational|placenta|ovarian|uterin|cervical|endometri|luteal|miscarriage|preterm|fetal|maternal|folate|lactoferrin|myo-inositol|dydrogesterone|progesterone|menopaus|fibroid|anemia|anaemia|iron deficiency)/i;
+    const ANIMAL_EXCLUDE_REGEX = /\b(bovine|cattle|cow|cows|heifer|murine|mouse|mice|rat|rats|porcine|pig|swine|ovine|sheep|ewe|canine|dog|equine|mare|rabbit|zebrafish)\b/i;
 
     let state = {
       sourceTab: 'ALL',
@@ -504,7 +563,10 @@
         const res = await noCacheFetch('./data/global_trials.json', 4000);
         if (res.ok) {
           const data = await res.json();
-          state.syncedWorldTrials = (data.trials || []).filter(t => OBGYN_REGEX.test(`${t.title} ${t.abstractExcerpt}`));
+          state.syncedWorldTrials = (data.trials || []).filter(t => {
+            const blob = `${t.title} ${t.abstractExcerpt}`;
+            return OBGYN_REGEX.test(blob) && !ANIMAL_EXCLUDE_REGEX.test(blob);
+          });
         }
       } catch (e) {}
     });
@@ -574,12 +636,17 @@
     }
 
     function selectBriefing(index) {
-      state.activeBriefing = (state.activeBriefing === index) ? null : index;
-      renderBriefings();
-      if (state.activeBriefing !== null) {
+      if (state.activeBriefing === index) {
+        state.activeBriefing = null;
+        document.getElementById('search-input').value = '';
+      } else {
+        state.activeBriefing = index;
         document.getElementById('search-input').value = TWELVE_BRIEFINGS[index].label;
       }
+      renderBriefings();
       executeEvidenceSearch();
+      const anchor = document.getElementById('results-anchor');
+      if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function setSourceTab(btn, tab) {
@@ -674,38 +741,68 @@
       return { cohortN, regimenDose, stats, takeaway };
     }
 
+    // Strict relevance checker so unrelated studies NEVER appear under a specific topic or search
+    function passesStrictRelevance(title, bodyText, briefingObj, userTokens) {
+      const fullBlob = `${title} ${bodyText}`;
+      if (state.filters.obgyn && ANIMAL_EXCLUDE_REGEX.test(fullBlob)) return false;
+
+      if (briefingObj) {
+        return briefingObj.mustMatch.test(fullBlob);
+      }
+      if (userTokens.length > 0) {
+        const lowerBlob = fullBlob.toLowerCase();
+        return userTokens.every(tok => lowerBlob.includes(tok));
+      }
+      return true;
+    }
+
     async function executeEvidenceSearch() {
       const countLabel = document.getElementById('registry-count-label');
       const statusPill = document.getElementById('live-status-pill');
+      const feed = document.getElementById('evidence-feed');
       const regionVal = document.getElementById('region-filter').value;
       const yearVal = document.getElementById('year-filter').value;
 
-      let baseQuery = '';
+      const activeBriefObj = (state.activeBriefing !== null) ? TWELVE_BRIEFINGS[state.activeBriefing] : null;
+      const rawInput = document.getElementById('search-input').value.trim();
+
+      let pmcQuery = '';
+      let ctQuery = '';
+      let userTokens = [];
+
       if (state.mode === 'pico') {
         const a = document.getElementById('pico-a').value.trim();
         const b = document.getElementById('pico-b').value.trim();
         const c = document.getElementById('pico-cond').value.trim() || 'Gynecology OR IVF';
-        baseQuery = [a, b, c].filter(Boolean).join(' AND ');
-      } else if (state.activeBriefing !== null && document.getElementById('search-input').value.trim() === TWELVE_BRIEFINGS[state.activeBriefing].label) {
-        baseQuery = TWELVE_BRIEFINGS[state.activeBriefing].query;
+        pmcQuery = [a, b, c].filter(Boolean).join(' AND ');
+        ctQuery = pmcQuery;
+        userTokens = [a, b].filter(Boolean).map(t => t.toLowerCase());
+      } else if (activeBriefObj) {
+        pmcQuery = activeBriefObj.apiQuery;
+        ctQuery = activeBriefObj.ctQuery;
+      } else if (rawInput) {
+        pmcQuery = expandSynonyms(rawInput);
+        ctQuery = pmcQuery;
+        userTokens = rawInput.toLowerCase().split(/\s+/).filter(w => w.length > 2 && !['and', 'the', 'for', 'with', 'in'].includes(w));
       } else {
-        baseQuery = expandSynonyms(document.getElementById('search-input').value.trim());
+        pmcQuery = '(TITLE:"PCOS" OR TITLE:"Pregnancy" OR TITLE:"IVF" OR TITLE:"Endometriosis" OR TITLE:"Infertility" OR TITLE:"Preeclampsia")';
+        ctQuery = 'Gynecology OR Obstetrics OR IVF OR PCOS OR Pregnancy';
       }
 
       if (state.filters.obgyn) {
-        baseQuery = baseQuery ? `(Gynecology OR Obstetrics OR IVF OR Pregnancy OR PCOS) AND (${baseQuery})` : '(Gynecology OR Obstetrics OR IVF OR Pregnancy OR PCOS)';
+        pmcQuery = `(${pmcQuery}) AND (Gynecology OR Obstetrics OR IVF OR Pregnancy OR PCOS OR Infertility OR Women) NOT (bovine OR cattle OR murine OR mice OR rat OR porcine)`;
       }
       if (state.filters.guide) {
-        baseQuery += ' AND (Guideline OR ACOG OR ESHRE OR FOGSI OR Consensus)';
+        pmcQuery += ' AND (Guideline OR ACOG OR ESHRE OR FOGSI OR Consensus)';
       }
 
-      const rawKeyword = document.getElementById('search-input').value.trim().toLowerCase();
+      // STEP 1: Filter pre-loaded local JSON using STRICT topic gate (never dumps unrelated trials!)
       let instantResults = state.syncedWorldTrials.filter(t => {
+        if (!passesStrictRelevance(t.title, t.abstractExcerpt, activeBriefObj, userTokens)) return false;
         const blob = `${t.title} ${t.abstractExcerpt} ${t.country} ${t.source}`.toLowerCase();
-        const kwOk = !rawKeyword || (state.activeBriefing !== null) || blob.includes(rawKeyword);
         const regOk = !regionVal || blob.includes(regionVal.toLowerCase());
         const yrOk = !yearVal || (t.year && t.year >= yearVal);
-        return kwOk && regOk && yrOk;
+        return regOk && yrOk;
       }).map(t => {
         const snap = extractClinicianSnapshot(t.abstractExcerpt, t.outcomeHighlight);
         return {
@@ -716,29 +813,35 @@
         };
       });
 
+      const topicHeading = activeBriefObj ? `Topic: ${activeBriefObj.label}` : (rawInput ? `Search: "${rawInput}"` : 'All OB/GYN & IVF Evidence');
+
       if (instantResults.length > 0) {
         state.currentItems = instantResults;
-        countLabel.textContent = `Showing ${instantResults.length} matching studies • Updating live...`;
+        countLabel.textContent = `${topicHeading} • ${instantResults.length} verified studies (refreshing live...)`;
         renderEvidenceFeed(instantResults);
+      } else {
+        feed.innerHTML = `<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-600 text-xs sm:text-sm font-semibold">🔍 Searching live global registries &amp; PubMed for <strong>${activeBriefObj ? activeBriefObj.label : (rawInput || 'OB/GYN trials')}</strong>...</div>`;
       }
 
-      statusPill.textContent = '🔄 Updating Live...';
+      statusPill.textContent = '🔄 Fetching Exact Matches...';
       const tasks = [];
 
-      // Task A: Europe PMC / PubMed
+      // Task A: Europe PMC / PubMed (Sorted by Relevance when a topic/keyword is active, or Date when browsing all)
       if (state.sourceTab !== 'ONGOING' && state.sourceTab !== 'FUTURE') {
-        let pmcQ = baseQuery;
-        if (state.sourceTab === 'WORLD_REG') pmcQ += ' AND (CTRI OR ChiCTR OR ACTRN OR ISRCTN OR jRCT OR KCT OR IRCT OR EUCTR)';
-        if (state.filters.rct) pmcQ += ' AND (PUB_TYPE:"Meta-Analysis" OR PUB_TYPE:"Randomized Controlled Trial")';
-        if (regionVal) pmcQ += ` AND ${regionVal}`;
-        if (yearVal === '2026') pmcQ += ' AND PUB_YEAR:2026';
-        else if (yearVal === '2025') pmcQ += ' AND (PUB_YEAR:2025 OR PUB_YEAR:2026)';
+        let fullPmcQ = pmcQuery;
+        if (state.sourceTab === 'WORLD_REG') fullPmcQ += ' AND (CTRI OR ChiCTR OR ACTRN OR ISRCTN OR jRCT OR KCT OR IRCT OR EUCTR)';
+        if (state.filters.rct) fullPmcQ += ' AND (PUB_TYPE:"Meta-Analysis" OR PUB_TYPE:"Randomized Controlled Trial")';
+        if (regionVal) fullPmcQ += ` AND ${regionVal}`;
+        if (yearVal === '2026') fullPmcQ += ' AND PUB_YEAR:2026';
+        else if (yearVal === '2025') fullPmcQ += ' AND (PUB_YEAR:2025 OR PUB_YEAR:2026)';
 
-        const pmcUrl = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(pmcQ)}&resultType=core&sort=FIRST_PDATE_D%20desc&pageSize=12&format=json`;
+        const sortMode = (activeBriefObj || rawInput || state.mode === 'pico') ? '' : '&sort=FIRST_PDATE_D%20desc';
+        const pmcUrl = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(fullPmcQ)}&resultType=core${sortMode}&pageSize=18&format=json`;
+
         tasks.push(
-          noCacheFetch(pmcUrl, 5500).then(r => r.json()).then(pmcData => {
+          noCacheFetch(pmcUrl, 6000).then(r => r.json()).then(pmcData => {
             return (pmcData.resultList?.result || [])
-              .filter(art => !state.filters.obgyn || OBGYN_REGEX.test(`${art.title} ${art.abstractText || ''}`))
+              .filter(art => passesStrictRelevance(art.title || '', art.abstractText || '', activeBriefObj, userTokens))
               .map(art => {
                 const pubTypes = (art.pubTypeList?.pubType || []).join(' ');
                 let level = 'Level 2 • Clinical Study';
@@ -792,49 +895,55 @@
 
       // Task B: ClinicalTrials.gov v2
       if (state.sourceTab !== 'PUBMED') {
-        let ctUrl = `https://clinicaltrials.gov/api/v2/studies?query.cond=${encodeURIComponent(baseQuery)}&sort=LastUpdatePostDate:desc&pageSize=15`;
+        let ctUrl = `https://clinicaltrials.gov/api/v2/studies?query.term=${encodeURIComponent(ctQuery)}&pageSize=18`;
         if (state.sourceTab === 'ONGOING') ctUrl += '&filter.overallStatus=RECRUITING,ACTIVE_NOT_RECRUITING';
         else if (state.sourceTab === 'FUTURE') ctUrl += '&filter.overallStatus=NOT_YET_RECRUITING';
         if (regionVal) ctUrl += `&query.locn=${encodeURIComponent(regionVal)}`;
 
         tasks.push(
-          noCacheFetch(ctUrl, 5500).then(r => r.json()).then(ctData => {
-            return (ctData.studies || []).map(s => {
-              const p = s.protocolSection;
-              const nct = p.identificationModule.nctId;
-              const status = p.statusModule.overallStatus.replace(/_/g, ' ');
-              const phases = (p.designModule?.phases || []).join(', ');
-              const enrollment = p.designModule?.enrollmentInfo?.count || '';
-              const sponsor = p.sponsorCollaboratorsModule?.leadSponsor?.name || 'Clinical Sponsor';
-              const locs = p.contactsLocationsModule?.locations || [];
-              const countries = [...new Set(locs.map(l => l.country).filter(Boolean))];
-              const countryLabel = countries.length ? countries.slice(0, 2).join(', ') : 'Global';
-              const yr = (p.statusModule.lastUpdatePostDateStruct?.date || '2026').slice(0, 4);
-              const primaryObj = p.outcomesModule?.primaryOutcomes?.[0] || {};
-              const primaryMeasure = primaryObj.measure || 'Primary clinical safety & efficacy endpoints';
-              const interventions = (p.armsInterventionsModule?.interventions || []).map(i => i.name).slice(0, 2).join(' vs ');
-              const summary = p.descriptionModule?.briefSummary || 'Full protocol details available.';
+          noCacheFetch(ctUrl, 6000).then(r => r.json()).then(ctData => {
+            return (ctData.studies || [])
+              .filter(s => {
+                const p = s.protocolSection;
+                const blob = `${p.identificationModule?.briefTitle || ''} ${p.descriptionModule?.briefSummary || ''} ${JSON.stringify(p.armsInterventionsModule || {})}`;
+                return passesStrictRelevance(p.identificationModule?.briefTitle || '', blob, activeBriefObj, userTokens);
+              })
+              .map(s => {
+                const p = s.protocolSection;
+                const nct = p.identificationModule.nctId;
+                const status = p.statusModule.overallStatus.replace(/_/g, ' ');
+                const phases = (p.designModule?.phases || []).join(', ');
+                const enrollment = p.designModule?.enrollmentInfo?.count || '';
+                const sponsor = p.sponsorCollaboratorsModule?.leadSponsor?.name || 'Clinical Sponsor';
+                const locs = p.contactsLocationsModule?.locations || [];
+                const countries = [...new Set(locs.map(l => l.country).filter(Boolean))];
+                const countryLabel = countries.length ? countries.slice(0, 2).join(', ') : 'Global';
+                const yr = (p.statusModule.lastUpdatePostDateStruct?.date || '2026').slice(0, 4);
+                const primaryObj = p.outcomesModule?.primaryOutcomes?.[0] || {};
+                const primaryMeasure = primaryObj.measure || 'Primary clinical safety & efficacy endpoints';
+                const interventions = (p.armsInterventionsModule?.interventions || []).map(i => i.name).slice(0, 2).join(' vs ');
+                const summary = p.descriptionModule?.briefSummary || 'Full protocol details available.';
 
-              return {
-                uid: nct,
-                pmcId: '',
-                pmid: '',
-                year: yr,
-                level: phases ? `${phases.replace('PHASE', 'Phase ')} Trial` : 'Clinical Registry Trial',
-                cohortN: enrollment ? `Target N = ${enrollment}` : status,
-                regimenDose: interventions ? `Arm: ${interventions}` : 'Protocol Regimen',
-                cohortDesign: enrollment ? `Target Enrollment: N = ${enrollment} • ${status}` : status,
-                badges: [nct, status, countries.includes('India') ? '🇮🇳 Indian Data' : `🌎 ${countryLabel}`],
-                title: p.identificationModule.briefTitle,
-                journal: `ClinicalTrials.gov • ${countryLabel}`,
-                authors: sponsor,
-                statEndpoints: `Primary Endpoint: ${primaryMeasure}` + (primaryObj.timeFrame ? ` (${primaryObj.timeFrame})` : ''),
-                outcomeHighlight: summary.slice(0, 230),
-                abstractExcerpt: summary,
-                url: `https://clinicaltrials.gov/study/${nct}`,
-                source: 'ClinicalTrials.gov'
-              };
-            });
+                return {
+                  uid: nct,
+                  pmcId: '',
+                  pmid: '',
+                  year: yr,
+                  level: phases ? `${phases.replace('PHASE', 'Phase ')} Trial` : 'Clinical Registry Trial',
+                  cohortN: enrollment ? `Target N = ${enrollment}` : status,
+                  regimenDose: interventions ? `Arm: ${interventions}` : 'Protocol Regimen',
+                  cohortDesign: enrollment ? `Target Enrollment: N = ${enrollment} • ${status}` : status,
+                  badges: [nct, status, countries.includes('India') ? '🇮🇳 Indian Data' : `🌎 ${countryLabel}`],
+                  title: p.identificationModule.briefTitle,
+                  journal: `ClinicalTrials.gov • ${countryLabel}`,
+                  authors: sponsor,
+                  statEndpoints: `Primary Endpoint: ${primaryMeasure}` + (primaryObj.timeFrame ? ` (${primaryObj.timeFrame})` : ''),
+                  outcomeHighlight: summary.slice(0, 230),
+                  abstractExcerpt: summary,
+                  url: `https://clinicaltrials.gov/study/${nct}`,
+                  source: 'ClinicalTrials.gov'
+                };
+              });
           }).catch(() => [])
         );
       }
@@ -842,6 +951,7 @@
       const settled = await Promise.all(tasks);
       const liveMerged = settled.flat();
 
+      // Deduplicate and prioritize exact title matches first
       const seen = new Set();
       const combined = [];
       [...liveMerged, ...instantResults].forEach(item => {
@@ -851,16 +961,24 @@
         }
       });
 
+      if (activeBriefObj) {
+        combined.sort((a, b) => {
+          const aTitleHit = activeBriefObj.mustMatch.test(a.title) ? 1 : 0;
+          const bTitleHit = activeBriefObj.mustMatch.test(b.title) ? 1 : 0;
+          return bTitleHit - aTitleHit;
+        });
+      }
+
       state.currentItems = combined;
-      statusPill.textContent = '⚡ Live Feed';
-      countLabel.textContent = `Showing ${combined.length} live clinical studies & trials`;
+      statusPill.textContent = '⚡ Verified Live';
+      countLabel.textContent = `${topicHeading} • ${combined.length} verified studies`;
       renderEvidenceFeed(combined);
     }
 
     function renderEvidenceFeed(items) {
       const feed = document.getElementById('evidence-feed');
       if (items.length === 0) {
-        feed.innerHTML = `<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-500 text-xs sm:text-sm">No matching records for this filter combination. Try switching Region to "Global".</div>`;
+        feed.innerHTML = `<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-600 text-xs sm:text-sm">No exact matches found for this filter combination. Try setting Region to "Global" or Source Tab to "All Registries".</div>`;
         return;
       }
 
@@ -952,7 +1070,6 @@
       setTimeout(() => btn.textContent = '📋 Copy Dossier', 2500);
     }
 
-    // Helper: Parse a structured medical abstract into clean Background / Objective / Methods & Selection / Results / Conclusion cards
     function parseStructuredAbstractSections(fullText) {
       const clean = (fullText || '').replace(/\s+/g, ' ').trim();
       const labelRegex = /\b(Background|Introduction|Purpose|Objective|Objectives|Aim|Aims|Methods|Materials and methods|Patients and methods|Study design|Participants|Eligibility|Interventions|Results|Findings|Conclusions?|Interpretation)\b[:\s]*/gi;
@@ -1007,7 +1124,7 @@
         </div>
       `;
 
-      // ==================== PATH 1: CLINICALTRIALS.GOV FULL PROTOCOL (NCT...) ====================
+      // PATH 1: ClinicalTrials.gov Protocol (NCT...)
       if (item.uid.startsWith('NCT')) {
         try {
           const res = await noCacheFetch(`https://clinicaltrials.gov/api/v2/studies/${item.uid}`, 7000);
@@ -1066,7 +1183,6 @@
           state.activeDossierCopyText = `MEDITRUE 360™ COMPLETE TRIAL PROTOCOL DOSSIER\n${officialTitle}\nRegistry ID: ${item.uid} | Status: ${status} | Enrollment: N=${enrollment}\nSponsor: ${sponsor}\n\n1. RATIONALE & PROTOCOL:\n${briefSummary}\n${detailedDesc}\n\n2. PATIENT SELECTION CRITERIA:\nAge: ${minAge} to ${maxAge} | Sex: ${sex}\n${eligibility}\n\nSource: ${item.url}`;
 
           body.innerHTML = `
-            <!-- Header Card -->
             <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
               <div class="flex flex-wrap items-center gap-2 mb-2.5">
                 <span class="text-xs font-extrabold px-2.5 py-1 rounded-md bg-[#0a2840] text-white">${item.uid}</span>
@@ -1084,7 +1200,6 @@
               </div>
             </div>
 
-            <!-- Section 1: Patient Selection Criteria -->
             <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
               <div class="flex items-center justify-between mb-3">
                 <h2 class="text-sm font-extrabold uppercase tracking-wider text-amber-900">1. Patient Selection &amp; Eligibility Criteria</h2>
@@ -1093,21 +1208,18 @@
               <pre class="whitespace-pre-wrap font-sans text-xs sm:text-sm bg-amber-50/40 p-4 rounded-xl border border-amber-200 leading-relaxed text-slate-800">${eligibility}</pre>
             </div>
 
-            <!-- Section 2: What the Trial Did (Arms & Dosing Regimens) -->
             <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
               <h2 class="text-sm font-extrabold uppercase tracking-wider text-[#0a2840] mb-3">2. What This Trial Did: Study Arms &amp; Dosing Regimens</h2>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">${armsHtml}</div>
               <div class="space-y-2">${interventionsHtml}</div>
             </div>
 
-            <!-- Section 3: Background & Full Execution Methodology -->
             <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
               <h2 class="text-sm font-extrabold uppercase tracking-wider text-blue-900 mb-3">3. Clinical Rationale &amp; Start-to-End Methodology</h2>
               <p class="text-xs sm:text-sm leading-relaxed whitespace-pre-line text-slate-800">${briefSummary}</p>
               ${detailedDesc ? `<div class="mt-4 pt-4 border-t border-slate-200 text-xs sm:text-sm leading-relaxed whitespace-pre-line text-slate-700"><strong>Detailed Protocol Execution:</strong>\n${detailedDesc}</div>` : ''}
             </div>
 
-            <!-- Section 4: Primary & Secondary Endpoints -->
             <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
               <h2 class="text-sm font-extrabold uppercase tracking-wider text-emerald-800 mb-3">4. Primary &amp; Secondary Outcome Measures</h2>
               <div class="bg-emerald-50/60 border border-emerald-200 rounded-xl p-4 space-y-3">
@@ -1122,7 +1234,6 @@
               </div>
             </div>
 
-            <!-- Section 5: Recruiting Centers & Official Link -->
             <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
               <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-700 mb-2">5. Study Sites &amp; Official Registry Verification</h2>
               <pre class="whitespace-pre-wrap font-sans text-xs bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-slate-700 max-h-56 overflow-y-auto mb-3">${locations}</pre>
@@ -1135,7 +1246,7 @@
         } catch (e) {}
       }
 
-      // ==================== PATH 2: PUBLISHED PAPER (PUBMED / EUROPE PMC FULL-TEXT READER) ====================
+      // PATH 2: Published Paper (PubMed / Europe PMC)
       let fullAbstract = item.abstractExcerpt;
       let fullTextSectionsHtml = '';
       let meshTerms = '';
@@ -1158,7 +1269,6 @@
 
           const pmcid = art.pmcid || item.pmcId;
           if (pmcid) {
-            // Fetch COMPLETE Open-Access Manuscript Sections from Europe PMC XML
             try {
               const xmlRes = await noCacheFetch(`https://www.ebi.ac.uk/europepmc/webservices/rest/${pmcid}/fullTextXML`, 7000);
               if (xmlRes.ok) {
@@ -1185,11 +1295,10 @@
             } catch (xmlErr) {}
           }
 
-          // If publisher has paywalled the full text (no PMCID), fetch top 3 Open-Access PMC full-text papers on the exact same clinical topic so the doctor still gets full-text articles in the same screen
           if (!fullTextSectionsHtml) {
             try {
               const topicWords = item.title.split(' ').filter(w => w.length > 5).slice(0, 4).join(' ');
-              const oaUrl = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=(${encodeURIComponent(topicWords)})%20AND%20OPEN_ACCESS:Y%20AND%20(Gynecology OR Obstetrics OR Fertility OR Pregnancy OR PCOS)&resultType=lite&pageSize=3&format=json`;
+              const oaUrl = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=(${encodeURIComponent(topicWords)})%20AND%20OPEN_ACCESS:Y%20AND%20(Gynecology OR Obstetrics OR Fertility OR Pregnancy OR PCOS OR Anemia)&resultType=lite&pageSize=3&format=json`;
               const oaRes = await noCacheFetch(oaUrl, 4500);
               const oaData = await oaRes.json();
               const oaList = oaData.resultList?.result || [];
@@ -1200,7 +1309,7 @@
                       📄 Free Open-Access Full-Text Papers on This Exact Topic
                     </div>
                     <p class="text-xs text-slate-500 mb-3">
-                      Because <strong>${item.uid}</strong> is hosted behind a publisher subscription, here are free PMC full-text studies you can read completely right now:
+                      Because <strong>${item.uid}</strong> is behind a publisher subscription, here are free PMC full-text studies you can read right now:
                     </p>
                     <div class="space-y-2.5">
                       ${oaList.map(r => `
@@ -1226,7 +1335,6 @@
       state.activeDossierCopyText = `MEDITRUE 360™ CLINICAL EVIDENCE DOSSIER\n${item.title}\n${item.journal} (${item.year}) • ${item.authors}\n\nKEY STATISTICAL ENDPOINTS:\n${item.statEndpoints}\n\nCLINICAL TAKEAWAY:\n${item.outcomeHighlight}\n\nCOMPLETE ABSTRACT:\n${fullAbstract}\n\nSource: ${item.url}`;
 
       body.innerHTML = `
-        <!-- Header Summary Card -->
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
           <div class="flex flex-wrap items-center gap-2 mb-2.5">
             <span class="text-xs font-extrabold px-2.5 py-1 rounded-md bg-[#0a2840] text-white">${item.uid}</span>
@@ -1245,7 +1353,6 @@
           </div>
         </div>
 
-        <!-- Key Endpoints & Clinical Takeaway -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
             <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-900 mb-1">Key Statistical Endpoints</div>
@@ -1257,7 +1364,6 @@
           </div>
         </div>
 
-        <!-- Structured Start-to-End Breakdown -->
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
           <h2 class="text-sm font-extrabold uppercase tracking-wider text-[#0a2840] mb-3">
             Start-to-End Study Breakdown (Background • Selection &amp; Methods • Results • Conclusion)
@@ -1266,7 +1372,6 @@
           ${meshTerms ? `<div class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500"><strong>Indexed Clinical Topics:</strong> ${meshTerms}</div>` : ''}
         </div>
 
-        <!-- Full Open-Access Manuscript Sections (If Available) -->
         ${fullTextSectionsHtml ? `
           <div class="space-y-4">
             <div class="px-1 text-xs font-extrabold uppercase tracking-wider text-teal-800">
@@ -1276,7 +1381,6 @@
           </div>
         ` : relatedOpenAccessHtml}
 
-        <!-- Direct Publisher / PubMed Link -->
         <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-2">
           <span class="text-xs text-slate-600">Want to view figures, tables, or PDF on the publisher portal?</span>
           <a href="${item.url}" target="_blank" class="px-4 py-2 rounded-xl bg-[#0a2840] text-white font-bold text-xs">

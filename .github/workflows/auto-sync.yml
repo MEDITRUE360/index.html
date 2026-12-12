@@ -1,18 +1,1 @@
-name: Auto-Sync Global Trials
-on: [push, workflow_dispatch]
-permissions:
-  contents: write
-jobs:
-  sync-trials:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - run: python scripts/sync_registries.py
-      - run: |
-          git config --local user.email "actions@github.com"
-          git config --local user.name "MEDITRUE360 Auto-Sync"
-          git add data/global_trials.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update trials" && git push)
+

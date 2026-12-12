@@ -15,7 +15,7 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Top Navigation Shell (Modular for Future Utilities) -->
+  <!-- Top Navigation Shell (Trials Live Now; Future Utilities Marked Coming Soon) -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-wrap items-center justify-between h-16 gap-2">
@@ -28,22 +28,22 @@
         </div>
 
         <!-- Modular App Tabs -->
-        <nav class="flex space-x-6 h-full items-center text-sm">
+        <nav class="flex space-x-5 h-full items-center text-sm">
           <button onclick="switchMainTab('trials')" id="nav-trials" class="tab-active h-full flex items-center px-1 transition">
             🔬 Clinical Trials Hub
           </button>
-          <button onclick="switchMainTab('diet')" id="nav-diet" class="text-slate-500 hover:text-slate-800 h-full flex items-center px-1 transition">
-            🥗 Patient Diet Charts <span class="ml-1.5 text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded">Soon</span>
+          <button onclick="switchMainTab('diet')" id="nav-diet" class="text-slate-400 hover:text-slate-700 h-full flex items-center px-1 transition">
+            🥗 Diet Charts <span class="ml-1.5 text-[10px] bg-amber-50 text-amber-700 border border-amber-200 px-1.5 py-0.5 rounded font-medium">Coming Soon</span>
           </button>
-          <button onclick="switchMainTab('clinic')" id="nav-clinic" class="text-slate-500 hover:text-slate-800 h-full flex items-center px-1 transition">
-            🩺 Clinic & ANC Tools
+          <button onclick="switchMainTab('clinic')" id="nav-clinic" class="text-slate-400 hover:text-slate-700 h-full flex items-center px-1 transition">
+            🩺 Clinic Manager <span class="ml-1.5 text-[10px] bg-amber-50 text-amber-700 border border-amber-200 px-1.5 py-0.5 rounded font-medium">Coming Soon</span>
           </button>
         </nav>
       </div>
     </div>
   </header>
 
-  <!-- ==================== MODULE 1: CLINICAL TRIALS HUB ==================== -->
+  <!-- ==================== MODULE 1: CLINICAL TRIALS HUB (LIVE) ==================== -->
   <main id="view-trials" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
     
     <!-- Live Sync Banner -->
@@ -122,12 +122,8 @@
 
     <!-- Two-Column Layout: Trials List + Published Literature Sidebar -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      
-      <!-- Main Trials Feed (8 cols) -->
-      <div class="lg:col-span-8 space-y-4" id="trials-container">
-      </div>
+      <div class="lg:col-span-8 space-y-4" id="trials-container"></div>
 
-      <!-- Published Trial Evidence Sidebar (4 cols - Europe PMC) -->
       <div class="lg:col-span-4 space-y-4">
         <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
           <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-3">
@@ -141,43 +137,36 @@
           </div>
         </div>
       </div>
-
     </div>
   </main>
 
-  <!-- ==================== MODULE 2: DIET CHARTS (READY TO EXPAND) ==================== -->
-  <section id="view-diet" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-10">
-    <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-sm">
-      <div class="w-12 h-12 rounded-full bg-teal-50 text-teal-600 flex items-center justify-center mx-auto text-2xl mb-3">🥗</div>
-      <h2 class="text-xl font-bold text-slate-900">Patient Diet & Lifestyle Chart Module</h2>
-      <p class="text-slate-600 text-sm max-w-lg mx-auto mt-2">
-        This tab is reserved for your custom Indian OB/GYN Diet Chart Generator (PCOS, Gestational Diabetes, Pregnancy Anemia, Postpartum). It will generate printable clinic-branded diet sheets.
+  <!-- ==================== MODULE 2: DIET CHARTS (COMING SOON) ==================== -->
+  <section id="view-diet" class="hidden flex-1 max-w-4xl w-full mx-auto px-4 py-14">
+    <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center shadow-sm">
+      <span class="inline-block text-xs font-bold uppercase tracking-wider bg-amber-50 text-amber-700 border border-amber-200 px-3 py-1 rounded-full mb-4">Coming Soon</span>
+      <div class="w-14 h-14 rounded-full bg-teal-50 text-teal-600 flex items-center justify-center mx-auto text-3xl mb-4">🥗</div>
+      <h2 class="text-2xl font-bold text-slate-900">Customized Patient Diet Charts</h2>
+      <p class="text-slate-600 text-sm max-w-md mx-auto mt-2 leading-relaxed">
+        Condition-specific Indian diet plans for PCOS, Gestational Diabetes, Pregnancy Anemia, and Postpartum Recovery—with instant clinic-branded printouts—are launching soon on MEDITRUE 360.
       </p>
-      <div class="mt-6 inline-block text-xs bg-slate-100 text-slate-600 px-3 py-1.5 rounded-lg">
-        Architecture Ready: Drop your Diet Chart module into <code>#view-diet</code> anytime.
-      </div>
+      <button onclick="switchMainTab('trials')" class="mt-6 px-5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold rounded-lg transition">
+        ← Back to Clinical Trials Hub
+      </button>
     </div>
   </section>
 
-  <!-- ==================== MODULE 3: CLINIC & ANC TOOLS (READY TO EXPAND) ==================== -->
-  <section id="view-clinic" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-8">
-    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm mb-6">
-      <h2 class="text-lg font-bold text-slate-900 mb-1">🩺 Quick ANC Gestational Age & EDD Calculator</h2>
-      <p class="text-xs text-slate-500 mb-4">Runs offline in your browser—no server required.</p>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Last Menstrual Period (LMP)</label>
-          <input type="date" id="lmp-input" onchange="calculateEDD()" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" />
-        </div>
-        <div class="bg-teal-50 border border-teal-100 rounded-lg p-3">
-          <div class="text-xs text-teal-700 font-medium">Estimated Due Date (EDD)</div>
-          <div id="edd-output" class="text-base font-bold text-teal-900 mt-0.5">—</div>
-        </div>
-        <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
-          <div class="text-xs text-slate-600 font-medium">Current Gestational Age</div>
-          <div id="ga-output" class="text-base font-bold text-slate-900 mt-0.5">—</div>
-        </div>
-      </div>
+  <!-- ==================== MODULE 3: CLINIC MANAGER (COMING SOON) ==================== -->
+  <section id="view-clinic" class="hidden flex-1 max-w-4xl w-full mx-auto px-4 py-14">
+    <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center shadow-sm">
+      <span class="inline-block text-xs font-bold uppercase tracking-wider bg-amber-50 text-amber-700 border border-amber-200 px-3 py-1 rounded-full mb-4">Coming Soon</span>
+      <div class="w-14 h-14 rounded-full bg-teal-50 text-teal-600 flex items-center justify-center mx-auto text-3xl mb-4">🩺</div>
+      <h2 class="text-2xl font-bold text-slate-900">OB/GYN Clinic & ANC Manager</h2>
+      <p class="text-slate-600 text-sm max-w-md mx-auto mt-2 leading-relaxed">
+        Antenatal care (ANC) tracking, EDD calculators, follow-up schedules, and private local clinic workflows are currently in development and will be unlocked here soon.
+      </p>
+      <button onclick="switchMainTab('trials')" class="mt-6 px-5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold rounded-lg transition">
+        ← Back to Clinical Trials Hub
+      </button>
     </div>
   </section>
 
@@ -191,8 +180,7 @@
         </div>
         <button onclick="closeModal()" class="text-slate-400 hover:text-slate-700 text-2xl leading-none">&times;</button>
       </div>
-      <div id="modal-body" class="p-6 overflow-y-auto space-y-6 text-sm text-slate-700">
-      </div>
+      <div id="modal-body" class="p-6 overflow-y-auto space-y-6 text-sm text-slate-700"></div>
       <div class="px-6 py-3 border-t border-slate-200 bg-slate-50 flex justify-between items-center">
         <a id="modal-ext-link" href="#" target="_blank" class="text-xs font-semibold text-teal-700 hover:underline">
           View Official Registry Record ↗
@@ -225,11 +213,11 @@
       ['trials', 'diet', 'clinic'].forEach(t => {
         document.getElementById(`view-${t}`).classList.add('hidden');
         document.getElementById(`nav-${t}`).classList.remove('tab-active');
-        document.getElementById(`nav-${t}`).classList.add('text-slate-500');
+        if (t !== 'trials') document.getElementById(`nav-${t}`).classList.add('text-slate-400');
       });
       document.getElementById(`view-${tab}`).classList.remove('hidden');
       document.getElementById(`nav-${tab}`).classList.add('tab-active');
-      document.getElementById(`nav-${tab}`).classList.remove('text-slate-500');
+      document.getElementById(`nav-${tab}`).classList.remove('text-slate-400');
     }
 
     async function loadSyncedGlobalIndex() {
@@ -505,19 +493,6 @@
           </div>
         </div>
       `).join('');
-    }
-
-    function calculateEDD() {
-      const lmpVal = document.getElementById('lmp-input').value;
-      if (!lmpVal) return;
-      const lmp = new Date(lmpVal);
-      const edd = new Date(lmp.getTime() + 280 * 24 * 60 * 60 * 1000);
-      const diffDays = Math.floor((Date.now() - lmp.getTime()) / (1000 * 3600 * 24));
-      const weeks = Math.floor(diffDays / 7);
-      const days = diffDays % 7;
-
-      document.getElementById('edd-output').textContent = edd.toDateString();
-      document.getElementById('ga-output').textContent = diffDays >= 0 ? `${weeks} Weeks, ${days} Days` : 'Invalid LMP';
     }
   </script>
 </body>

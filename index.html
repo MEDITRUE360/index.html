@@ -617,6 +617,7 @@
 <label class="text-xs font-bold">Pre-pregnancy weight (kg), if pregnant<input id="diet-journey-prePregWeightKg" type="number" min="25" max="250" step="0.1" placeholder="Weight before pregnancy" oninput="updateDietJourney('prePregWeightKg',this.value)" class="mt-1 w-full rounded-xl border p-3 text-sm"/></label>
 <label class="text-xs font-bold">Usual activity level<select id="diet-journey-activityLevel" onchange="updateDietJourney('activityLevel',this.value)" class="mt-1 w-full rounded-xl border p-3 text-sm"><option value="sedentary">Mostly sitting / sedentary</option><option value="light">Light activity</option><option value="moderate">Moderately active</option><option value="high">Highly active</option></select></label>
 <label class="text-xs font-bold">Pregnancy week, if applicable<input id="diet-journey-week" type="number" min="1" max="42" placeholder="Leave blank if not pregnant" oninput="updateDietJourney('week',this.value)" class="mt-1 w-full rounded-xl border p-3 text-sm"/></label>
+<label class="text-xs font-bold">Additional pregnancy days (0–6)<input id="diet-journey-weekDays" type="number" min="0" max="6" step="1" placeholder="0 to 6 days" oninput="updateDietJourney('weekDays',this.value)" class="mt-1 w-full rounded-xl border p-3 text-sm"/></label>
 <label class="text-xs font-bold">Food allergy / intolerance<input id="diet-journey-allergy" type="text" maxlength="180" placeholder="e.g. peanut, lactose, gluten" oninput="updateDietJourney('allergy',this.value)" class="mt-1 w-full rounded-xl border p-3 text-sm"/></label>
 </div>
 <p class="text-xs font-extrabold mt-4 mb-2">Select any that apply:</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
@@ -1613,7 +1614,7 @@
     }
     function clearDietJourney() {
       state.diet.journey={person:'female',goal:'preconception',age:'',diet:'veg',heightCm:'',weightKg:'',week:'',allergy:'',flags:{}};
-      ['person','goal','age','diet','height','weight','week','allergy','prePregWeightKg','activityLevel'].forEach(k=>{const e=document.getElementById('diet-journey-'+k);if(e)e.value=({person:'female',goal:'preconception',diet:'veg',activityLevel:'sedentary'}[k]||'');});
+      ['person','goal','age','diet','height','weight','week','allergy','prePregWeightKg','activityLevel','weekDays'].forEach(k=>{const e=document.getElementById('diet-journey-'+k);if(e)e.value=({person:'female',goal:'preconception',diet:'veg',activityLevel:'sedentary'}[k]||'');});
       document.querySelectorAll('#diet-portal input[type=checkbox]').forEach(e=>e.checked=false); renderDietJourneySafety(); const guide=document.getElementById('m2-self-guide'); if(guide) guide.remove(); m2RenderSelfGuide();
     }
     function renderDietJourneySafety() {

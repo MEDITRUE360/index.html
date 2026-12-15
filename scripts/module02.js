@@ -179,6 +179,48 @@ function render(){
  '<div class="rounded-xl bg-slate-900 text-white p-3"><b class="text-sm">Clinical boundaries</b><p class="text-xs mt-1">General education and self-tracking only—not diagnosis or a personalised prescription. No guaranteed pregnancy, implantation, ovulation, sperm or glucose outcomes. Do not change medicines, insulin or supplements. GDM, high-risk pregnancy, IVF procedures, significant anaemia and kidney/liver disease need the treating team’s plan.</p></div>'+
  '<div class="flex flex-wrap justify-between gap-2"><p class="text-[10px] text-slate-500">'+L.privacy+'</p><button onclick="m2Clear()" class="text-xs underline">Clear local logs</button></div>'+
  '<div class="text-xs flex flex-wrap gap-3"><a target="_blank" rel="noopener" class="underline text-teal-800" href="https://www.nin.res.in/dietaryguidelines/pdfjs/locale/DGI24thJune2024fin.pdf">ICMR–NIN 2024</a><a target="_blank" rel="noopener" class="underline text-teal-800" href="https://nhm.gov.in/New_Updates_2018/NHM_Components/RMNCH_MH_Guidelines/Gestational-Diabetes-Mellitus.pdf">NHM GDM guidance</a><a target="_blank" rel="noopener" class="underline text-teal-800" href="https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-from-the-2023-international-evidence-based-guideline-for-the-assessment-and-management-of-polycystic-ovary-syndrome-2023/">PCOS guideline</a><a target="_blank" rel="noopener" class="underline text-teal-800" href="https://www.asrm.org/practice-guidance/practice-committee-documents/fertility-evaluation-of-infertile-women-a-committee-opinion-2026">ASRM fertility evaluation</a></div></div>';
+
+function localizeUi(root,lang){
+ if(!root||!lang||lang==='en')return;
+ const maps={
+ mr:{
+ 'Pathway:':'आरोग्य प्रवास:','Diet:':'आहारपद्धती:','Clinical nutrition focus':'पोषणविषयक मार्गदर्शन','Practical portion guide':'आहाराचे प्रमाण समजून घ्या','Day ':'दिवस ',
+ 'The meal framework adapts to the selected health journey. General education only; individualise with your treating team.':'निवडलेल्या आरोग्यविषयक गरजेनुसार हा आहार आराखडा दिला आहे. हे सर्वसाधारण मार्गदर्शन आहे; वैयक्तिक बदलांसाठी उपचारपथकाचा सल्ला घ्या.',
+ 'Portions and meal frequency must be individualised for pregnancy stage, body size, activity, appetite, glucose results and medical history. This tool does not invent calorie, protein or carbohydrate prescriptions.':'गर्भधारणेचा टप्पा, शरीरयष्टी, हालचाल, भूक, रक्तशर्करा आणि वैद्यकीय इतिहासानुसार आहाराचे प्रमाण व जेवणाची वेळ ठरवावी. हे साधन कॅलरी, प्रथिने किंवा कर्बोदकांचे वैयक्तिक प्रमाण ठरवत नाही.',
+ 'This is not a GDM carbohydrate prescription or a pregnancy weight-gain target.':'हा GDM साठी कर्बोदकांचा ठरावीक आहार किंवा गर्भावस्थेतील वजनवाढीचे लक्ष्य नाही.',
+ 'Last 7 days — meal check-ins':'मागील ७ दिवस — आहार नोंदी','Self-reported check-ins are not a measure of nutritional adequacy.':'स्वतः नोंदवलेल्या आहाराच्या नोंदींवरून पोषणपुरेपण ठरत नाही.',
+ 'mark meals completed. Saved locally.':'पूर्ण केलेल्या जेवणांवर खूण करा. नोंदी या उपकरणावर जतन होतात.',
+ 'Date/time':'दिनांक/वेळ','Meal/time':'जेवणाची वेळ','Reading mg/dL':'रक्तशर्करा (mg/dL)','Note':'नोंद','Personal target low':'वैयक्तिक लक्ष्य — किमान','Personal target high':'वैयक्तिक लक्ष्य — कमाल','Save reading':'नोंद जतन करा',
+ 'No readings logged on this device.':'या उपकरणावर अद्याप कोणतीही नोंद नाही.','Clear local logs':'या उपकरणावरील नोंदी पुसून टाका','Clinical boundaries':'वैद्यकीय मर्यादा','General education and self-tracking only—not diagnosis or a personalised prescription.':'हे केवळ सर्वसाधारण माहिती व स्वतःच्या नोंदींसाठी आहे; निदान किंवा वैयक्तिक उपचारयोजना नाही.',
+ 'Seasonal vegetables and leafy greens • whole fruits • dal, chana, rajma and pulses • rice, wheat and millets • nuts/seeds if safe • pasteurised milk/curd or fortified alternatives • eggs/fish/chicken if chosen • iodised salt. Adjust quantity to individual needs.':'हंगामी भाज्या व पालेभाज्या • संपूर्ण फळे • डाळी, हरभरे, राजमा व कडधान्ये • तांदूळ, गहू व भरड धान्ये • सुरक्षित असल्यास सुकामेवा व बिया • पाश्चराइज्ड दूध-दही किंवा पोषकद्रव्ये मिसळलेले पर्याय • निवडीनुसार अंडी/मासे/चिकन • आयोडीनयुक्त मीठ. प्रमाण वैयक्तिक गरजेनुसार ठरवा.',
+ 'Paneer → tofu or well-cooked pulses.':'पनीरऐवजी टोफू किंवा पूर्ण शिजवलेली कडधान्ये वापरू शकता.',
+ 'Sweet drinks / juice → water or unsweetened drinks; GDM patients follow their prescribed plan.':'गोड पेये/रसाऐवजी पाणी किंवा साखर नसलेली पेये घ्या; GDM असल्यास दिलेल्या आहारयोजनेचे पालन करा.',
+ 'Refined snack → roasted chana, plain makhana or whole fruit.':'मैद्याच्या/प्रक्रिया केलेल्या खाऊऐवजी भाजलेले चणे, साधे मखाणे किंवा संपूर्ण फळ निवडा.',
+ 'Rotate rice, wheat, jowar, bajra and ragi to suit preference and tolerance.':'आवड व सहनशीलतेनुसार तांदूळ, गहू, ज्वारी, बाजरी आणि नाचणी यांची अदलाबदल करा.'
+ },
+ hi:{
+ 'Pathway:':'स्वास्थ्य यात्रा:','Diet:':'आहार:','Clinical nutrition focus':'पोषण संबंधी मार्गदर्शन','Practical portion guide':'भोजन की मात्रा का व्यावहारिक मार्गदर्शन','Day ':'दिन ',
+ 'The meal framework adapts to the selected health journey. General education only; individualise with your treating team.':'यह भोजन योजना चुनी गई स्वास्थ्य आवश्यकता के अनुसार है। यह सामान्य जानकारी है; व्यक्तिगत बदलाव के लिए अपनी उपचार टीम से सलाह लें।',
+ 'Portions and meal frequency must be individualised for pregnancy stage, body size, activity, appetite, glucose results and medical history. This tool does not invent calorie, protein or carbohydrate prescriptions.':'भोजन की मात्रा और समय गर्भावस्था के चरण, शरीर, गतिविधि, भूख, रक्त शर्करा और चिकित्सा इतिहास के अनुसार तय होने चाहिए। यह साधन कैलोरी, प्रोटीन या कार्बोहाइड्रेट की व्यक्तिगत मात्रा निर्धारित नहीं करता।',
+ 'This is not a GDM carbohydrate prescription or a pregnancy weight-gain target.':'यह GDM के लिए कार्बोहाइड्रेट की निर्धारित योजना या गर्भावस्था में वजन बढ़ाने का लक्ष्य नहीं है।',
+ 'Last 7 days — meal check-ins':'पिछले ७ दिन — भोजन की दैनिक प्रविष्टियां','Self-reported check-ins are not a measure of nutritional adequacy.':'स्वयं दर्ज की गई प्रविष्टियां पोषण की पर्याप्तता का माप नहीं हैं।',
+ 'mark meals completed. Saved locally.':'पूरे किए गए भोजन पर निशान लगाएं। प्रविष्टियां इसी डिवाइस पर सुरक्षित रहती हैं।',
+ 'Date/time':'तारीख/समय','Meal/time':'भोजन का समय','Reading mg/dL':'रीडिंग mg/dL','Note':'टिप्पणी','Personal target low':'व्यक्तिगत लक्ष्य — न्यूनतम','Personal target high':'व्यक्तिगत लक्ष्य — अधिकतम','Save reading':'रीडिंग सुरक्षित करें',
+ 'No readings logged on this device.':'इस डिवाइस पर अभी कोई रीडिंग दर्ज नहीं है।','Clear local logs':'इस डिवाइस की प्रविष्टियां मिटाएं','Clinical boundaries':'चिकित्सकीय सीमाएं','General education and self-tracking only—not diagnosis or a personalised prescription.':'यह केवल सामान्य जानकारी और स्वयं की प्रविष्टियों के लिए है; निदान या व्यक्तिगत उपचार योजना नहीं है।',
+ 'Seasonal vegetables and leafy greens • whole fruits • dal, chana, rajma and pulses • rice, wheat and millets • nuts/seeds if safe • pasteurised milk/curd or fortified alternatives • eggs/fish/chicken if chosen • iodised salt. Adjust quantity to individual needs.':'मौसमी सब्जियां और हरी पत्तेदार सब्जियां • साबुत फल • दाल, चना, राजमा और फलियां • चावल, गेहूं और मोटे अनाज • सुरक्षित होने पर मेवे और बीज • पाश्चुरीकृत दूध-दही या पोषक तत्वों से युक्त विकल्प • इच्छानुसार अंडे/मछली/चिकन • आयोडीन युक्त नमक। मात्रा अपनी जरूरत के अनुसार रखें।',
+ 'Paneer → tofu or well-cooked pulses.':'पनीर की जगह टोफू या अच्छी तरह पकी दालें लें।',
+ 'Sweet drinks / juice → water or unsweetened drinks; GDM patients follow their prescribed plan.':'मीठे पेय/जूस की जगह पानी या बिना चीनी के पेय लें; GDM में दी गई आहार योजना का पालन करें।',
+ 'Refined snack → roasted chana, plain makhana or whole fruit.':'मैदे वाले नाश्ते की जगह भुना चना, सादा मखाना या साबुत फल लें।',
+ 'Rotate rice, wheat, jowar, bajra and ragi to suit preference and tolerance.':'अपनी पसंद और सहनशीलता के अनुसार चावल, गेहूं, ज्वार, बाजरा और रागी बदल-बदलकर लें।'
+ }};
+ const map=maps[lang]||{};
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(node=>{let value=node.nodeValue.trim();if(!value)return;if(map[value])node.nodeValue=node.nodeValue.replace(value,map[value]);});
+}
+
+
+ localizeUi(root,lang);
 }
 window.m2RenderSelfGuide=render;
 window.m2GetShareText=()=>{const q=p(),ds=menuFor(g()),path=paths[g()]||paths.pregnancy;let out='MEDITRUE 360 — '+path[0]+'\n'+path[1]+'\n';if(allergy())out+='\nMEAL PLAN WITHHELD: allergy entered ('+allergy()+'). Clinician/dietitian must verify every ingredient and cross-contact before a safe menu is issued.\n';else{out+='\n7-DAY INDIAN MEAL FRAMEWORK\n';ds.forEach((d,i)=>{out+='\nDay '+(i+1)+':\n';['Breakfast','Snack','Lunch','Evening snack','Dinner'].forEach((n,j)=>{out+=n+': '+food(d[j])+'\n'})})}out+='\n\nPORTION GUIDE\n'+(portionGuidance[(typeof state!=='undefined'&&state.diet&&state.diet.lang)||'en']||portionGuidance.en)+'\n\nSHOPPING BASICS\nSeasonal vegetables and leafy greens; whole fruit; pulses; grains/millets; safe protein choices; nuts/seeds if safe; pasteurised dairy or fortified alternatives; iodised salt.\n\nSAFETY\n'+alerts().map(x=>'• '+x).join('\n')+'\n\nGeneral education only, not a personalised prescription. Follow your treating specialist. Do not change medicines, insulin or supplements.';return out};

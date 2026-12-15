@@ -198,10 +198,19 @@ window.generateDietHandoutPng=function(){
  const a=document.createElement('a');a.href=canvas.toDataURL('image/png');a.download='Meditrue360-'+g()+'-patient-guide.png';document.body.appendChild(a);a.click();a.remove();
 };
 
+function syncClinicalConditionVisibility(){
+ const box=document.getElementById('diet-condition-selector');
+ if(!box)return;
+ const goal=(typeof state!=='undefined'&&state.diet&&state.diet.journey&&state.diet.journey.goal)||'preconception';
+ const notRelevant=['male-fertility','ivf','menstrual','postpartum','general-gyn'];
+ box.hidden=notRelevant.includes(goal);
+ box.setAttribute('aria-hidden',String(box.hidden));
+}
+syncClinicalConditionVisibility();
 const old=window.renderDietPortal;if(old)window.renderDietPortal=function(){old();render()};
 const sc=window.setDietCond;if(sc)window.setDietCond=function(cond){if(typeof state!=='undefined'&&state.diet){if(state.diet.journey)state.diet.journey.goal=cond;state.diet.cond=cond}sc(cond);render()};
 const sp=window.setDietPref;if(sp)window.setDietPref=function(pref){if(typeof state!=='undefined'&&state.diet){if(state.diet.journey)state.diet.journey.diet=pref;state.diet.pref=pref}sp(pref);render()};
-const up=window.updateDietJourney;if(up)window.updateDietJourney=function(a,b){up(a,b);if(typeof state!=='undefined'&&state.diet){if(a==='goal'&&['anemia','gdm','pcos','pregnancy'].includes(b))state.diet.cond=b;if(a==='diet')state.diet.pref=b}render()};
+const up=window.updateDietJourney;if(up)window.updateDietJourney=function(a,b){up(a,b);if(typeof state!=='undefined'&&state.diet){if(a==='goal'&&['anemia','gdm','pcos','pregnancy'].includes(b))state.diet.cond=b;if(a==='diet')state.diet.pref=b}syncClinicalConditionVisibility();render()};
 const uf=window.updateDietJourneyFlag;if(uf)window.updateDietJourneyFlag=function(a,b){uf(a,b);render()};
 const cl=window.clearDietJourney;if(cl)window.clearDietJourney=function(){cl();render()};
 document.addEventListener('DOMContentLoaded',render);

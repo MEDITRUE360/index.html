@@ -1672,7 +1672,7 @@
       let msg='General food education only. This guide does not diagnose, prescribe treatment or replace your treating doctor.';
       if(special) msg='CLINICIAN REVIEW NEEDED: Your selected journey or answers may need an individual plan from your OB/GYN, fertility specialist or diabetes team. Do not change medicines, insulin, supplements or prescribed treatment based on this guide.';
       if(flags.vomiting||flags.kidney||flags.eating||flags.multiple||flags.medication||flags.gdm||p.goal==='gdm') msg+=' Discuss your food plan with your clinician before following a condition-specific diet. If you cannot keep fluids down, feel faint or acutely unwell, seek prompt medical assessment.';
-      if(p.allergy&&p.allergy.trim()) msg+=' Allergy/intolerance noted: '+p.allergy.trim()+'. Check labels and cross-contact; this prototype does not yet automatically filter every meal for allergens.';
+      if(p.allergy&&p.allergy.trim()) msg+=' Allergy/intolerance noted: '+p.allergy.trim()+'. The seven-day menu is withheld until ingredients and cross-contact can be reviewed safely by your clinician/dietitian.';
       if(p.person==='male'||p.goal==='male-fertility') msg+=' Nutrition is supportive only and cannot diagnose or treat male infertility; follow the specialist’s evaluation plan for both partners.';
       box.textContent=msg; box.className='mt-4 rounded-2xl border p-3.5 text-xs '+(special?'border-amber-300 bg-amber-50 text-amber-950':'border-sky-200 bg-sky-50 text-sky-950');
     }

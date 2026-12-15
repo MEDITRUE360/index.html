@@ -1613,7 +1613,7 @@
     }
     function clearDietJourney() {
       state.diet.journey={person:'female',goal:'preconception',age:'',diet:'veg',heightCm:'',weightKg:'',week:'',allergy:'',flags:{}};
-      ['person','goal','age','diet','height','weight','week','allergy'].forEach(k=>{const e=document.getElementById('diet-journey-'+k);if(e)e.value=({person:'female',goal:'preconception',diet:'veg'}[k]||'');});
+      ['person','goal','age','diet','height','weight','week','allergy','prePregWeightKg','activityLevel'].forEach(k=>{const e=document.getElementById('diet-journey-'+k);if(e)e.value=({person:'female',goal:'preconception',diet:'veg',activityLevel:'sedentary'}[k]||'');});
       document.querySelectorAll('#diet-portal input[type=checkbox]').forEach(e=>e.checked=false); renderDietJourneySafety(); const guide=document.getElementById('m2-self-guide'); if(guide) guide.remove(); m2RenderSelfGuide();
     }
     function renderDietJourneySafety() {

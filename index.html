@@ -1836,7 +1836,34 @@
           </div>
         </div>
       `;
+      m2RenderSelfGuide();
     }
+
+
+    // MODULE 02 patient-facing Indian nutrition framework (education, not prescription).
+    const M2_WEEK = [
+      ['Day 1','Vegetable poha with peas + curd/fortified soy curd','Guava or orange','2 phulka + dal + seasonal sabzi + salad','Roasted chana','Vegetable khichdi with extra dal + cooked vegetables'],
+      ['Day 2','Moong dal chilla with paneer/tofu','Apple or pear','Jowar/bajra bhakri + well-cooked matki usal + bhaji','Unsalted makhana','Rice (moderate serving) + sambar + vegetable poriyal'],
+      ['Day 3','Vegetable upma with peas','Whole fruit','2 phulka + well-cooked chana/rajma + leafy vegetable','Roasted chana','Dalia vegetable pulao + dal or tofu'],
+      ['Day 4','Idli + sambar with extra vegetables','Citrus fruit or guava','Rice/millet + dal + bhindi/beans + curd','Unsweetened yoghurt/soy yoghurt','2 phulka + mixed vegetable curry + paneer/tofu/dal'],
+      ['Day 5','Besan vegetable cheela + curd/soy curd','Whole fruit','2 phulka + masoor dal + methi/palak sabzi','Roasted chana','Vegetable oats/dalia khichdi + dal or tofu'],
+      ['Day 6','Vegetable thalipeeth + curd/soy curd','Seasonal whole fruit','Jowar bhakri + pithla/dal + cooked vegetables','Unsalted nuts or makhana','Vegetable pulao + raita/soy curd + dal'],
+      ['Day 7','Ragi dosa + sambar','Whole fruit','2 phulka + kala chana/dal + seasonal bhaji','Chaas/fortified unsweetened soy drink','Moong dal khichdi + cooked vegetables + curd/soy curd']
+    ];
+    function m2DietLabel(){const p=state.diet.journey||{};return ({preconception:'Preconception',pregnancy:'Pregnancy',gdm:'GDM support',pcos:'PCOS / PCOD / PMOS',ivf:'IVF / ICSI support','male-fertility':'Male fertility support',menstrual:'Menstrual health',postpartum:'Postpartum / breastfeeding','general-gyn':'General gynaecology support'})[p.goal||'preconception']||'Women’s health nutrition';}
+    function m2Food(meal,p){let x=meal;const d=p.diet||'veg';if(d==='vegan')x=x.replace(/curd|yoghurt|raita|chaas|paneer/gi,'fortified unsweetened soy alternative / tofu');if(d==='egg')x+=' (fully cooked egg can be an alternative if preferred)';if(d==='nonveg')x+=' (fully cooked egg, fish or chicken may replace part of the dal/tofu)';return x;}
+    function m2Safety(p){const f=p.flags||{},a=[];if(p.goal==='gdm'||f.gdm||f.medication)a.push('GDM / glucose-lowering medicine: obtain an individual carbohydrate distribution and glucose-target plan from your diabetes-in-pregnancy team. Never reduce or stop insulin/medicines; monitor glucose as prescribed.');if(f.multiple)a.push('Twin/multiple pregnancy needs individual antenatal nutrition and weight-gain review.');if(f.kidney)a.push('Kidney, liver or significant heart condition: do not use generic protein, potassium, sodium or fluid targets; obtain an individual clinical plan.');if(f.eating)a.push('Eating disorder or major unintentional weight change needs specialist-led, non-restrictive nutrition care.');if(f.vomiting)a.push('Unable to keep fluids down, fainting, very low urine, severe pain or feeling acutely unwell needs prompt medical assessment.');if(p.allergy&&p.allergy.trim())a.push('Allergy/intolerance entered ('+p.allergy.trim()+'): this tool cannot guarantee allergen exclusion or prevent cross-contact. Check every ingredient and preparation before eating; seek clinician/dietitian review for a safe alternative.');if(p.goal==='ivf')a.push('During ovarian stimulation, egg retrieval or embryo transfer, follow the fertility clinic’s specific food, medicine and procedure instructions.');if(p.goal==='male-fertility'||p.person==='male'||p.person==='couple')a.push('Fertility care should assess both partners where applicable. Food choices support general health but do not treat sperm or ovulation disorders.');if(['pregnancy','gdm','postpartum'].includes(p.goal))a.push('Continue prescribed iron–folic acid, calcium, vitamin D or other supplements exactly as directed. This planner does not prescribe supplement doses.');return a;}
+    function m2RenderSelfGuide(){const host=document.getElementById('diet-chart-container');if(!host||document.getElementById('m2-self-guide'))return;const p=state.diet.journey||{person:'female',goal:'preconception',diet:'veg',flags:{}};const alerts=m2Safety(p);const bmi=Number(p.heightCm)>0&&Number(p.weightKg)>0?(Number(p.weightKg)/Math.pow(Number(p.heightCm)/100,2)).toFixed(1):'Not entered';const days=M2_WEEK.map(day=>'<article class="rounded-2xl border border-slate-200 bg-white p-3"><b class="block text-xs text-teal-800 mb-2">'+day[0]+'</b>'+['Breakfast','Mid-morning fruit','Lunch','Evening snack','Dinner'].map((n,i)=>'<p class="text-xs text-slate-700 mb-1"><b>'+n+':</b> '+m2Food(day[i+1],p)+'</p>').join('')+'</article>').join('');host.insertAdjacentHTML('beforeend',`
+      <section id="m2-self-guide" class="border-t-4 border-teal-600 bg-slate-50 p-4 sm:p-6 space-y-4">
+      <div><p class="text-[10px] font-extrabold uppercase tracking-widest text-teal-700">Meditrue 360 • Patient self-guided planner</p><h3 class="text-lg font-extrabold text-slate-900">Your 7-day Indian food framework</h3><p class="text-xs text-slate-600">Journey: <b>${m2DietLabel()}</b> • Diet: <b>${p.diet||'veg'}</b> • BMI (if entered): <b>${bmi}</b></p></div>
+      <div class="rounded-2xl border bg-white p-3"><b class="text-sm">Balanced main-meal guide</b><p class="text-xs text-slate-700 mt-1">As a visual starting point, aim for about half the plate as non-starchy vegetables, one quarter protein foods (dal, beans, curd, tofu, paneer, egg, fish or chicken) and one quarter cereal/millet. This is not a prescribed portion or calorie target; pregnancy, GDM, underweight and medical conditions need individual adjustment.</p></div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${days}</div>
+      <div class="rounded-2xl border bg-white p-3"><b class="text-sm">Weekly shopping list</b><p class="text-xs text-slate-700 mt-1">Seasonal vegetables and leafy greens • whole fruits • dal, chana, rajma and pulses • whole grains/millets • nuts/seeds • milk/curd or fortified unsweetened alternatives • eggs/fish/chicken if chosen • iodised salt. Wash produce and use safe water.</p></div>
+      <div class="rounded-2xl border ${alerts.length?'border-amber-300 bg-amber-50':'border-sky-200 bg-sky-50'} p-3"><b class="text-sm">${alerts.length?'Personal safety alerts':'Food safety reminders'}</b><ul class="list-disc pl-5 mt-2 space-y-1 text-xs text-slate-800">${(alerts.length?alerts:['During pregnancy avoid unpasteurised dairy and raw/undercooked eggs, meat and seafood; choose thoroughly cooked foods. Avoid alcohol and tobacco. Follow your clinician’s advice on fish choices and supplements.']).map(x=>'<li>'+x+'</li>').join('')}</ul></div>
+      <div class="rounded-2xl bg-slate-900 text-white p-3"><b class="text-sm">Clinical limits</b><p class="text-xs text-slate-200 mt-1">This is a general Indian meal framework, not an individual prescription. It does not calculate calorie/protein/micronutrient needs, diagnose or treat infertility, or control GDM on its own. Do not start, stop or change medicines or supplements. High-risk pregnancy, GDM, IVF treatment and significant medical conditions need the treating specialist’s plan.</p></div>
+      <p class="text-[10px] text-slate-500">Evidence foundation: ICMR–NIN Dietary Guidelines for Indians (2024). Specialist protocols take priority. Food examples must be checked against personal allergies and restrictions.</p>
+      </section>`);}
+    function m2GetShareText(){const p=state.diet.journey||{};return 'PATIENT SELF-GUIDED INDIAN FOOD FRAMEWORK\\nJourney: '+m2DietLabel()+'\\nDiet pattern: '+(p.diet||'veg')+'\\n7-day plan and shopping list are available in the Meditrue 360 patient guide. General education only; follow your treating specialist and do not change medicines or supplements.';}
 
     // Unified Optional Stamp Prompt for CME Card & Diet Exports
     function requestDietExport(type) {
@@ -1905,7 +1932,7 @@
       const mealLines = d.slots.map((slot, i) => `• *${slot} (${SLOT_TIMES[i]}):* ${d.meals[i]}`).join('\n');
       const dosLines = d.dos.map(item => `${item.ok ? '✓' : '✕'} ${item.text}`).join('\n');
 
-      const text = `${headerLine}🥗 *${d.title}*\n_(${d.badgeLine})_\n\n${mealLines}\n\n*${d.dosTitle}:*\n${dosLines}\n\n_${d.disclaimer}_\nPowered by Meditrue 360™`;
+      const text = `${headerLine}🥗 *${d.title}*\n_(${d.badgeLine})_\n\n${mealLines}\n\n*${d.dosTitle}:*\n${dosLines}\n\n_${d.disclaimer}_\nPowered by Meditrue 360™\n\n${m2GetShareText()}`;
 
       if (navigator.share) {
         navigator.share({ text }).catch(() => {

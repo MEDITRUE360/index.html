@@ -290,6 +290,7 @@ function localizeUi(root,lang){
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
  nodes.forEach(node=>{let value=node.nodeValue.trim();if(!value)return;if(map[value])node.nodeValue=node.nodeValue.replace(value,map[value]);});
+ root.querySelectorAll('[placeholder],[title],[aria-label]').forEach(el=>['placeholder','title','aria-label'].forEach(attr=>{const value=el.getAttribute(attr);if(value&&map[value])el.setAttribute(attr,map[value]);}));
 }
 
 

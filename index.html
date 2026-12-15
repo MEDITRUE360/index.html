@@ -209,7 +209,7 @@
 
       <!-- Sequential Modules 02, 03, 04 -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <!-- MODULE 02 (LIVE & ACTIVE): Multilingual OB/GYN Diet Portal -->
+        <!-- MODULE 02 (LIVE & ACTIVE): Women’s Health & Fertility Nutrition Studio -->
         <div class="bg-white rounded-2xl border-2 border-emerald-500/75 p-5 flex flex-col justify-between live-card-glow relative overflow-hidden">
           <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-500 via-teal-500 to-amber-400"></div>
           <div>
@@ -600,12 +600,35 @@
           Multilingual OB/GYN Diet Portal
         </h1>
         <p class="text-xs sm:text-sm text-slate-300 mt-1">
-          Clinic-Branded Patient Handouts • Authentic Indian &amp; Maharashtrian Nutrition
+          Self-guided patient nutrition education • Pregnancy • Gynaecology • PCOS • IVF • Male &amp; Female Fertility
         </p>
       </div>
     </header>
 
     <main class="max-w-4xl w-full mx-auto px-4 sm:px-6 -mt-5 pb-12 flex-1 relative z-20">
+<section class="bg-white rounded-3xl shadow-md border border-teal-200 p-4 sm:p-5 mb-5" aria-labelledby="patient-journey-title">
+<div class="mb-4"><p class="text-[10px] font-extrabold uppercase tracking-wider text-teal-700">Patient self-guided journey</p><h2 id="patient-journey-title" class="text-lg font-extrabold text-slate-900">Your Women’s Health &amp; Fertility Nutrition Guide</h2><p class="text-xs text-slate-600 mt-1">For women and men navigating pregnancy, gynaecology, IVF and fertility care.</p></div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<label class="text-xs font-bold">Who is this for?<select id="diet-journey-person" onchange="updateDietJourney('person',this.value)" class="mt-1 w-full rounded-xl border p-3 text-sm"><option value="female">Woman / female partner</option><option value="male">Man / male partner</option><option value="couple">Couple / both partners</option></select></label>
+<label class="text-xs font-bold">Health journey<select id="diet-journey-goal" onchange="updateDietJourney('goal',this.value)" class="mt-1 w-full rounded-xl border p-3 text-sm"><option value="preconception">Preconception / trying to conceive</option><option value="pregnancy">Pregnancy</option><option value="gdm">Gestational diabetes (GDM)</option><option value="pcos">PCOS / PCOD / PMOS</option><option value="ivf">IVF / ICSI / fertility treatment</option><option value="male-fertility">Male fertility / sperm health</option><option value="menstrual">Menstrual / hormonal health</option><option value="postpartum">Postpartum / breastfeeding</option><option value="general-gyn">General gynaecology-related nutrition</option></select></label>
+<label class="text-xs font-bold">Age (years)<input id="diet-journey-age" type="number" min="14" max="90" placeholder="e.g. 29" oninput="updateDietJourney('age',this.value)" class="mt-1 w-full rounded-xl border p-3 text-sm"/></label>
+<label class="text-xs font-bold">Diet pattern<select id="diet-journey-diet" onchange="updateDietJourney('diet',this.value)" class="mt-1 w-full rounded-xl border p-3 text-sm"><option value="veg">Vegetarian</option><option value="egg">Vegetarian + eggs</option><option value="nonveg">Includes meat / fish</option><option value="vegan">Vegan</option></select></label>
+<label class="text-xs font-bold">Height (cm)<input id="diet-journey-height" type="number" min="100" max="230" placeholder="e.g. 160" oninput="updateDietJourney('heightCm',this.value)" class="mt-1 w-full rounded-xl border p-3 text-sm"/></label>
+<label class="text-xs font-bold">Current weight (kg)<input id="diet-journey-weight" type="number" min="25" max="300" step="0.1" placeholder="e.g. 62" oninput="updateDietJourney('weightKg',this.value)" class="mt-1 w-full rounded-xl border p-3 text-sm"/></label>
+<label class="text-xs font-bold">Pregnancy week, if applicable<input id="diet-journey-week" type="number" min="1" max="42" placeholder="Leave blank if not pregnant" oninput="updateDietJourney('week',this.value)" class="mt-1 w-full rounded-xl border p-3 text-sm"/></label>
+<label class="text-xs font-bold">Food allergy / intolerance<input id="diet-journey-allergy" type="text" maxlength="180" placeholder="e.g. peanut, lactose, gluten" oninput="updateDietJourney('allergy',this.value)" class="mt-1 w-full rounded-xl border p-3 text-sm"/></label>
+</div>
+<p class="text-xs font-extrabold mt-4 mb-2">Select any that apply:</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+<label class="rounded-xl bg-slate-50 p-2"><input type="checkbox" onchange="updateDietJourneyFlag('gdm',this.checked)"/> GDM / diabetes / raised glucose</label>
+<label class="rounded-xl bg-slate-50 p-2"><input type="checkbox" onchange="updateDietJourneyFlag('medication',this.checked)"/> Insulin or glucose-lowering medicines</label>
+<label class="rounded-xl bg-slate-50 p-2"><input type="checkbox" onchange="updateDietJourneyFlag('multiple',this.checked)"/> Twin / multiple pregnancy</label>
+<label class="rounded-xl bg-slate-50 p-2"><input type="checkbox" onchange="updateDietJourneyFlag('kidney',this.checked)"/> Kidney, liver or significant heart condition</label>
+<label class="rounded-xl bg-slate-50 p-2"><input type="checkbox" onchange="updateDietJourneyFlag('eating',this.checked)"/> Eating disorder / major unintentional weight change</label>
+<label class="rounded-xl bg-slate-50 p-2"><input type="checkbox" onchange="updateDietJourneyFlag('vomiting',this.checked)"/> Severe vomiting / unable to keep fluids down</label>
+</div>
+<div id="diet-journey-safety" aria-live="polite" class="mt-4 rounded-2xl border border-sky-200 bg-sky-50 p-3.5 text-xs text-sky-950">General food education only. This guide does not diagnose, prescribe treatment or replace your treating doctor.</div>
+<div class="flex justify-between items-center mt-3"><p class="text-[10px] text-slate-500">Answers remain in this browser session; not sent to Meditrue servers.</p><button type="button" onclick="clearDietJourney()" class="text-xs font-bold underline">Clear my answers</button></div>
+</section>
       <!-- Sleek Tactile Segmented Selector Studio -->
       <div class="bg-white rounded-3xl shadow-md border border-slate-200/90 p-4 sm:p-5 mb-5 space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1628,6 +1651,32 @@
 
     // ==================== MODULE 02: LUXURY HANDOUT STUDIO LOGIC ====================
     // Patient assessment helpers are isolated to Module 02.
+    // Patient self-guided journey profile — Module 02 only; session memory, no server transmission.
+    function updateDietJourney(field,value) {
+      if (!state.diet.journey) state.diet.journey={person:'female',goal:'preconception',age:'',diet:'veg',heightCm:'',weightKg:'',week:'',allergy:'',flags:{}};
+      state.diet.journey[field]=value; renderDietJourneySafety();
+    }
+    function updateDietJourneyFlag(flag,checked) {
+      if (!state.diet.journey) state.diet.journey={person:'female',goal:'preconception',age:'',diet:'veg',heightCm:'',weightKg:'',week:'',allergy:'',flags:{}};
+      state.diet.journey.flags[flag]=checked; renderDietJourneySafety();
+    }
+    function clearDietJourney() {
+      state.diet.journey={person:'female',goal:'preconception',age:'',diet:'veg',heightCm:'',weightKg:'',week:'',allergy:'',flags:{}};
+      ['person','goal','age','diet','height','weight','week','allergy'].forEach(k=>{const e=document.getElementById('diet-journey-'+k);if(e)e.value=({person:'female',goal:'preconception',diet:'veg'}[k]||'');});
+      document.querySelectorAll('#diet-portal input[type=checkbox]').forEach(e=>e.checked=false); renderDietJourneySafety();
+    }
+    function renderDietJourneySafety() {
+      const box=document.getElementById('diet-journey-safety'); if(!box)return;
+      const p=state.diet.journey||{}, flags=p.flags||{};
+      const special=Object.keys(flags).some(k=>flags[k])||['gdm','ivf','pregnancy','postpartum'].includes(p.goal);
+      let msg='General food education only. This guide does not diagnose, prescribe treatment or replace your treating doctor.';
+      if(special) msg='CLINICIAN REVIEW NEEDED: Your selected journey or answers may need an individual plan from your OB/GYN, fertility specialist or diabetes team. Do not change medicines, insulin, supplements or prescribed treatment based on this guide.';
+      if(flags.vomiting||flags.kidney||flags.eating||flags.multiple||flags.medication||flags.gdm||p.goal==='gdm') msg+=' Discuss your food plan with your clinician before following a condition-specific diet. If you cannot keep fluids down, feel faint or acutely unwell, seek prompt medical assessment.';
+      if(p.allergy&&p.allergy.trim()) msg+=' Allergy/intolerance noted: '+p.allergy.trim()+'. Check labels and cross-contact; this prototype does not yet automatically filter every meal for allergens.';
+      if(p.person==='male'||p.goal==='male-fertility') msg+=' Nutrition is supportive only and cannot diagnose or treat male infertility; follow the specialist’s evaluation plan for both partners.';
+      box.textContent=msg; box.className='mt-4 rounded-2xl border p-3.5 text-xs '+(special?'border-amber-300 bg-amber-50 text-amber-950':'border-sky-200 bg-sky-50 text-sky-950');
+    }
+
     function updateDietPatientProfile(field, value) {
       if (!state.diet.patient) state.diet.patient = { age: '', heightCm: '', prePregWeightKg: '', gestationalWeek: '' };
       state.diet.patient[field] = value;
@@ -1727,7 +1776,7 @@
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
               <div class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-amber-300/90 mb-0.5">
-                CLINICAL NUTRITION PRESCRIPTION
+                PATIENT NUTRITION GUIDE • FOR CLINICIAN REVIEW
               </div>
               <div class="text-base sm:text-lg font-extrabold text-white leading-snug">${docName}</div>
               <div class="text-xs text-slate-300 mt-0.5">${docClinic}</div>

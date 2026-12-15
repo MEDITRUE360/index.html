@@ -661,36 +661,6 @@
           </div>
         </div>
 
-      <!-- MODULE 02 ONLY: Patient context & pregnancy assessment -->
-      <section class="bg-white rounded-3xl shadow-sm border border-slate-200 p-4 sm:p-5 mb-5" aria-labelledby="diet-patient-title">
-        <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
-          <div>
-            <p class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-teal-700">Patient context</p>
-            <h2 id="diet-patient-title" class="text-base font-extrabold text-slate-900">Personalise the nutrition handout</h2>
-            <p class="text-xs text-slate-500 mt-1">Optional inputs. Used for on-screen context only; not stored or sent.</p>
-          </div>
-          <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Doctor review required</span>
-        </div>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <label class="text-xs font-bold text-slate-700">Age (years)
-            <input id="diet-patient-age" type="number" min="12" max="60" inputmode="numeric" placeholder="e.g. 28" oninput="updateDietPatientProfile('age', this.value)" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-medium outline-none focus:border-teal-600" />
-          </label>
-          <label class="text-xs font-bold text-slate-700">Height (cm)
-            <input id="diet-patient-height" type="number" min="100" max="220" inputmode="decimal" placeholder="e.g. 158" oninput="updateDietPatientProfile('heightCm', this.value)" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-medium outline-none focus:border-teal-600" />
-          </label>
-          <label class="text-xs font-bold text-slate-700">Pre-pregnancy weight (kg)
-            <input id="diet-patient-weight" type="number" min="25" max="250" step="0.1" inputmode="decimal" placeholder="e.g. 58" oninput="updateDietPatientProfile('prePregWeightKg', this.value)" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-medium outline-none focus:border-teal-600" />
-          </label>
-          <label class="text-xs font-bold text-slate-700">Gestational week
-            <input id="diet-patient-week" type="number" min="1" max="42" inputmode="numeric" placeholder="1–42" oninput="updateDietPatientProfile('gestationalWeek', this.value)" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-medium outline-none focus:border-teal-600" />
-          </label>
-        </div>
-        <div id="diet-patient-assessment" aria-live="polite" class="mt-3 rounded-2xl bg-slate-50 border border-slate-200 px-3.5 py-3 text-xs text-slate-600">
-          Add height and pre-pregnancy weight to view a BMI calculation. Add gestational week for trimester context.
-        </div>
-        <p class="text-[10px] text-slate-500 leading-relaxed mt-2">BMI is calculated from pre-pregnancy weight and height for context only. It is not a diagnosis or a substitute for antenatal assessment. Individual energy, protein and weight-gain goals must be set by the treating clinician.</p>
-      </section>
-
       <!-- LIVE "CLINIC LETTERHEAD" PREVIEW CARD -->
       <div id="diet-chart-container" class="letterhead-paper rounded-3xl overflow-hidden mb-5"></div>
 

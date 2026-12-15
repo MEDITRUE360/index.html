@@ -1654,16 +1654,16 @@
     // Patient self-guided journey profile — Module 02 only; session memory, no server transmission.
     function updateDietJourney(field,value) {
       if (!state.diet.journey) state.diet.journey={person:'female',goal:'preconception',age:'',diet:'veg',heightCm:'',weightKg:'',week:'',allergy:'',flags:{}};
-      state.diet.journey[field]=value; renderDietJourneySafety();
+      state.diet.journey[field]=value; renderDietJourneySafety(); const guide=document.getElementById('m2-self-guide'); if(guide) guide.remove(); m2RenderSelfGuide();
     }
     function updateDietJourneyFlag(flag,checked) {
       if (!state.diet.journey) state.diet.journey={person:'female',goal:'preconception',age:'',diet:'veg',heightCm:'',weightKg:'',week:'',allergy:'',flags:{}};
-      state.diet.journey.flags[flag]=checked; renderDietJourneySafety();
+      state.diet.journey.flags[flag]=checked; renderDietJourneySafety(); const guide=document.getElementById('m2-self-guide'); if(guide) guide.remove(); m2RenderSelfGuide();
     }
     function clearDietJourney() {
       state.diet.journey={person:'female',goal:'preconception',age:'',diet:'veg',heightCm:'',weightKg:'',week:'',allergy:'',flags:{}};
       ['person','goal','age','diet','height','weight','week','allergy'].forEach(k=>{const e=document.getElementById('diet-journey-'+k);if(e)e.value=({person:'female',goal:'preconception',diet:'veg'}[k]||'');});
-      document.querySelectorAll('#diet-portal input[type=checkbox]').forEach(e=>e.checked=false); renderDietJourneySafety();
+      document.querySelectorAll('#diet-portal input[type=checkbox]').forEach(e=>e.checked=false); renderDietJourneySafety(); const guide=document.getElementById('m2-self-guide'); if(guide) guide.remove(); m2RenderSelfGuide();
     }
     function renderDietJourneySafety() {
       const box=document.getElementById('diet-journey-safety'); if(!box)return;

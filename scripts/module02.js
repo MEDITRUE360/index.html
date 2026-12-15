@@ -122,8 +122,8 @@ const pregnancyMealOptions={
 };
 function pregnancyMenu(q){
  const week=Number(q&&q.week);if(!Number.isInteger(week)||week<1||week>42)return base;
- const stage=week<=13?'t1':week<=27?'t2':'t3',opts=pregnancyMealOptions[stage],cycle=(week-1)%4;
- return Array.from({length:7},(_,day)=>Array.from({length:5},(_,slot)=>opts[slot][(cycle+day+slot*2)%opts[slot].length]));
+ const stage=week<=13?'t1':week<=27?'t2':'t3',opts=pregnancyMealOptions[stage],cycle=week-1,rotation=Math.floor(cycle/7);
+ return Array.from({length:7},(_,day)=>Array.from({length:5},(_,slot)=>opts[slot][(cycle+day+slot*2+rotation*(slot+1))%opts[slot].length]));
 }
 const menuFor=(goal,q)=>goal==='pregnancy'?pregnancyMenu(q):goal==='gdm'?gdm:(pathwayMenus[goal]||base);
 const portionGuidance={

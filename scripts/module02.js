@@ -509,3 +509,84 @@ const uf=window.updateDietJourneyFlag;if(uf)window.updateDietJourneyFlag=functio
 const cl=window.clearDietJourney;if(cl)window.clearDietJourney=function(){cl();render()};
 document.addEventListener('DOMContentLoaded',render);
 })();
+
+// ==================== PREGNANCY CARE UPGRADE — MODULE 02 ONLY ====================
+// Additive enhancement: does not alter Module 01 / Clinical Evidence Desk.
+(function(){
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ const lang=()=>((typeof state!=='undefined'&&state.diet&&state.diet.lang)||'en');
+ const copy={
+ en:{
+  title:'Pregnancy Nutrition Care — clinician review',
+  intro:'Build a practical Indian-food plan around this patient’s pregnancy stage, food pattern and symptoms. Review and approve before sharing.',
+  region:'Food culture / region',regionHint:'e.g. Maharashtrian, North Indian, South Indian',
+  symptoms:'Current food-related concerns',nausea:'Nausea / vomiting',acidity:'Acidity / heartburn',constipation:'Constipation',lowAppetite:'Low appetite / food aversions',none:'None selected',
+  notes:'Doctor / dietitian notes',notesHint:'Foods preferred, avoided, tolerance, clinical instructions',
+  stage:'Pregnancy stage',missing:'Enter completed pregnancy week and additional days (0–6) above to identify the stage accurately.',
+  first:'First trimester',second:'Second trimester',third:'Third trimester',
+  advice:'Personalisation points',p1:'Use familiar, affordable local foods and rotate grains, pulses, vegetables, fruits and safe protein sources.',p2:'Adapt meal size and timing to appetite, nausea, reflux and tolerance; small, frequent meals may be easier for some patients.',p3:'Do not prescribe fixed calories, protein, carbohydrate, water or weight-gain targets from this tool. Individualise using clinical assessment and current guidance.',
+  safety:'Clinical safety check',safetyText:'Check allergies, food safety, medical conditions, medicines, supplements, glucose results and obstetric restrictions. GDM, multiple pregnancy, kidney/liver disease, severe anaemia, persistent vomiting or poor weight gain require an individual clinician-led plan.',
+  review:'Doctor approval',reviewText:'This is a draft nutrition aid, not a prescription. The treating obstetrician / qualified dietitian must review the patient’s assessment and plan before it is issued.',
+  print:'Print reviewed plan',status:'Review status',pending:'Pending clinician review',approved:'Clinician reviewed (mark only after actual review)',
+  saved:'This review marker is for the current browser session only; it is not an electronic signature or a medical record.'
+ },
+ mr:{
+  title:'गर्भावस्था पोषण काळजी — डॉक्टरांची तपासणी',
+  intro:'गर्भावस्थेचा टप्पा, आहारपद्धती आणि लक्षणे लक्षात घेऊन भारतीय पदार्थांवर आधारित आहार आराखडा तयार करा. रुग्णाला देण्यापूर्वी तपासून मान्यता द्या.',
+  region:'प्रादेशिक / घरगुती आहारपद्धती',regionHint:'उदा. महाराष्ट्रीयन, उत्तर भारतीय, दक्षिण भारतीय',
+  symptoms:'सध्या जाणवणाऱ्या आहाराशी संबंधित तक्रारी',nausea:'मळमळ / उलट्या',acidity:'आम्लपित्त / छातीत जळजळ',constipation:'बद्धकोष्ठता',lowAppetite:'भूक कमी / काही पदार्थ न आवडणे',none:'काहीही निवडलेले नाही',
+  notes:'डॉक्टर / आहारतज्ज्ञ यांच्या नोंदी',notesHint:'आवडीचे पदार्थ, टाळायचे पदार्थ, सहनशीलता आणि वैद्यकीय सूचना',
+  stage:'गर्भावस्थेचा टप्पा',missing:'टप्पा अचूक ठरवण्यासाठी वरील ठिकाणी पूर्ण गर्भावस्थेचे आठवडे आणि अतिरिक्त दिवस (०–६) भरा.',
+  first:'पहिली तिमाही',second:'दुसरी तिमाही',third:'तिसरी तिमाही',
+  advice:'वैयक्तिक आहारासाठी महत्त्वाचे मुद्दे',p1:'परिचित आणि परवडणारे स्थानिक पदार्थ वापरा. धान्ये, कडधान्ये, भाज्या, फळे आणि सुरक्षित प्रथिनयुक्त पदार्थ यांत विविधता ठेवा.',p2:'भूक, मळमळ, आम्लपित्त आणि सहनशीलतेनुसार जेवणाचे प्रमाण व वेळ ठरवा. काही रुग्णांना थोडे-थोडे आणि वारंवार खाणे सोयीचे ठरू शकते.',p3:'या साधनावरून ठरावीक कॅलरी, प्रथिने, कर्बोदके, पाणी किंवा वजनवाढीचे लक्ष्य देऊ नका. वैद्यकीय तपासणी आणि अद्ययावत मार्गदर्शक तत्त्वांनुसार वैयक्तिक नियोजन करा.',
+  safety:'वैद्यकीय सुरक्षितता तपासणी',safetyText:'ॲलर्जी, अन्नसुरक्षा, आजार, औषधे, पूरक आहार, रक्तशर्करा आणि प्रसूतीविषयक निर्बंध तपासा. GDM, जुळी गर्भधारणा, मूत्रपिंड/यकृताचे आजार, तीव्र रक्तक्षय, सतत उलट्या किंवा अपेक्षेपेक्षा कमी वजनवाढ असल्यास डॉक्टरांच्या देखरेखीतील स्वतंत्र आराखडा आवश्यक आहे.',
+  review:'डॉक्टरांची मान्यता',reviewText:'हा प्राथमिक आहार सहाय्यक आराखडा आहे; वैद्यकीय चिठ्ठी नाही. रुग्णाला देण्यापूर्वी उपचार करणाऱ्या स्त्रीरोगतज्ज्ञांनी किंवा पात्र आहारतज्ज्ञांनी तपासणी करावी.',
+  print:'तपासलेला आराखडा प्रिंट करा',status:'तपासणीची स्थिती',pending:'डॉक्टरांची तपासणी बाकी',approved:'डॉक्टरांनी तपासले (प्रत्यक्ष तपासणीनंतरच निवडा)',
+  saved:'ही तपासणी खूण केवळ सध्याच्या ब्राउझर सत्रासाठी आहे; ती इलेक्ट्रॉनिक स्वाक्षरी किंवा वैद्यकीय नोंद नाही.'
+ },
+ hi:{
+  title:'गर्भावस्था पोषण देखभाल — चिकित्सक की समीक्षा',
+  intro:'गर्भावस्था के चरण, भोजन की आदतों और लक्षणों के अनुसार भारतीय खाद्य पदार्थों पर आधारित योजना बनाएं। रोगी को देने से पहले इसकी समीक्षा और स्वीकृति करें।',
+  region:'क्षेत्रीय / घरेलू भोजन शैली',regionHint:'जैसे महाराष्ट्रीयन, उत्तर भारतीय, दक्षिण भारतीय',
+  symptoms:'भोजन से जुड़ी वर्तमान परेशानियां',nausea:'जी मिचलाना / उल्टी',acidity:'एसिडिटी / सीने में जलन',constipation:'कब्ज',lowAppetite:'भूख कम / कुछ खाद्य पदार्थ पसंद न होना',none:'कुछ भी नहीं चुना गया',
+  notes:'डॉक्टर / आहार विशेषज्ञ की टिप्पणियां',notesHint:'पसंदीदा भोजन, परहेज, सहनशीलता और चिकित्सकीय निर्देश',
+  stage:'गर्भावस्था का चरण',missing:'सही चरण जानने के लिए ऊपर पूरे गर्भावस्था सप्ताह और अतिरिक्त दिन (०–६) भरें।',
+  first:'पहली तिमाही',second:'दूसरी तिमाही',third:'तीसरी तिमाही',
+  advice:'व्यक्तिगत भोजन योजना के मुख्य बिंदु',p1:'परिचित और किफायती स्थानीय भोजन चुनें। अनाज, दालें, सब्जियां, फल और सुरक्षित प्रोटीन स्रोतों में विविधता रखें।',p2:'भूख, जी मिचलाने, एसिडिटी और सहनशीलता के अनुसार भोजन की मात्रा और समय तय करें। कुछ रोगियों को थोड़ी-थोड़ी मात्रा में बार-बार खाना सुविधाजनक हो सकता है।',p3:'इस साधन से निश्चित कैलोरी, प्रोटीन, कार्बोहाइड्रेट, पानी या वजन बढ़ने के लक्ष्य निर्धारित न करें। चिकित्सकीय आकलन और वर्तमान दिशानिर्देशों के अनुसार व्यक्तिगत योजना बनाएं।',
+  safety:'चिकित्सकीय सुरक्षा जांच',safetyText:'एलर्जी, खाद्य सुरक्षा, बीमारियां, दवाएं, सप्लीमेंट, ग्लूकोज परिणाम और प्रसूति संबंधी प्रतिबंध जांचें। GDM, जुड़वां गर्भावस्था, गुर्दे/जिगर की बीमारी, गंभीर एनीमिया, लगातार उल्टी या अपेक्षा से कम वजन बढ़ने पर चिकित्सक की देखरेख में अलग योजना जरूरी है।',
+  review:'डॉक्टर की स्वीकृति',reviewText:'यह प्रारंभिक पोषण सहायता है, चिकित्सकीय पर्चा नहीं। रोगी को देने से पहले उपचार करने वाले स्त्रीरोग विशेषज्ञ या योग्य आहार विशेषज्ञ इसकी समीक्षा करें।',
+  print:'समीक्षित योजना प्रिंट करें',status:'समीक्षा की स्थिति',pending:'डॉक्टर की समीक्षा बाकी',approved:'डॉक्टर ने समीक्षा की (वास्तविक समीक्षा के बाद ही चुनें)',
+  saved:'यह समीक्षा चिह्न केवल वर्तमान ब्राउज़र सत्र के लिए है; यह इलेक्ट्रॉनिक हस्ताक्षर या मेडिकल रिकॉर्ड नहीं है।'
+ }
+ };
+ let approved=false;
+ function esc(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ function draw(){
+  const root=$('m2-pro-tools'); if(!root||$('m2-pregnancy-care'))return;
+  if(typeof state==='undefined'||!state.diet||!state.diet.journey||state.diet.journey.goal!=='pregnancy')return;
+  const t=copy[lang()]||copy.en, q=state.diet.journey, w=Number(q.week), d=Number(q.weekDays);
+  const valid=Number.isInteger(w)&&w>=1&&w<=42&&Number.isInteger(d)&&d>=0&&d<=6;
+  const stage=!valid?t.missing:(w<=13?t.first:w<=27?t.second:t.third);
+  const el=document.createElement('section');el.id='m2-pregnancy-care';el.className='rounded-2xl border-2 border-teal-200 bg-white p-4 space-y-3';
+  el.innerHTML='<div><p class="text-[10px] font-extrabold uppercase tracking-wider text-teal-700">MEDITRUE 360 • MODULE 02</p><h3 class="text-base font-extrabold">'+t.title+'</h3><p class="text-xs text-slate-600 mt-1">'+t.intro+'</p></div>'+
+   '<div class="rounded-xl bg-teal-50 p-3"><b class="text-xs">'+t.stage+': </b><span class="text-xs">'+esc(stage)+'</span>'+(valid?'<p class="text-[11px] mt-1">'+w+' weeks + '+d+' days</p>':'')+'</div>'+
+   '<label class="block text-xs font-bold">'+t.region+'<input id="m2-preg-region" maxlength="100" placeholder="'+t.regionHint+'" class="mt-1 block w-full rounded-lg border p-2 text-sm"></label>'+
+   '<fieldset><legend class="text-xs font-bold mb-2">'+t.symptoms+'</legend><div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">'+[['nausea',t.nausea],['acidity',t.acidity],['constipation',t.constipation],['lowAppetite',t.lowAppetite]].map(x=>'<label class="rounded-lg bg-slate-50 p-2"><input type="checkbox" class="m2-preg-symptom" value="'+x[0]+'"> '+x[1]+'</label>').join('')+'</div></fieldset>'+
+   '<label class="block text-xs font-bold">'+t.notes+'<textarea id="m2-preg-notes" maxlength="700" rows="3" placeholder="'+t.notesHint+'" class="mt-1 block w-full rounded-lg border p-2 text-sm"></textarea></label>'+
+   '<div class="rounded-xl bg-slate-50 p-3"><b class="text-xs">'+t.advice+'</b><ul class="list-disc pl-5 mt-2 space-y-1 text-xs"><li>'+t.p1+'</li><li>'+t.p2+'</li><li>'+t.p3+'</li></ul></div>'+
+   '<div class="rounded-xl border border-amber-200 bg-amber-50 p-3"><b class="text-xs">'+t.safety+'</b><p class="text-xs mt-1">'+t.safetyText+'</p></div>'+
+   '<div class="rounded-xl border border-slate-200 p-3"><b class="text-xs">'+t.review+'</b><p class="text-xs mt-1">'+t.reviewText+'</p><label class="flex items-start gap-2 mt-2 text-xs"><input id="m2-preg-approved" type="checkbox" class="mt-0.5"> '+t.approved+'</label><p id="m2-preg-status" class="text-[11px] font-bold mt-2">'+t.status+': '+t.pending+'</p><p class="text-[10px] text-slate-500 mt-1">'+t.saved+'</p></div>'+
+   '<button type="button" id="m2-preg-print" class="rounded-xl bg-slate-900 text-white px-4 py-2 text-xs font-bold">'+t.print+'</button>';
+  root.appendChild(el);
+  $('m2-preg-approved').addEventListener('change',e=>{approved=e.target.checked;$('m2-preg-status').textContent=t.status+': '+(approved?t.approved:t.pending);});
+  $('m2-preg-print').addEventListener('click',()=>{if(!valid){alert(t.missing);return;}window.print();});
+ }
+ function refresh(){const old=$('m2-pregnancy-care');if(old)old.remove();draw();}
+ const oldRender=window.m2RenderSelfGuide;
+ if(typeof oldRender==='function')window.m2RenderSelfGuide=function(){oldRender();refresh();};
+ document.addEventListener('DOMContentLoaded',()=>{refresh();});
+ const host=$('diet-chart-container');
+ if(host&&typeof MutationObserver!=='undefined'){new MutationObserver(()=>{if(!$('m2-pregnancy-care'))draw();}).observe(host,{childList:true,subtree:true});}
+ window.addEventListener('load',refresh);
+})();

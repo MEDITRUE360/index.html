@@ -518,7 +518,7 @@ document.addEventListener('DOMContentLoaded',render);
  const lang=()=>((typeof state!=='undefined'&&state.diet&&state.diet.lang)||'en');
  const copy={
  en:{
-  title:'Pregnancy Nutrition Care — clinician review',
+  title:'Pregnancy Nutrition Care — clinician review',weeks:'weeks',days:'days',
   intro:'Build a practical Indian-food plan around this patient’s pregnancy stage, food pattern and symptoms. Review and approve before sharing.',
   region:'Food culture / region',regionHint:'e.g. Maharashtrian, North Indian, South Indian',
   symptoms:'Current food-related concerns',nausea:'Nausea / vomiting',acidity:'Acidity / heartburn',constipation:'Constipation',lowAppetite:'Low appetite / food aversions',none:'None selected',
@@ -532,7 +532,7 @@ document.addEventListener('DOMContentLoaded',render);
   saved:'This review marker is for the current browser session only; it is not an electronic signature or a medical record.'
  },
  mr:{
-  title:'गर्भावस्था पोषण काळजी — डॉक्टरांची तपासणी',
+  title:'गर्भावस्था पोषण काळजी — डॉक्टरांची तपासणी',weeks:'आठवडे',days:'दिवस',
   intro:'गर्भावस्थेचा टप्पा, आहारपद्धती आणि लक्षणे लक्षात घेऊन भारतीय पदार्थांवर आधारित आहार आराखडा तयार करा. रुग्णाला देण्यापूर्वी तपासून मान्यता द्या.',
   region:'प्रादेशिक / घरगुती आहारपद्धती',regionHint:'उदा. महाराष्ट्रीयन, उत्तर भारतीय, दक्षिण भारतीय',
   symptoms:'सध्या जाणवणाऱ्या आहाराशी संबंधित तक्रारी',nausea:'मळमळ / उलट्या',acidity:'आम्लपित्त / छातीत जळजळ',constipation:'बद्धकोष्ठता',lowAppetite:'भूक कमी / काही पदार्थ न आवडणे',none:'काहीही निवडलेले नाही',
@@ -546,7 +546,7 @@ document.addEventListener('DOMContentLoaded',render);
   saved:'ही तपासणी खूण केवळ सध्याच्या ब्राउझर सत्रासाठी आहे; ती इलेक्ट्रॉनिक स्वाक्षरी किंवा वैद्यकीय नोंद नाही.'
  },
  hi:{
-  title:'गर्भावस्था पोषण देखभाल — चिकित्सक की समीक्षा',
+  title:'गर्भावस्था पोषण देखभाल — चिकित्सक की समीक्षा',weeks:'सप्ताह',days:'दिन',
   intro:'गर्भावस्था के चरण, भोजन की आदतों और लक्षणों के अनुसार भारतीय खाद्य पदार्थों पर आधारित योजना बनाएं। रोगी को देने से पहले इसकी समीक्षा और स्वीकृति करें।',
   region:'क्षेत्रीय / घरेलू भोजन शैली',regionHint:'जैसे महाराष्ट्रीयन, उत्तर भारतीय, दक्षिण भारतीय',
   symptoms:'भोजन से जुड़ी वर्तमान परेशानियां',nausea:'जी मिचलाना / उल्टी',acidity:'एसिडिटी / सीने में जलन',constipation:'कब्ज',lowAppetite:'भूख कम / कुछ खाद्य पदार्थ पसंद न होना',none:'कुछ भी नहीं चुना गया',
@@ -563,14 +563,14 @@ document.addEventListener('DOMContentLoaded',render);
  let approved=false;
  function esc(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
  function draw(){
-  const root=$('m2-pro-tools'); if(!root||$('m2-pregnancy-care'))return;
+  const root=$('m2-self-guide'); if(!root||$('m2-pregnancy-care'))return;
   if(typeof state==='undefined'||!state.diet||!state.diet.journey||state.diet.journey.goal!=='pregnancy')return;
   const t=copy[lang()]||copy.en, q=state.diet.journey, w=Number(q.week), d=Number(q.weekDays);
   const valid=Number.isInteger(w)&&w>=1&&w<=42&&Number.isInteger(d)&&d>=0&&d<=6;
   const stage=!valid?t.missing:(w<=13?t.first:w<=27?t.second:t.third);
   const el=document.createElement('section');el.id='m2-pregnancy-care';el.className='rounded-2xl border-2 border-teal-200 bg-white p-4 space-y-3';
   el.innerHTML='<div><p class="text-[10px] font-extrabold uppercase tracking-wider text-teal-700">MEDITRUE 360 • MODULE 02</p><h3 class="text-base font-extrabold">'+t.title+'</h3><p class="text-xs text-slate-600 mt-1">'+t.intro+'</p></div>'+
-   '<div class="rounded-xl bg-teal-50 p-3"><b class="text-xs">'+t.stage+': </b><span class="text-xs">'+esc(stage)+'</span>'+(valid?'<p class="text-[11px] mt-1">'+w+' weeks + '+d+' days</p>':'')+'</div>'+
+   '<div class="rounded-xl bg-teal-50 p-3"><b class="text-xs">'+t.stage+': </b><span class="text-xs">'+esc(stage)+'</span>'+(valid?'<p class="text-[11px] mt-1">'+w+' '+t.weeks+' + '+d+' '+t.days+'</p>':'')+'</div>'+
    '<label class="block text-xs font-bold">'+t.region+'<input id="m2-preg-region" maxlength="100" placeholder="'+t.regionHint+'" class="mt-1 block w-full rounded-lg border p-2 text-sm"></label>'+
    '<fieldset><legend class="text-xs font-bold mb-2">'+t.symptoms+'</legend><div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">'+[['nausea',t.nausea],['acidity',t.acidity],['constipation',t.constipation],['lowAppetite',t.lowAppetite]].map(x=>'<label class="rounded-lg bg-slate-50 p-2"><input type="checkbox" class="m2-preg-symptom" value="'+x[0]+'"> '+x[1]+'</label>').join('')+'</div></fieldset>'+
    '<label class="block text-xs font-bold">'+t.notes+'<textarea id="m2-preg-notes" maxlength="700" rows="3" placeholder="'+t.notesHint+'" class="mt-1 block w-full rounded-lg border p-2 text-sm"></textarea></label>'+

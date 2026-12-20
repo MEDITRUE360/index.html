@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T20:57:22.303Z",
+  "updatedAt": "2026-12-20T21:19:09.930Z",
   "count": 200,
   "trials": [
     {
@@ -1182,7 +1182,7 @@
     },
     {
       "uid": "PMC13791218",
-      "year": "2026",
+      "year": "2027",
       "level": "Level 1B • Global Registry Trial",
       "hasResults": true,
       "title": "External validation of the fullPIERS model for predicting adverse maternal outcomes among Swedish women with preeclampsia.",
@@ -1192,7 +1192,7 @@
       "badges": [
         "WHO ICTRP Sync",
         "Published",
-        "2026"
+        "2027"
       ],
       "outcomeHighlight": "Introduction Preeclampsia affects 3%-4% of all pregnancies in the Nordic countries. It is a leading cause of maternal morbidity and mortality. Using risk stratification for women diagnosed with preeclampsia could potentially reduce adverse ",
       "abstractExcerpt": "Introduction Preeclampsia affects 3%-4% of all pregnancies in the Nordic countries. It is a leading cause of maternal morbidity and mortality. Using risk stratification for women diagnosed with preeclampsia could potentially reduce adverse maternal outcomes. The fullPIERS model is a clinical prediction tool that has not been validated in the Nordic countries. We therefore aimed to externally validate the fullPIERS model among Swedish women with preeclampsia. Material and methods Data were obtained from two Swedish prospective cohort studies. Predictor variables were assessed within 24 h of inclusion. Outcomes were assessed at 48 h and 7 days after inclusion. The performance of the fullPIERS model was evaluated by discrimination using the area under the receiver operating characteristic curve (AUC) and by risk stratification at prespecified risk cutoffs. Analyses were conducted with and without hematological outcomes (blood transfusion or severe thrombocytopenia). Results In total, 617 women were enrolled between May 2019 and March 2025. Adverse maternal outcomes occurred in 34 (5.5%) women within 48 h and 68 (11.0%) within 7 days. The fullPIERS model demonstrated modest discrimination for predicting adverse maternal outcomes within 48 h (AUC 0.64; 95% confidence interval [CI] 0.54, 0.74) and within 7 days (AUC 0.64; 95% CI: 0.57, 0.71). When analyses were restricted to nonhematological outcomes (n = 14 for 48 h and 19 for 7 days), the AUC was 0.79 (95% CI: 0.68, 0.89) within 48 h and 0.78 (95% CI: 0.69, 0.87) within 7 days. At a low-risk threshold of Conclusions Overall, the fullPIERS model demonstrated poor clinical utility in identifying low-risk and high-risk individuals for adverse maternal outcomes among Swedish women with preeclampsia. When hematological outcomes were excluded, the model improved its ability to identify women without adverse maternal outcomes. The model may have clinical utility facilitating physicians in identifying those who could be managed with a lower level of surveillance.",

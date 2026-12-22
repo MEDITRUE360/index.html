@@ -8,6 +8,11 @@ on:
 permissions:
   contents: write
 
+# Serialize scheduled/manual runs so the ReBEC token is never used concurrently.
+concurrency:
+  group: meditrue360-registry-sync
+  cancel-in-progress: false
+
 jobs:
   sync:
     runs-on: ubuntu-latest
@@ -35,7 +40,7 @@ jobs:
 
             // 1. Europe PMC Indexed WHO ICTRP National Registries (CTRI, ChiCTR, ANZCTR, ISRCTN, EUCTR, jRCT, IRCT, PACTR, ReBEC)
             const pmcQuery = "(pregnancy OR PCOS OR IVF OR infertility OR preeclampsia OR endometriosis OR anemia OR lactoferrin OR myo-inositol) AND (CTRI OR ChiCTR OR ACTRN OR ISRCTN OR EUCTR OR jRCT OR KCT OR IRCT OR PACTR OR ReBEC OR DRKS)";
-            const pmcUrl = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(pmcQuery)}&resultType=core&sort=FIRST_PDATE_D%20desc&pageSize=100&format=json`;
+            const pmcUrl = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(pmcQuery)}&resultType=core&sort=FIRST_PDATE_D%20desc&pageSize=100&format=json&synonym=true`;
             const pmcData = await fetchJson(pmcUrl);
             for (const art of (pmcData?.resultList?.result || [])) {
               const uid = art.pmcid || `PMID-${art.pmid || art.id}`;
@@ -87,10 +92,26 @@ jobs:
               });
             }
 
+            // Preserve previously indexed records so a limited nightly query does not
+            // erase older registry entries that were collected in earlier runs.
+            try {
+              const previous = JSON.parse(fs.readFileSync("data/global_trials.json", "utf8"));
+              for (const item of (previous.trials || [])) {
+                if (item?.uid && !seen.has(item.uid)) { seen.add(item.uid); trials.push(item); }
+              }
+            } catch {}
             fs.writeFileSync("data/global_trials.json", JSON.stringify({ updatedAt: new Date().toISOString(), count: trials.length, trials }, null, 2));
             console.log(`Synced ${trials.length} worldwide OB/GYN & IVF trials.`);
           })();
           '
+
+      - name: Sync permitted ReBEC registry metadata
+        env:
+          REBEC_API_TOKEN: ${{ secrets.REBEC_API_TOKEN }}
+        run: python scripts/sync_rebec.py
+
+      - name: Sync permitted ISRCTN registry metadata
+        run: python scripts/sync_isrctn.py
 
       - name: Commit updated worldwide trial feed
         run: |

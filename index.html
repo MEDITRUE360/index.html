@@ -1425,7 +1425,19 @@
     };
 
     function normalizeEvidenceTerm(value) {
-      return String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().replace(/\\s+/g, " ");
+      return String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
+    }
+    function expandClinicalSynonyms(raw) {
+      if (!raw) return "";
+      let expanded = raw;
+      const lower = raw.trim().toLowerCase();
+      if (CLINICAL_SYNONYMS[lower]) return CLINICAL_SYNONYMS[lower];
+      Object.keys(CLINICAL_SYNONYMS).forEach(abbr => {
+        if (abbr.includes(" ")) return;
+        const pattern = new RegExp("\\b" + abbr + "\\b", "gi");
+        if (pattern.test(expanded)) expanded = expanded.replace(pattern, CLINICAL_SYNONYMS[abbr]);
+      });
+      return expanded;
     }
     function matchedIngredientAliases(raw) {
       const q = normalizeEvidenceTerm(raw), matches = [];

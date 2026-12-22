@@ -3,7 +3,7 @@ name: Validate Trial Portal Changes
 on:
   push:
     branches:
-      - feature/universal-reproductive-trial-search
+      - main
   pull_request:
     branches:
       - main
@@ -25,4 +25,4 @@ jobs:
       - name: Parse inline portal JavaScript
         run: node scripts/validate_inline_js.cjs
       - name: Compile registry sync scripts
-        run: python -m py_compile scripts/sync_rebec.py scripts/sync_isrctn.py
+        run: python -m py_compile scripts/sync_public_sources.py scripts/sync_rebec.py scripts/sync_isrctn.py

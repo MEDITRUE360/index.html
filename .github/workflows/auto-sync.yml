@@ -1,6 +1,9 @@
 name: Sync Worldwide OB/GYN & IVF Trials
 
 on:
+  push:
+    branches:
+      - main
   schedule:
     - cron: '30 20 * * *' # Runs nightly at 2:00 AM IST
   workflow_dispatch:
@@ -19,6 +22,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Validate registry collector scripts
+        run: python -m py_compile scripts/sync_public_sources.py scripts/sync_rebec.py scripts/sync_isrctn.py
 
       - name: Collect paginated reproductive trials and publications
         run: python scripts/sync_public_sources.py

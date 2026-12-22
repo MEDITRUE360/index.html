@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Validate registry collector scripts
         run: python -m py_compile scripts/sync_public_sources.py scripts/sync_rebec.py scripts/sync_isrctn.py

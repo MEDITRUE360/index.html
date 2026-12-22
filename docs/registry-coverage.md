@@ -16,8 +16,8 @@ This file distinguishes live search services from registry feeds and registry na
 
 | Registry | Connection | Notes |
 |---|---|---|
-| ReBEC (Brazil) | Direct authenticated XML feed | Uses the existing `REBEC_API_TOKEN` GitHub secret. One XML request per token per 60 seconds; workflow is serialized and makes one XML request. No credential is stored in source code. |
-| ISRCTN | Direct public query API | One low-volume sequential nightly query; selected metadata and original ISRCTN record links are retained. |
+| ReBEC (Brazil) | Configured direct authenticated XML feed (first post-merge run must verify the XML schema) | Uses the existing `REBEC_API_TOKEN` GitHub secret. One XML request per token per 60 seconds; workflow is serialized and makes one XML request. No credential is stored in source code. |
+| ISRCTN | Configured direct public query API (first post-merge run must verify the returned XML schema) | One low-volume sequential nightly query; selected metadata and original ISRCTN record links are retained. |
 
 The nightly feed contains metadata, not necessarily trial results. A registered study is not labelled as having posted results unless the source record explicitly contains results content.
 

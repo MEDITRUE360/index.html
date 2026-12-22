@@ -1,0 +1,28 @@
+name: Validate Trial Portal Changes
+
+on:
+  push:
+    branches:
+      - feature/universal-reproductive-trial-search
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Parse inline portal JavaScript
+        run: node scripts/validate_inline_js.cjs
+      - name: Compile registry sync scripts
+        run: python -m py_compile scripts/sync_rebec.py scripts/sync_isrctn.py

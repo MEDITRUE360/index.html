@@ -35,3 +35,16 @@ The nightly feed contains metadata, not necessarily trial results. A registered 
 - Search results are restricted to the reproductive-health scope. A trial may be missed if its record contains no detectable reproductive-health context.
 - The source-status panel reports which live APIs responded to a particular search. It is not a global registry count and does not imply every national registry was queried.
 - Source availability, API terms, rate limits and permission must be respected. No scraping or bypassing access restrictions is used.
+
+## Expanded nightly collection (22 December 2026)
+
+The nightly collector now runs multiple reproductive-health condition and intervention searches instead of a single 100-record query.
+
+- ClinicalTrials.gov: paginates using the API's `nextPageToken`, with a maximum of five pages per query and up to 1,000 records per page. The collector runs separate searches for pregnancy, infertility, PCOS, endometriosis, obstetric complications, IVF/ICSI, embryo transfer, male-factor fertility and selected ingredient/intervention terms.
+- Europe PMC: paginates using `nextCursorMark`, with a maximum of five pages per query and up to 1,000 records per page. Synonym expansion is enabled. It separately searches reproductive conditions and selected ingredients/compounds.
+- Live doctor search: page sizes have been increased for the connected live sources (Europe PMC 100; ClinicalTrials.gov 100; OpenAlex 50) to return more relevant records in one search response.
+- Existing records are retained and merged by source identifier. The feed is sorted by year and identifier.
+- Europe PMC publications are labelled as published research records, not as registry entries, and are not automatically labelled as having trial results.
+- ClinicalTrials.gov posted-results status is taken from the API's explicit `hasResults` flag.
+
+This increases recall and the number of records collected; it does not guarantee every global trial, every spelling of every compound, or direct coverage of every national registry. A five-page cap is intentional to keep nightly API use bounded. The next run must be inspected for actual counts, duplicates, source mix, and parser correctness before calling the expansion verified.

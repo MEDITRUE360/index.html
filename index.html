@@ -2648,7 +2648,7 @@
 
       if ((state.sourceTab === 'ALL' || state.sourceTab === 'PUBMED') && !phaseVal) {
         let oaFilters = [];
-        if (oaTitleTerm) oaFilters.push(`title.search:${oaTitleTerm}`);
+        // OpenAlex search spans titles and abstracts; do not restrict to the user's literal spelling.
         if (regionVal && COUNTRY_TO_ISO[regionVal]) oaFilters.push(`authorships.countries:${COUNTRY_TO_ISO[regionVal]}`);
         if (yearVal === '2026') oaFilters.push('publication_year:2026');
         else if (yearVal === '2025') oaFilters.push('publication_year:2025-2026');

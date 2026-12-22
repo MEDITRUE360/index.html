@@ -8,6 +8,11 @@ on:
 permissions:
   contents: write
 
+# Serialize scheduled/manual runs so the ReBEC token is never used concurrently.
+concurrency:
+  group: meditrue360-registry-sync
+  cancel-in-progress: false
+
 jobs:
   sync:
     runs-on: ubuntu-latest
@@ -91,6 +96,14 @@ jobs:
             console.log(`Synced ${trials.length} worldwide OB/GYN & IVF trials.`);
           })();
           '
+
+      - name: Sync permitted ReBEC registry metadata
+        env:
+          REBEC_API_TOKEN: ${{ secrets.REBEC_API_TOKEN }}
+        run: python scripts/sync_rebec.py
+
+      - name: Sync permitted ISRCTN registry metadata
+        run: python scripts/sync_isrctn.py
 
       - name: Commit updated worldwide trial feed
         run: |

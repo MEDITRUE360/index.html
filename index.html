@@ -2623,7 +2623,7 @@
         if (yearVal === '2026') fullPmcQ += ' AND PUB_YEAR:2026';
         else if (yearVal === '2025') fullPmcQ += ' AND (PUB_YEAR:2025 OR PUB_YEAR:2026)';
         const sortMode = (activeBriefObj || rawInput || state.mode === 'pico') ? '' : '&sort=FIRST_PDATE_D%20desc';
-        const pmcUrl = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(fullPmcQ)}&resultType=core${sortMode}&pageSize=22&format=json`;
+        const pmcUrl = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(fullPmcQ)}&resultType=core${sortMode}&pageSize=100&format=json`;
         tasks.push(cleanFetch(pmcUrl, 8500).then(r => r.json()).then(d => { const m = mapPmcArticles(d.resultList?.result); pushProgressive(m); setSearchSourceStatus("Europe PMC","ok",m.length); return m; }).catch(() => { setSearchSourceStatus("Europe PMC","error"); return []; }));
       }
 
@@ -2635,7 +2635,7 @@
           (state.filters.results ? "&aggFilters=results:with" : "") +
           (phaseVal ? "&aggFilters=phase:" + phaseVal.replace(/PHASE/g,"").toLowerCase() : "");
         const urls = [
-          "https://clinicaltrials.gov/api/v2/studies?query.term=" + encodeURIComponent(ctTitleQuery) + "&pageSize=50" + filters,
+          "https://clinicaltrials.gov/api/v2/studies?query.term=" + encodeURIComponent(ctTitleQuery) + "&pageSize=100" + filters,
           "https://clinicaltrials.gov/api/v2/studies?query.intr=" + encodeURIComponent(ctFallbackIntr) + "&pageSize=50" + filters
         ];
         tasks.push(Promise.all(urls.map(url => cleanFetch(url,9000).then(r => r.json()).catch(() => null))).then(payloads => {
@@ -2653,7 +2653,7 @@
         if (yearVal === '2026') oaFilters.push('publication_year:2026');
         else if (yearVal === '2025') oaFilters.push('publication_year:2025-2026');
         const filterParam = oaFilters.length ? `&filter=${encodeURIComponent(oaFilters.join(','))}` : '';
-        const oaUrl = `https://api.openalex.org/works?search=${encodeURIComponent(oaSearchQuery)}${filterParam}&per-page=12`;
+        const oaUrl = `https://api.openalex.org/works?search=${encodeURIComponent(oaSearchQuery)}${filterParam}&per-page=50`;
         tasks.push(cleanFetch(oaUrl, 8000).then(r => r.json()).then(d => { const m = mapOpenAlexWorks(d.results); pushProgressive(m); setSearchSourceStatus("OpenAlex","ok",m.length); return m; }).catch(() => { setSearchSourceStatus("OpenAlex","error"); return []; }));
       }
 

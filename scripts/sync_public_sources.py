@@ -103,7 +103,7 @@ def get_ctg():
                     "uid": uid,
                     "year": (status.get("studyFirstPostDateStruct", {}).get("date") or status.get("studyFirstSubmitDate") or "")[:4],
                     "level": "Clinical trial registry record",
-                    "hasResults": bool(results),
+                    "hasResults": bool(study.get("hasResults")),
                     "title": title,
                     "journal": "ClinicalTrials.gov",
                     "authors": p.get("sponsorCollaboratorsModule", {}).get("leadSponsor", {}).get("name", "Registry record"),

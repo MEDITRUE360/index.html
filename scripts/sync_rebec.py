@@ -67,6 +67,8 @@ def parse_records(xml_bytes):
         condition = field_text(node, {"condition", "health_condition", "healthcondition", "condition_studied", "conditionstudied"})
         intervention = field_text(node, {"intervention_name", "interventionname", "intervention", "treatment"})
         status = field_text(node, {"overall_status", "overallstatus", "recruitment_status", "recruitmentstatus", "status"})
+        date_value = field_text(node, {"date_of_registration", "dateofregistration", "registration_date", "registrationdate", "date_assigned", "dateassigned", "study_start_date", "studystartdate"})
+        results_text = field_text(node, {"results_summary", "resultssummary", "study_results", "studyresults", "results", "primary_results", "primaryresults"})
         country = field_text(node, {"country", "recruitment_country", "recruitmentcountry"}) or "Brazil"
         text_blob = " ".join([title, summary, condition, intervention])
         if not OBGYN.search(text_blob):
@@ -76,12 +78,12 @@ def parse_records(xml_bytes):
             continue
         abstract = " ".join(x for x in [summary, "Condition: " + condition if condition else "", "Intervention: " + intervention if intervention else ""] if x)
         found[uid] = {
-            "uid": uid, "year": str(datetime.now(timezone.utc).year),
-            "level": "Registered Clinical Trial", "hasResults": False,
+            "uid": uid, "year": date_value[:4] if date_value[:4].isdigit() else "",
+            "level": "Registered Clinical Trial", "hasResults": bool(results_text),
             "title": title, "journal": "ReBEC (Brazil)", "authors": "Registry record",
             "country": country, "badges": [uid, status or "Registry record", "ReBEC / Brazil"],
-            "outcomeHighlight": summary[:240] or "Registered protocol; no results are inferred.",
-            "abstractExcerpt": abstract[:3000] or title,
+            "outcomeHighlight": (results_text or summary)[:240] or "Registered protocol; no results are inferred.",
+            "abstractExcerpt": " ".join(x for x in [abstract, "Results: " + results_text if results_text else ""] if x)[:3000] or title,
             "url": "https://ensaiosclinicos.gov.br/rg/" + uid,
             "source": "ReBEC (Brazil)",
         }

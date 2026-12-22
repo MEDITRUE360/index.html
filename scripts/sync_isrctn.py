@@ -45,17 +45,19 @@ def main():
         summary = text_for(node, {"study_objective", "studyobjective", "objective", "objectives", "condition", "condition_studied", "conditionstudied", "health_condition", "healthcondition"})
         intervention = text_for(node, {"intervention", "intervention_name", "interventionname", "treatment"})
         status = text_for(node, {"overall_status", "overallstatus", "recruitment_status", "recruitmentstatus", "status"})
+        date_value = text_for(node, {"date_registered", "dateregistered", "date_of_registration", "dateofregistration", "registration_date", "registrationdate", "date_assigned", "dateassigned"})
+        results_text = text_for(node, {"results_summary", "resultssummary", "results", "results_publication", "resultspublication"})
         combined = " ".join([title, summary, intervention])
         if not OBGYN.search(combined):
             continue
         uid = uid if uid.upper().startswith("ISRCTN") else "ISRCTN" + uid
         records[uid] = {
-            "uid": uid, "year": str(datetime.now(timezone.utc).year),
-            "level": "Registered Clinical Trial", "hasResults": False,
+            "uid": uid, "year": date_value[:4] if date_value[:4].isdigit() else "",
+            "level": "Registered Clinical Trial", "hasResults": bool(results_text),
             "title": title, "journal": "ISRCTN Registry", "authors": "Registry record",
             "country": "Global", "badges": [uid, status or "Registry record", "ISRCTN / Global"],
-            "outcomeHighlight": summary[:240] or "Registered protocol; no results are inferred.",
-            "abstractExcerpt": " ".join(x for x in [summary, "Intervention: " + intervention if intervention else ""] if x)[:3000] or title,
+            "outcomeHighlight": (results_text or summary)[:240] or "Registered protocol; no results are inferred.",
+            "abstractExcerpt": " ".join(x for x in [summary, "Intervention: " + intervention if intervention else "", "Results: " + results_text if results_text else ""] if x)[:3000] or title,
             "url": "https://www.isrctn.com/" + uid, "source": "ISRCTN Registry",
         }
     path = "data/global_trials.json"

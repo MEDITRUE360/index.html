@@ -303,7 +303,7 @@
             Upcoming
           </button>
           <button onclick="setSourceTab(this, 'WORLD_REG')" class="src-pill shrink-0 text-xs font-bold px-3.5 py-1.5 rounded-full bg-white/10 text-slate-200 border border-white/15 transition">
-            WHO ICTRP (18/18)
+            Registry-indexed records
           </button>
           <button onclick="showSavedItems()" class="src-pill shrink-0 text-xs font-bold px-3.5 py-1.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 transition">
             ★ Saved (<span id="saved-count">0</span>)
@@ -341,6 +341,7 @@
             Search
           </button>
         </div>
+        <div id="search-source-status" class="mb-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] text-slate-600" aria-live="polite">Source transparency: live search status will appear here after a search.</div>
 
         <div id="pico-search-box" class="hidden space-y-2.5 mb-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -1374,6 +1375,72 @@
       "iron": '(iron OR ferric OR ferrous OR lactoferrin)'
     };
 
+    // Curated reproductive-health ingredient dictionary: generic, chemical, brand,
+    // salt, abbreviation, spelling and selected probiotic strain aliases.
+    const INGREDIENT_SYNONYMS = {
+      "coenzyme q10":["coenzyme q10","coq10","co-q10","ubiquinone","ubiquinol","ubidecarenone"],
+      "pqq":["pqq","pyrroloquinoline quinone","methoxatin"],
+      "myo-inositol":["myo-inositol","myoinositol","inositol","myo inositol"],
+      "d-chiro-inositol":["d-chiro-inositol","d chiro inositol","dci"],
+      "l-arginine":["l-arginine","l arginine","arginine","levarginine"],
+      "l-citrulline":["l-citrulline","l citrulline","citrulline"],
+      "methylfolate":["methylfolate","5-mthf","5-methyl tetrahydrofolate","5-methyltetrahydrofolate","levomefolate","quatrefolic","folate","folic acid"],
+      "dha":["dha","docosahexaenoic acid","omega-3","omega 3"],
+      "epa":["epa","eicosapentaenoic acid"],
+      "choline":["choline","choline bitartrate","phosphatidylcholine","alpha-gpc","alpha gpc"],
+      "riboflavin":["riboflavin","vitamin b2","vit b2","b2","riboflavin-5-phosphate","r5p","flavin mononucleotide"],
+      "vitamin b12":["vitamin b12","vit b12","cobalamin","methylcobalamin","cyanocobalamin","adenosylcobalamin","hydroxocobalamin"],
+      "vitamin b6":["vitamin b6","pyridoxine","pyridoxal-5-phosphate","p5p","plp"],
+      "vitamin d3":["vitamin d3","cholecalciferol","calcifediol","25-hydroxyvitamin d"],
+      "magnesium":["magnesium","magnesium bisglycinate","magnesium glycinate","magnesium citrate","magnesium oxide","magnesium sulfate","magnesium sulphate"],
+      "zinc":["zinc","zinc sulfate","zinc sulphate","zinc gluconate","zinc picolinate"],
+      "selenium":["selenium","selenium yeast","selenomethionine","sodium selenite"],
+      "iodine":["iodine","iodide","potassium iodide"],
+      "iron":["iron","ferrous sulfate","ferrous fumarate","ferrous bisglycinate","ferric","iron polymaltose","lactoferrin"],
+      "n-acetylcysteine":["n-acetylcysteine","n acetyl cysteine","nac","acetylcysteine"],
+      "dhea":["dhea","dehydroepiandrosterone","prasterone"],
+      "melatonin":["melatonin","n-acetyl-5-methoxytryptamine"],
+      "l-carnitine":["l-carnitine","levocarnitine","acetyl-l-carnitine","acetyl carnitine"],
+      "quercetin":["quercetin","quercetin dihydrate"],
+      "resveratrol":["resveratrol","trans-resveratrol"],
+      "curcumin":["curcumin","turmeric extract","diferuloylmethane"],
+      "alpha lipoic acid":["alpha lipoic acid","alpha-lipoic acid","ala","thioctic acid"],
+      "vitamin c":["vitamin c","ascorbic acid","sodium ascorbate"],
+      "vitamin e":["vitamin e","tocopherol","alpha-tocopherol"],
+      "vitamin a":["vitamin a","retinol","beta-carotene"],
+      "probiotics":["probiotic","probiotics","lactobacillus","lacticaseibacillus","bifidobacterium"],
+      "lactobacillus reuteri":["lactobacillus reuteri","l. reuteri","l reuteri","limosilactobacillus reuteri"],
+      "lactobacillus rhamnosus":["lactobacillus rhamnosus","l. rhamnosus","l rhamnosus","lacticaseibacillus rhamnosus","atcc 53103"],
+      "lactobacillus crispatus":["lactobacillus crispatus","l. crispatus","l crispatus"],
+      "lactobacillus gasseri":["lactobacillus gasseri","l. gasseri","l gasseri"],
+      "saccharomyces boulardii":["saccharomyces boulardii","s. boulardii","s boulardii"],
+      "vitex agnus-castus":["vitex agnus-castus","vitex","chasteberry"],
+      "progestogens":["progesterone","dydrogesterone","micronized progesterone","medroxyprogesterone"],
+      "letrozole":["letrozole","femara"],
+      "clomiphene":["clomiphene","clomifene","clomiphene citrate"],
+      "metformin":["metformin","metformin hydrochloride"],
+      "aspirin":["aspirin","acetylsalicylic acid","low-dose aspirin"],
+      "heparin":["heparin","low molecular weight heparin","lmwh","enoxaparin"],
+      "vitamin k":["vitamin k","phylloquinone","menaquinone","vitamin k2","mk-7"]
+    };
+
+    function normalizeEvidenceTerm(value) {
+      return String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().replace(/\\s+/g, " ");
+    }
+    function matchedIngredientAliases(raw) {
+      const q = normalizeEvidenceTerm(raw), matches = [];
+      Object.values(INGREDIENT_SYNONYMS).forEach(aliases => {
+        const normalized = aliases.map(normalizeEvidenceTerm);
+        if (normalized.some(a => a && (q === a || q.startsWith(a + " ") || q.endsWith(" " + a) || q.includes(" " + a + " ")))) matches.push(...aliases);
+      });
+      return [...new Set(matches)];
+    }
+    function buildSearchTerm(raw) {
+      const aliases = matchedIngredientAliases(raw);
+      if (!aliases.length) return expandClinicalSynonyms(raw);
+      return "(" + [...new Set([raw, ...aliases])].map(x => '"' + x.replace(/"/g, "") + '"').join(" OR ") + ")";
+    }
+
     const COUNTRY_TO_ISO = {
       "India":"IN","Pakistan":"PK","Bangladesh":"BD","Sri Lanka":"LK","Nepal":"NP",
       "China":"CN","Japan":"JP","South Korea":"KR","Taiwan":"TW","Singapore":"SG","Thailand":"TH","Malaysia":"MY","Indonesia":"ID","Vietnam":"VN",
@@ -1412,27 +1479,24 @@
     }
 
     function getSubjectMatchScore(item, boostRegex, rawInput) {
-      const title = (item.title || '').toLowerCase();
-      const regimen = (item.regimenDose || '').toLowerCase();
-      if (boostRegex) {
-        if (boostRegex.test(title)) return 3;
-        if (boostRegex.test(regimen)) return 1;
-        return 0;
-      }
+      const title = (item.title || "").toLowerCase();
+      const regimen = (item.regimenDose || "").toLowerCase();
+      const searchable = (title + " " + (item.abstractExcerpt || "") + " " + regimen).toLowerCase();
+      if (boostRegex) return boostRegex.test(searchable) ? 3 : 0;
       if (!rawInput) return 1;
       const cleanRaw = rawInput.trim().toLowerCase();
-      if (title.includes(cleanRaw)) return 3;
+      if (searchable.includes(cleanRaw)) return 3;
+      const aliases = matchedIngredientAliases(rawInput);
+      if (aliases.some(alias => searchable.includes(alias.toLowerCase()))) return 3;
       const altForms = [];
-      if (cleanRaw.includes('anemia')) altForms.push(cleanRaw.replace('anemia', 'anaemia'));
-      if (cleanRaw.includes('anaemia')) altForms.push(cleanRaw.replace('anaemia', 'anemia'));
-      if (cleanRaw.includes('folic acid')) altForms.push('folate', '5-mthf', 'methylfolate');
-      if (cleanRaw.includes('iron')) altForms.push('ferric', 'ferrous', 'lactoferrin');
-      if (altForms.some(f => title.includes(f))) return 3;
-
-      const tokens = cleanRaw.split(/\s+/).filter(w => w.length > 2);
-      if (tokens.length > 0 && tokens.every(t => title.includes(t))) return 3;
-      if (tokens.length > 0 && tokens.some(t => title.includes(t))) return 2;
-      if (regimen.includes(cleanRaw)) return 1;
+      if (cleanRaw.includes("anemia")) altForms.push("anaemia");
+      if (cleanRaw.includes("anaemia")) altForms.push("anemia");
+      if (cleanRaw.includes("folic acid")) altForms.push("folate","5-mthf","methylfolate","quatrefolic");
+      if (cleanRaw.includes("iron")) altForms.push("ferric","ferrous","lactoferrin");
+      if (altForms.some(term => searchable.includes(term))) return 3;
+      const tokens = cleanRaw.split(/\\s+/).filter(w => w.length > 2);
+      if (tokens.length && tokens.every(t => searchable.includes(t))) return 3;
+      if (tokens.length && tokens.some(t => searchable.includes(t))) return 2;
       return 0;
     }
 
@@ -2207,21 +2271,31 @@
     }
 
     function expandSynonyms(raw) {
-      if (!raw) return '';
-      let expanded = raw, notes = [];
-      const lower = raw.trim().toLowerCase();
-      if (CLINICAL_SYNONYMS[lower]) {
-        notes.push(`${raw} → alias expanded`);
-        document.getElementById('expanded-terms-label').textContent = `(${notes.join(', ')})`;
-        return CLINICAL_SYNONYMS[lower];
-      }
-      Object.keys(CLINICAL_SYNONYMS).forEach(abbr => {
-        if (abbr.includes(' ')) return;
-        const regex = new RegExp(`\\b${abbr}\\b`, 'gi');
-        if (regex.test(expanded)) { expanded = expanded.replace(regex, CLINICAL_SYNONYMS[abbr]); notes.push(`${abbr.toUpperCase()} → expanded`); }
-      });
-      document.getElementById('expanded-terms-label').textContent = notes.length ? `(${notes.join(', ')})` : '';
+      if (!raw) return "";
+      const aliases = matchedIngredientAliases(raw);
+      const expanded = buildSearchTerm(raw);
+      const el = document.getElementById("expanded-terms-label");
+      if (el) el.textContent = aliases.length ? "(aliases: " + aliases.slice(0, 7).join(", ") + (aliases.length > 7 ? ", …" : "") + ")" : (expanded !== raw ? "(clinical spelling / abbreviation expanded)" : "");
       return expanded;
+    }
+
+    let searchSourceStatus = {};
+    function renderSearchSourceStatus() {
+      const el = document.getElementById("search-source-status");
+      if (!el) return;
+      const labels = {"Europe PMC":"Europe PMC / PubMed","ClinicalTrials.gov":"ClinicalTrials.gov","OpenAlex":"OpenAlex"};
+      const rows = Object.entries(searchSourceStatus);
+      if (!rows.length) { el.textContent = "Source transparency: no live search has run yet."; return; }
+      el.innerHTML = '<div class="font-bold text-slate-700 mb-1">Live source checks (not a count of all global registries)</div>' + rows.map(([name, info]) => {
+        const stateText = info.state === "ok" ? "responded" : info.state === "error" ? "unavailable" : "searching…";
+        const countText = Number.isFinite(info.count) ? " · " + info.count + " records returned" : "";
+        const color = info.state === "ok" ? "text-emerald-700" : info.state === "error" ? "text-rose-700" : "text-slate-500";
+        return '<span class="inline-block mr-3"><b>' + labels[name] + ':</b> <span class="' + color + '">' + stateText + countText + '</span></span>';
+      }).join("");
+    }
+    function setSearchSourceStatus(name, status, count) {
+      searchSourceStatus[name] = {state:status,count:count};
+      renderSearchSourceStatus();
     }
 
     function detectWorldRegistryBadge(blob) {
@@ -2462,10 +2536,10 @@
         ctFallbackIntr = activeBriefObj.fallbackCt; oaSearchQuery = activeBriefObj.oaQuery;
       } else if (rawInput) {
         const expanded = expandSynonyms(rawInput);
-        pmcQuery = `TITLE:(${expanded.includes('OR') ? expanded : `"${rawInput}"`})`;
-        ctTitleQuery = expanded.includes('OR') ? expanded : rawInput;
-        ctFallbackIntr = rawInput; oaTitleTerm = rawInput;
-        oaSearchQuery = state.filters.obgyn ? 'pregnancy obstetrics gynecology fertility' : 'clinical trial';
+        pmcQuery = `(${expanded})`;
+        ctTitleQuery = expanded;
+        ctFallbackIntr = expanded; oaTitleTerm = rawInput;
+        oaSearchQuery = state.filters.obgyn ? `${rawInput} pregnancy fertility IVF PCOS reproductive clinical trial` : expanded;
       } else {
         pmcQuery = 'TITLE:(PCOS OR pregnancy OR IVF OR endometriosis OR infertility OR preeclampsia)';
         ctTitleQuery = 'Pregnancy OR PCOS OR IVF OR Endometriosis';
@@ -2518,6 +2592,10 @@
       };
 
       const tasks = [];
+      searchSourceStatus = {};
+      if (state.sourceTab !== 'ONGOING' && state.sourceTab !== 'FUTURE' && !phaseVal) setSearchSourceStatus("Europe PMC","pending");
+      if (state.sourceTab !== 'PUBMED') setSearchSourceStatus("ClinicalTrials.gov","pending");
+      if ((state.sourceTab === 'ALL' || state.sourceTab === 'PUBMED') && !phaseVal) setSearchSourceStatus("OpenAlex","pending");
       if (state.sourceTab !== 'ONGOING' && state.sourceTab !== 'FUTURE' && !phaseVal) {
         let fullPmcQ = pmcQuery;
         if (state.sourceTab === 'WORLD_REG') fullPmcQ += ' AND (CTRI OR ChiCTR OR ACTRN OR ISRCTN OR EUCTR OR CTIS OR jRCT OR KCT OR CRiS OR IRCT OR PACTR OR ReBEC OR DRKS OR TCTR OR SLCTR OR REPEC OR RPCEC OR LBCTR OR ITMCTR OR NTR)';
@@ -2527,18 +2605,26 @@
         else if (yearVal === '2025') fullPmcQ += ' AND (PUB_YEAR:2025 OR PUB_YEAR:2026)';
         const sortMode = (activeBriefObj || rawInput || state.mode === 'pico') ? '' : '&sort=FIRST_PDATE_D%20desc';
         const pmcUrl = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(fullPmcQ)}&resultType=core${sortMode}&pageSize=22&format=json`;
-        tasks.push(cleanFetch(pmcUrl, 7500).then(r => r.json()).then(d => { const m = mapPmcArticles(d.resultList?.result); pushProgressive(m); return m; }).catch(() => []));
+        tasks.push(cleanFetch(pmcUrl, 8500).then(r => r.json()).then(d => { const m = mapPmcArticles(d.resultList?.result); pushProgressive(m); setSearchSourceStatus("Europe PMC","ok",m.length); return m; }).catch(() => { setSearchSourceStatus("Europe PMC","error"); return []; }));
       }
 
       if (state.sourceTab !== 'PUBMED') {
-        let ctUrl = `https://clinicaltrials.gov/api/v2/studies?query.titles=${encodeURIComponent(ctTitleQuery)}&pageSize=25`;
-        if (state.filters.obgyn) ctUrl += `&query.cond=${encodeURIComponent('Pregnancy OR Gynecology OR Obstetrics OR Infertility OR PCOS OR IVF OR Endometriosis OR Menopause')}`;
-        if (state.sourceTab === 'ONGOING') ctUrl += '&filter.overallStatus=RECRUITING,ACTIVE_NOT_RECRUITING';
-        else if (state.sourceTab === 'FUTURE') ctUrl += '&filter.overallStatus=NOT_YET_RECRUITING';
-        if (regionVal) ctUrl += `&query.locn=${encodeURIComponent(regionVal)}`;
-        if (state.filters.results) ctUrl += '&aggFilters=results:with';
-        if (phaseVal) ctUrl += `&aggFilters=phase:${phaseVal.replace(/PHASE/g, '').toLowerCase()}`;
-        tasks.push(cleanFetch(ctUrl, 7500).then(r => r.json()).then(d => { const m = mapCtStudies(d.studies); pushProgressive(m); return m; }).catch(() => []));
+        const reproductiveCondition = "Pregnancy OR Gynecology OR Obstetrics OR Infertility OR PCOS OR IVF OR Endometriosis OR Menopause OR Ovarian Reserve OR Male Infertility";
+        const filters = "&query.cond=" + encodeURIComponent(reproductiveCondition) +
+          (state.sourceTab === "ONGOING" ? "&filter.overallStatus=RECRUITING,ACTIVE_NOT_RECRUITING" : state.sourceTab === "FUTURE" ? "&filter.overallStatus=NOT_YET_RECRUITING" : "") +
+          (regionVal ? "&query.locn=" + encodeURIComponent(regionVal) : "") +
+          (state.filters.results ? "&aggFilters=results:with" : "") +
+          (phaseVal ? "&aggFilters=phase:" + phaseVal.replace(/PHASE/g,"").toLowerCase() : "");
+        const urls = [
+          "https://clinicaltrials.gov/api/v2/studies?query.term=" + encodeURIComponent(ctTitleQuery) + "&pageSize=50" + filters,
+          "https://clinicaltrials.gov/api/v2/studies?query.intr=" + encodeURIComponent(ctFallbackIntr) + "&pageSize=50" + filters
+        ];
+        tasks.push(Promise.all(urls.map(url => cleanFetch(url,9000).then(r => r.json()).catch(() => null))).then(payloads => {
+          const combined = mergeDedupe(payloads.flatMap(d => mapCtStudies(d?.studies || [])));
+          pushProgressive(combined);
+          setSearchSourceStatus("ClinicalTrials.gov",payloads.some(Boolean) ? "ok" : "error",combined.length);
+          return combined;
+        }));
       }
 
       if ((state.sourceTab === 'ALL' || state.sourceTab === 'PUBMED') && !phaseVal) {
@@ -2549,7 +2635,7 @@
         else if (yearVal === '2025') oaFilters.push('publication_year:2025-2026');
         const filterParam = oaFilters.length ? `&filter=${encodeURIComponent(oaFilters.join(','))}` : '';
         const oaUrl = `https://api.openalex.org/works?search=${encodeURIComponent(oaSearchQuery)}${filterParam}&per-page=12`;
-        tasks.push(cleanFetch(oaUrl, 6500).then(r => r.json()).then(d => { const m = mapOpenAlexWorks(d.results); pushProgressive(m); return m; }).catch(() => []));
+        tasks.push(cleanFetch(oaUrl, 8000).then(r => r.json()).then(d => { const m = mapOpenAlexWorks(d.results); pushProgressive(m); setSearchSourceStatus("OpenAlex","ok",m.length); return m; }).catch(() => { setSearchSourceStatus("OpenAlex","error"); return []; }));
       }
 
       await Promise.all(tasks);
